@@ -590,14 +590,14 @@
 561 "Dytike Akte" 67 71 18
 562 "Mizithras" 149 99 60
 563 "Krite" 75 5 186
-564 "Pagopoles" 206 152 248
+564 "Ariopagetopole" 206 152 248
 565 "Peripole-Dori" 137 136 96
 566 "Knossos" 232 62 93
 567 "Agios Vlassis" 83 37 89
 568 "Patelles" 56 168 192
 569 "Vories Aktes" 255 49 251
 570 "Korakovoune" 20 44 117
-571 "Megalo Kastro" 225 2 153
+571 "Kastro" 225 2 153
 572 "Kallithea" 209 31 211
 573 "Katsampas" 79 237 139
 574 "Vasilies" 197 215 46
@@ -646,7 +646,7 @@
 612 "Valinor" 169 220 136
 
 613 "Waterdeep" 243 4 211
-614 "Xanth" 223 243 180
+614 "Rughai" 223 243 180
 615 "Yavanna" 217 19 147
 616 "Zendikar" 76 207 221
 617 "Aethelney" 161 145 252
@@ -657,7 +657,7 @@
 622 "Framlingham" 46 83 161
 623 "Goodrich" 150 253 124
 624 "Henhghan" 202 151 22
-625 "Iskander" 56 142 219
+625 "Maghabha" 56 142 219
 626 "Jazer" 72 75 52
 627 "Pranghah" 101 57 140
 628 "Lancaster" 251 195 79
@@ -687,7 +687,7 @@
 652 "Monghezhensho" 91 172 51
 653 "Fanzhighai" 27 217 188
 654 "Zhinggungg" 41 119 133
-655 "Murnival Vault" 239 241 248
+655 "Panghasha" 239 241 248
 656 "Noxus Gates" 216 177 127
 657 "Oristano Port" 78 35 134
 658 "Jun Ma" 189 177 119
@@ -1086,11 +1086,11 @@
 990 "Moonglade" 39 79 112
 991 "Nagranth" 209 87 28
 992 "Great Quarry" 157 166 220
-993 "Pyrewood Village" 247 166 28
+993 "Mira" 247 166 28
 994 "Saphire" 74 194 70
 995 "Rethbran" 255 100 196
 996 "Essena" 130 248 2
-997 "Theramore Isle" 62 231 106
+997 "Tetherra" 62 231 106
 
 998 "Welmar" 156 157 103
 
@@ -1333,7 +1333,7 @@
 1187 "Mundern" 51 143 115
 1188 "Niels" 239 6 64
 
-1189 "Onion Island" 227 216 54
+1189 "Onyon" 227 216 54
 1190 "Pedantic City" 123 114 193
 1191 "Ytaia" 31 60 75
 1192 "Roricau" 61 163 64
@@ -1341,7 +1341,7 @@
 1194 "Tostring" 139 238 18
 1195 "Ungarn" 145 168 196
 1196 "Jooms" 186 169 140
-1197 "Wulfric Island" 112 90 210
+1197 "Wulfric" 112 90 210
 1198 "Xanthia" 31 40 3
 
 1199 "Obercaled" 49 124 137
@@ -2028,7 +2028,7 @@
 1695 "Noglia" 139 85 48
 
 1696 "Anthena" 159 78 133
-1697 "Pothria" 108 83 100
+1697 "Poterea" 108 83 100
 1698 "Katw Karavia" 61 61 61
 1699 "Ammoudia" 67 94 77
 1700 "Chanida" 149 163 171
@@ -2054,7 +2054,31 @@
 1720 "Kleida" 84 95 42
 1721 "Katw Chora" 0 96 3
 1722 "Elaiourgeion" 133 65 111
-1723 "Roloi" 31 105 118
+1723 "Zaharoupole" 31 105 118
 1724 "Pyrgiskos" 136 90 121
 1725 "Neapoli" 78 17 29
 1726 "Agathi" 96 31 95
+
+1727 "Ghanghazan" 138 152 165
+
+1728 "Kirghgi" 64 67 73
+
+1729 "Agha" 138 138 138
+1730 "Ikhaga" 113 128 106
+1731 "Legho" 113 121 60
+
+1732 "Cherids" 54 143 39
+
+1733 "Trapezi" 0 140 47
+
+1734 "Gordon" 12 41 96
+1735 "Lee" 112 112 112
+1736 "Boland" 19 81 92
+1737 "Upton" 56 56 56
+1738 "Leanwich" 110 63 81
+1739 "Million City" 99 107 108
+
+1740 "Damien" 44 93 86
+
+1741 "Morgan" 100 121 72
+1742 "Cook" 95 96 95
