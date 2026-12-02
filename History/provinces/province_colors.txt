@@ -645,77 +645,77 @@
 
 612 "Valinor" 169 220 136
 
-613 "Waterdeep" 243 4 211
+613 "Gonghan" 243 4 211
 614 "Rughai" 223 243 180
-615 "Yavanna" 217 19 147
-616 "Zendikar" 76 207 221
-617 "Aethelney" 161 145 252
-618 "Bamburgh" 68 196 90
+615 "Yava Ma" 217 19 147
+616 "Zenghar" 76 207 221
+617 "Aoukchuo" 161 145 252
+618 "Burghen" 68 196 90
 619 "Brookzhen" 160 212 98
 620 "Dunzhen" 30 42 126
 621 "Onghu Ma" 42 49 27
-622 "Framlingham" 46 83 161
-623 "Goodrich" 150 253 124
+622 "Fegherzhi" 46 83 161
+623 "Gowrin" 150 253 124
 624 "Henhghan" 202 151 22
 625 "Maghabha" 56 142 219
 626 "Jazer" 72 75 52
 627 "Pranghah" 101 57 140
-628 "Lancaster" 251 195 79
-629 "Middleham" 117 83 231
+628 "Iriden" 251 195 79
+629 "Aghan" 117 83 231
 630 "Noramagh" 59 85 189
 631 "Vanzhou Ma" 186 51 62
-632 "Peveril" 92 87 212
+632 "Prevelen" 92 87 212
 633 "Qiqanzhen" 140 44 233
-634 "Rochester" 179 29 232
-635 "Sherborne" 62 149 60
-636 "Tintagel" 151 254 79
-637 "Upnor" 39 194 141
-638 "Vance" 91 77 95
+634 "Renzhen" 179 29 232
+635 "Shi Ma" 62 149 60
+636 "Gonshan" 151 254 79
+637 "Lucknor" 39 194 141
+638 "Ankhazhen" 91 77 95
 639 "Wawuntang" 156 10 48
-640 "Zhou'our" 86 98 108
-641 "Yorkshire" 242 193 124
+640 "Zhouken" 86 98 108
+641 "Rama" 242 193 124
 642 "Zigrah Ma" 221 145 204
 643 "Arghamao" 127 61 198
-644 "Brunwich West" 69 47 212
+644 "Briggzhen" 69 47 212
 645 "Carldor North" 152 210 98
-646 "Dunmere East" 227 146 218
+646 "Kanzin" 227 146 218
 647 "Wutan Ma" 145 215 167
-648 "Fenmar Swamp" 13 15 51
-649 "Grimshear Hold" 194 161 233
-650 "Hallowvale Glade" 25 251 52
-651 "Isengard Tower" 126 133 127
+648 "Valaud" 13 15 51
+649 "Akashan" 194 161 233
+650 "Halar" 25 251 52
+651 "Sol Ma" 126 133 127
 652 "Monghezhensho" 91 172 51
 653 "Fanzhighai" 27 217 188
-654 "Zhinggungg" 41 119 133
+654 "Zhinghishan" 41 119 133
 655 "Panghasha" 239 241 248
-656 "Noxus Gates" 216 177 127
-657 "Oristano Port" 78 35 134
+656 "Apighen" 216 177 127
+657 "Dikenzen" 78 35 134
 658 "Jun Ma" 189 177 119
-659 "Quarth Bazaar" 143 197 189
-660 "An'han" 47 202 194
-661 "Sadrith Tower" 7 43 241
-662 "Telvanni Grove" 129 83 181
+659 "Kiamo" 143 197 189
+660 "Anghian" 47 202 194
+661 "Shiguria" 7 43 241
+662 "Tavanaghan" 129 83 181
 663 "Jinghazhen Ma" 10 172 120
 664 "Virling" 11 160 165
-665 "Whiterun Keep" 238 155 167
-666 "Ysmir Tomb" 32 8 233
-667 "Zandalar Temple" 9 80 212
-668 "Ashenvale Forest" 22 223 213
-669 "Boreand Tundra" 176 31 85
+665 "Oleri Ma" 238 155 167
+666 "Ygmir" 32 8 233
+667 "Krughanzhi" 9 80 212
+668 "Volusghi" 22 223 213
+669 "Savangh" 176 31 85
 670 "Kitrengh" 66 122 190
-671 "Dreadfort Dungeon" 56 93 125
-672 "Emberstrike Forge" 251 48 251
+671 "Polzhe" 56 93 125
+672 "Feragan" 251 48 251
 673 "Fan Ma" 246 96 163
-674 "Gloomspire Peak" 149 85 224
+674 "Ember Peak" 149 85 224
 675 "Shikanzen" 65 124 28
 676 "Felghahan" 101 63 194
 677 "Borgas" 108 9 61
-678 "Kaldorei Ruins" 193 67 247
+678 "Caldoreh" 193 67 247
 679 "Evelzhinghan" 206 90 92
 680 "Malgarthir" 254 183 213
-681 "Netherstorm Wastes" 188 197 206
+681 "Neegher" 188 197 206
 682 "Aetheshihur" 114 239 176
-683 "Plaguelands East" 139 159 232
+683 "Paghan" 139 159 232
 684 "Rikhan" 114 65 223
 685 "Jin" 145 63 0
 
@@ -1255,14 +1255,14 @@
 1124 "Wazn" 70 153 138
 1125 "Neu-Halle" 39 117 251
 1126 "Neu-Oster" 1 109 87
-1127 "Botein" 62 236 7
-1128 "Nordiling" 72 92 119
-1129 "Diling" 138 40 17
+1127 "Lyterol" 62 236 7
+1128 "Carnithia" 72 92 119
+1129 "Luftberg-Argistron" 138 40 17
 1130 "Johannesburg" 112 186 63
 1131 "Fuume" 99 125 109
-1132 "Tranflussenstadt" 206 221 5
+1132 "Fredrickstadt" 206 221 5
 1133 "Hessel" 29 67 114
-1134 "Ichlil" 185 26 30
+1134 "Van Dyke" 185 26 30
 
 1135 "Teinas" 13 205 117
 1136 "Mithrilio" 132 198 224
@@ -1303,7 +1303,7 @@
 1161 "Kalaus" 76 104 103
 1162 "Liesma" 144 203 45
 1163 "Montuno" 55 180 72
-1164 "Natasha" 172 143 35
+1164 "Hammstadt" 172 143 35
 1165 "Pierogt" 89 197 39
 1166 "Rapstadt" 169 194 192
 
@@ -1673,7 +1673,7 @@
 1440 "Lakka" 174 104 240
 1441 "Cruz" 141 37 209
 1442 "Pablona" 15 169 71
-1443 "Katrid" 158 95 188
+1443 "Galindo" 158 95 188
 1444 "Bunjak" 166 176 155
 1445 "Trinidad" 145 7 79
 1446 "Santa Maria" 201 208 66
@@ -1710,7 +1710,7 @@
 1469 "Parametheria" 226 55 207
 
 1470 "Berghaus" 97 157 180
-1471 "Kaiseria" 153 222 67
+1471 "Largue" 153 222 67
 1472 "Terelin" 244 101 231
 1473 "Uther" 221 158 11
 
@@ -1777,15 +1777,15 @@
 1512 "Gunmark" 119 205 71
 
 1513 "Neu-Fussen" 43 96 253
-1514 "Falcetot" 130 185 72
+1514 "Wurz" 130 185 72
 
 1515 "Gneiss" 231 68 147
 
 1516 "Lesath" 196 106 71
 1517 "Magda" 132 151 208
 1518 "Asgabad Island" 146 54 153
-1519 "Agadir Island" 88 176 12
-1520 "Polaris Camp" 65 112 147
+1519 "Ragadir" 88 176 12
+1520 "Umara" 65 112 147
 
 1521 "Rasalas Camp" 184 226 154
 
@@ -2082,3 +2082,9 @@
 
 1741 "Morgan" 100 121 72
 1742 "Cook" 95 96 95
+
+1743 "Veilgarden" 30 22 88
+
+1744 "Lamna" 55 60 103
+
+1745 "Anthreas" 53 38 71

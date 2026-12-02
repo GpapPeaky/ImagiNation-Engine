@@ -168,7 +168,7 @@ i32 main(i32, ui8**) {
     OGL_CreateShaderProgram("realmmask", OGLS_TRS_MVP_TextureV, INATE_SHADER_RealmMaskF);
     OGL_CreateShaderProgram("provinceoutline", OGLS_TRS_MVP_ColorV, INATE_SHADER_ProvOutlineMaskF);
 
-    OGL_Controller* ctrl = OGL_CreateController(5.0f, 0.1f);
+    OGL_Controller* ctrl = OGL_CreateController(25.0f, 0.1f);
     OGL_Camera* cam = OGL_CreateCamera({0.0f, 0.0f, 50.0f}, {0, 1, 0}, 0.0f, 0.0f);
     OGL_BindCameraToController(ctrl, cam);
     OGL_BindCameraToRenderView(cam);
