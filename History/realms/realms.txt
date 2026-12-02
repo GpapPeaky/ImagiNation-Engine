@@ -410,7 +410,6 @@
 
 142 154 158 REPUBLICAN_DICTATORSHIP "United Provinces Of Southern Austoria"
 85 170 193  GRAND_REPUBLIC          "United Provinces Of Austoria"
-#comp
 
 89 155 120  PEASANT_REPUBLIC        "Progoda"
 
@@ -423,6 +422,7 @@
 97 124 70   DUCHY                   "Fiol"
 
 201 197 195 HOLY_ORDER              "Teurotia"
+#comp
 
 97 211 97   KINGDOM                 "South Qrana"
 86 188 86   KINGDOM                 "Qrana"
@@ -438,7 +438,9 @@
 
 97 105 158  DUCHY                   "Taullens"
 
+#comp
 97 151 105  HOLY_ORDER              "Qini-Qadar"
+#comp
 
 178 128 105 GRAND_REPUBLIC          "Moskov"
 
