@@ -44,15 +44,8 @@ i32 main(i32, ui8**){
     TRS::S(*provinceMap, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
 
     /* Text rendering */
-    OGL_Object* provinceHoverInfoObj = OGL_CreateObject(OGL_GetShader("glyph"));
-    OGL_CreateTextQuad(*provinceHoverInfoObj->mesh);
-    OGL_Object* provinceClickedInfoObj = OGL_CreateObject(OGL_GetShader("glyph"));
-    OGL_CreateTextQuad(*provinceClickedInfoObj->mesh);
-
-    OGL_Object* realmHoverInfoObj = OGL_CreateObject(OGL_GetShader("glyph"));
-    OGL_CreateTextQuad(*realmHoverInfoObj->mesh);
-    OGL_Object* realmClickedInfoObj = OGL_CreateObject(OGL_GetShader("glyph"));
-    OGL_CreateTextQuad(*realmClickedInfoObj->mesh);
+    OGL_Object* glyphRenderObject = OGL_CreateObject(OGL_GetShader("glyph"));
+    OGL_CreateTextQuad(*glyphRenderObject->mesh);
 
     /* Realm mask rendering, shader auxilliaries */
     OGL_Object* maskedMap = OGL_CreateObject(OGL_GetShader("mapmask"));
@@ -90,9 +83,12 @@ i32 main(i32, ui8**){
 
     /* Font */
     ui32 hoverFontHeight = 18;
-    FT_Library provinceHover_FTLib = OGL_InitFreeType();
-    FT_Face provinceHover_FTFace = OGL_LoadFont(provinceHover_FTLib, "assets/fonts/BodoniXT.ttf", hoverFontHeight);
+    ui32 UIClockFontHeight = 15;
+    FT_Library FTLib = OGL_InitFreeType();
+    FT_Face provinceHover_FTFace = OGL_LoadFont(FTLib, "assets/fonts/BodoniXT.ttf", hoverFontHeight);
+    FT_Face UIClock_FTFace = OGL_LoadFont(FTLib, "assets/fonts/BodoniXT.ttf", UIClockFontHeight);
     std::map<char, OGL_Character> hover_CharMap = OGL_LoadCharacters(provinceHover_FTFace);
+    std::map<char, OGL_Character> UIClock_CharMap = OGL_LoadCharacters(UIClock_FTFace);
     // FT_Done_Face(face); // Do when we are done with it, will be used in realm names which are dynamic so we keep it 
 
     /* Controllers */
@@ -109,7 +105,7 @@ i32 main(i32, ui8**){
         lastTime = now;
 
         SDL_GetMouseState(&ctrl->lastX, &ctrl->lastY);
-        KENG::SDL2::HandleEvents(OGL_GameQuit, ctrl, hoverCtrl, preg, rreg, provinceMap, mmm);      /* Creates a new event to poll per call (Might need to be optimised) */
+        KENG::SDL2::HandleEvents(OGL_GameQuit, ctrl, hoverCtrl, preg, rreg, provinceMap, mmm, ck);      /* Creates a new event to poll per call (Might need to be optimised) */
         const ui8* keys = SDL_GetKeyboardState(NULL);
         OGL_HandleControllerKeyboard(ctrl, keys, OGL_GameDt);
         
@@ -132,15 +128,15 @@ i32 main(i32, ui8**){
         // Hovering
         if (hoveredProvinceID != KENG::PROV::NULL_PROV_ID && hoveredRealmID != KENG::RLM::NULL_RLM_ID) {
             #if defined(INE_DEBUG)
-                OGL_RenderText(*provinceHoverInfoObj, hoverCtrl.HoverProv().Name().c_str(), \
+                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverProv().Name().c_str(), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight / 2), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*realmHoverInfoObj, hoverCtrl.HoverRealm().Name().c_str(), \
+                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverRealm().Name().c_str(), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 2), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*provinceHoverInfoObj, std::to_string(hoveredProvinceID).c_str(), \
+                OGL_RenderText(*glyphRenderObject, std::to_string(hoveredProvinceID).c_str(), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 3), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
             #endif
@@ -148,16 +144,27 @@ i32 main(i32, ui8**){
 
         // Clicked
         if (leftClickedProvinceID != KENG::PROV::NULL_PROV_ID) {
-            OGL_RenderText(*provinceClickedInfoObj, hoverCtrl.ClickedProvince().Name().c_str(), \
+            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedProvince().Name().c_str(), \
             0.0f, hoverFontHeight, \
             1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         }
 
         if (rightClickedRealmID != KENG::RLM::NULL_RLM_ID) {
-            OGL_RenderText(*realmHoverInfoObj, hoverCtrl.ClickedRealm().Name().c_str(), \
+            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedRealm().Name().c_str(), \
             0.0f, hoverFontHeight * 2, \
             1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         } 
+
+        OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
+        static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+
+        OGL_RenderText(*glyphRenderObject, "Days passed: " + std::to_string(ck.GetDaysPassed()), \
+                static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+
+        if (ck.IsPaused()) {
+            OGL_RenderText(*glyphRenderObject, "PAUSED", \
+                static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        }
 
         /* TEST */
         // static bool addedOther = false;
@@ -172,16 +179,13 @@ i32 main(i32, ui8**){
             // rlm.AddProvince(3);
             // KENG::GPU::UpdateRealmPaletteEntry(mmm.palTex, 3, KENG::Utils::UnpackRGB_01(rlm.Color()));
         // }
-
-        // OGL_RenderText(*UIInfoObj, std::to_string(ck.GetSpeed()), (f32)SDL2_WinWidth - 10.f, 0.f, 1.f,\
-                        // {1.f, 1.f, 1.f}, hover_CharMap);
         
         /* Swap frame buffers */
         SDL_GL_SwapWindow(SDL2_Win);
         
         gameCycles++;
         if (!ck.IsPaused()) {
-            if (gameCycles % (ui8)(ck.GetSpeed()) == 0) {
+            if (gameCycles % static_cast<ui8>(ck.GetSpeed()) == 0) {
                 ck.Update(); // Game updates, not graphical ones
             }
         }

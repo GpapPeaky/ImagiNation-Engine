@@ -4,11 +4,12 @@
 
 namespace KENG {
     enum class ClockSpeed : ui8 {
-        ONE = 0,
-        TWO,
-        THREE,
-        FOUR,
-        FIVE
+        ONE = 100,
+        TWO = 70,
+        THREE = 40,
+        FOUR = 15,
+        FIVE = 6,
+        SIX = 1,
     };
 
     class Clock {
@@ -31,5 +32,7 @@ namespace KENG {
             void TogglePause(void);
 
             llui GetDaysPassed(void);
+
+            std::string SpeedName(ClockSpeed spd);
     };
 } // KENG

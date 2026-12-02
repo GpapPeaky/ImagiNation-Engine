@@ -27,4 +27,23 @@ namespace KENG {
     llui Clock::GetDaysPassed(void) {
         return daysPassed;
     }
+
+    std::string Clock::SpeedName(ClockSpeed spd) {
+        switch(spd) {
+            case ClockSpeed::ONE:
+                return "ONE";
+            case ClockSpeed::TWO:
+                return "TWO";
+            case ClockSpeed::THREE:
+                return "THREE";
+            case ClockSpeed::FOUR:
+                return "FOUR";
+            case ClockSpeed::FIVE:
+                return "FIVE";
+            case ClockSpeed::SIX:
+                return "SIX";
+            default:
+                return "BAD";
+        }
+    }
 }

@@ -16,7 +16,7 @@ void KENG::SDL2::Zoom(float direction) {
 }
 
 void KENG::SDL2::HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController& hoverCtrl, ProvinceRegistry& preg, \
-                              RealmRegistry& rreg, OGL_Object* provMap, KENG::GPU::MapMaskMaterial& mmm) {
+                              RealmRegistry& rreg, OGL_Object* provMap, KENG::GPU::MapMaskMaterial& mmm, KENG::Clock& ck) {
     /* Update hover */
     
     hoverCtrl.GetHoveredProvince(preg, *provMap);
@@ -27,6 +27,22 @@ void KENG::SDL2::HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController&
     while(SDL_PollEvent(&e)){
         if(e.type == SDL_QUIT ){
             quit = true;
+        }
+
+        if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_1)) {
+            ck.SetSpeed(KENG::ClockSpeed::ONE);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_2)) {
+            ck.SetSpeed(KENG::ClockSpeed::TWO);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_3)) {
+            ck.SetSpeed(KENG::ClockSpeed::THREE);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_4)) {
+            ck.SetSpeed(KENG::ClockSpeed::FOUR);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_5)) {
+            ck.SetSpeed(KENG::ClockSpeed::FIVE);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_6)) {
+            ck.SetSpeed(KENG::ClockSpeed::SIX);
+        } else if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_SPACE)) {
+            ck.TogglePause();
         }
 
         if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_q ))) {
