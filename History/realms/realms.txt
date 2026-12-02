@@ -262,13 +262,13 @@
 175 155 255 TRIBE                   "Ool"
 
 155 147 168 TRIBE                   "Suo"
-#comp
 
 155 167 168 KINGDOM                 "Embarga"
 
 155 255 168 TRIBE                   "Alois"
 
 155 120 168 TRIBE                   "Bala"
+#comp
 
 62 167 168  TRIBE                   "Col"
 
@@ -371,9 +371,9 @@
 117 178 85  DUCHY                   "Pointe"
 
 116 74 105  TRIBE                   "Bolle"
-#comp
 
 101 204 204 TRIBE                   "Author"
+#comp
 
 104 54 49   TRIBE                   "Girible"
 
@@ -422,7 +422,6 @@
 97 124 70   DUCHY                   "Fiol"
 
 201 197 195 HOLY_ORDER              "Teurotia"
-#comp
 
 97 211 97   KINGDOM                 "South Qrana"
 86 188 86   KINGDOM                 "Qrana"
@@ -438,21 +437,20 @@
 
 97 105 158  DUCHY                   "Taullens"
 
-#comp
 97 151 105  HOLY_ORDER              "Qini-Qadar"
-#comp
 
 178 128 105 GRAND_REPUBLIC          "Moskov"
 
 93 74 105   REPUBLIC                "Novhall"
 
-70 74 181   BISHOPRY                "Westhall Bishopry"
+70 74 181   BISHOPRY                "Episkope"
 
 70 74 39    TRIBE                   "Barbaria"
 
 62 62 73    HOLY_ORDER              "Saint Halle"
 
 136 62 73   KINGDOM                 "Sunderland"
+#comp
 
 136 105 73  KINGDOM                 "Greater Greenhill"
 
@@ -488,15 +486,15 @@
 247 168 168 DUCHY                   "Sudetana"
 219 149 149 COUNTY                  "Mertz"
 
+#comp
 85 98 98    REPUBLIC                "Lower Mertz"
 
 64 96 47    REPUBLIC                "New Mountain"
 
 96 60 81    REPUBLIC                "Riva"
 
-74 186 211  KINGDOM                 "Derby-Pool"
+74 186 211  KINGDOM                 "Derby-Karonda"
 
-#comp
 93 73 104   KINGDOM                 "Pollong"
 
 182 174 190 DUCHY                   "Ends"
