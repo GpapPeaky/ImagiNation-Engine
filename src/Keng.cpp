@@ -24,6 +24,10 @@ i32 main(i32, ui8**){
     rreg.ReadRealmFile();
     rreg.Print(preg);
 
+    /* Clock */
+    KENG::Clock ck;
+    ui8 gameCycles = 0;
+
     /* Generate effect parser keys */
     KENG::EffectParser effParser;
     // KENG::EffectRegistry effReg; // TODO: 
@@ -31,11 +35,13 @@ i32 main(i32, ui8**){
     /* Lightweight root object */
     OGL_Object* rootObj = OGL_CreateObject(OGL_GetShader("rootobj"));
     OGL_Scene = OGL_CreateNode(rootObj, "root");
+
+    const f32 mapScale = 55.f;
     
     OGL_Object* provinceMap = OGL_CreateObject(OGL_GetShader("tex"));       /* Not need for an object node */
     OGL_CreateTextureQuad(*provinceMap->mesh);
     OGL_LoadBitmapToObject(*provinceMap, "History/provinces/province_map.png");
-    TRS::S(*provinceMap, {50.0f * 1.777777778f, 50.f, 1.f});
+    TRS::S(*provinceMap, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
 
     /* Text rendering */
     OGL_Object* provinceHoverInfoObj = OGL_CreateObject(OGL_GetShader("glyph"));
@@ -51,13 +57,13 @@ i32 main(i32, ui8**){
     /* Realm mask rendering, shader auxilliaries */
     OGL_Object* maskedMap = OGL_CreateObject(OGL_GetShader("mapmask"));
     OGL_CreateTextureQuad(*maskedMap->mesh);
-    TRS::S(*maskedMap, {50.0f * 1.777777778f, 50.f, 1.f});
+    TRS::S(*maskedMap, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
 
     /* Background */
     OGL_Object* bgObject = OGL_CreateObject(OGL_GetShader("tex"));
     OGL_CreateTextureQuad(*bgObject->mesh);
     OGL_LoadBitmapToObject(*bgObject, "assets/img/bg.png");
-    TRS::S(*bgObject, {50.0f * 1.777777778f, 50.f, 1.f});
+    TRS::S(*bgObject, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
     
     i32 provMapW, provMapH;
     GLuint provinceIndexTex = KENG::GPU::BuildProvinceIndexTexture("History/provinces/province_map.png", preg, provMapW, provMapH);
@@ -80,7 +86,7 @@ i32 main(i32, ui8**){
     OGL_Object* provinceOutlines = OGL_CreateObject(OGL_GetShader("provinceoutline"));
     std::vector<glm::vec3> outlineVertices = KENG::GPU::BuildProvinceOutlineVertices("History/provinces/province_map.png", provMapW, provMapH);
     OGL_CreateLineMesh(*provinceOutlines->mesh, outlineVertices);
-    TRS::S(*provinceOutlines, {50.0f * 1.777777778f, 50.f, 1.f}); // Match scale
+    TRS::S(*provinceOutlines, {mapScale * SDL2_AspectRatio, mapScale, 1.f}); // Match scale
 
     /* Font */
     ui32 hoverFontHeight = 18;
@@ -167,9 +173,19 @@ i32 main(i32, ui8**){
             // KENG::GPU::UpdateRealmPaletteEntry(mmm.palTex, 3, KENG::Utils::UnpackRGB_01(rlm.Color()));
         // }
 
+        // OGL_RenderText(*UIInfoObj, std::to_string(ck.GetSpeed()), (f32)SDL2_WinWidth - 10.f, 0.f, 1.f,\
+                        // {1.f, 1.f, 1.f}, hover_CharMap);
+        
         /* Swap frame buffers */
         SDL_GL_SwapWindow(SDL2_Win);
-
+        
+        gameCycles++;
+        if (!ck.IsPaused()) {
+            if (gameCycles % (ui8)(ck.GetSpeed()) == 0) {
+                ck.Update(); // Game updates, not graphical ones
+            }
+        }
+            
         /* Accumulate time */
         OGL_GameTime += OGL_GameDt;
         /* Frame limiter to OGL_FrameLimit FPS */
