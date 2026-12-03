@@ -97,7 +97,6 @@ namespace KENG {
         return false;
     }
 
-    // Read an effect file, and return it as a vector of effects
     static std::string Trim(const std::string& s) {
         const char* ws = " \t\r\n";
         size_t b = s.find_first_not_of(ws);
@@ -106,6 +105,7 @@ namespace KENG {
         return s.substr(b, e - b + 1);
     }
     
+    // Read an effect file, and return it as a vector of effects
     std::vector<Effect> EffectParser::ReadEffectFile(std::string fname) {
         std::vector<Effect> readEffects;
     

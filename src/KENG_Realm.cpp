@@ -99,6 +99,10 @@ namespace KENG {
         return provinces;
     }
 
+    llui Realm::Crowns(void) {
+        return crowns;
+    }
+
     namespace RLM {
         llui NULL_RLM_ID = 0xffffffff;
     }

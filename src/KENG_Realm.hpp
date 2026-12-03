@@ -18,6 +18,7 @@ namespace KENG {
             std::string name = "REALM"; 
             RealmType type;              // Realm type
             Culture primaryCulture;      // Primary culture
+            llui crowns = 0;             // Crowns
         public:
             Realm(llui id, std::string name, ui32 color);
 
@@ -45,6 +46,8 @@ namespace KENG {
             RealmType& GovernmentType(void) const ; // Get realm type
 
             std::vector<llui>& Provinces(void);
+
+            llui Crowns(void); // get crowns
     };
 
     namespace RLM {
