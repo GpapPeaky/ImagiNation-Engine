@@ -26,7 +26,7 @@ namespace KENG::GPU {
             Every entry contains the province's owning realm ID.
         */
         GLuint realmPalTex = 0;              /* provinceCount+1 wide, texel[id] = owning realm color */
-        GLuint devPalTex   = 0;              /* Development palette texture, update per dev change */
+        GLuint devPalTex   = 0;              /* Development palette texture, update per dev change, same logic as realmPalTex */
         float provinceCount = 0.0f;
         int selectedRealmID = -1;       /* Selected realm color for highlighting */
 
