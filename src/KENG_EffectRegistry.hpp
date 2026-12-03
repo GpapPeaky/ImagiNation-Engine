@@ -13,13 +13,13 @@
 namespace KENG {
     class EffectRegistry {
         private:
-            // One bucket per EffectType, keyed by effect id (ids are unique per type)
+            // One bucket per EffectType, keyed by effect id (ids are unique per type, start at id 1)
             std::array<
                 std::unordered_map<ui32, Effect>,
                 static_cast<std::size_t>(EffectType::EFFECT_TYPES)
             > effects;
 
-            // Move effects into the registry; duplicate ids are rejected
+            // Move effects into the registry; duplicate per type ids are rejected
             void AppendEffects(EffectType type, std::vector<Effect>&& list);
 
             // Load every .eff file under dir (recursive, sorted) into one type. Returns count added.
