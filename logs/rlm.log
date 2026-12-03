@@ -1,59 +1,3 @@
-[Warning] No ownership file for the realm Baba Nagal
-[Warning] No ownership file for the realm Liberland
-[Warning] No ownership file for the realm Col
-[Warning] No ownership file for the realm Vanghuazi
-[Warning] No ownership file for the realm Fuanxi
-[Warning] No ownership file for the realm Erhuangzhi
-[Warning] No ownership file for the realm Xeria
-[Warning] No ownership file for the realm Julia-Magrada
-[Warning] No ownership file for the realm Goodman
-[Warning] No ownership file for the realm Thalia
-[Warning] No ownership file for the realm Maria
-[Warning] No ownership file for the realm Blanca Mana
-[Warning] No ownership file for the realm Clarke
-[Warning] No ownership file for the realm Livirium
-[Warning] No ownership file for the realm Lomar
-[Warning] No ownership file for the realm Zenevie
-[Warning] No ownership file for the realm Yianna
-[Warning] No ownership file for the realm Biiria-Avram
-[Warning] No ownership file for the realm Girible
-[Warning] No ownership file for the realm Oppala
-[Warning] No ownership file for the realm Lupara
-[Warning] No ownership file for the realm Uxiana
-[Warning] No ownership file for the realm Illiana
-[Warning] No ownership file for the realm Eleana
-[Warning] No ownership file for the realm Pelagia
-[Warning] No ownership file for the realm Peleti
-[Warning] No ownership file for the realm Piridieti
-[Warning] No ownership file for the realm Romangha
-[Warning] No ownership file for the realm Erretanuia
-[Warning] No ownership file for the realm Lupen
-[Warning] No ownership file for the realm Upper Duchy
-[Warning] No ownership file for the realm Middle Duchy
-[Warning] No ownership file for the realm Lower Duchy
-[Warning] No ownership file for the realm Duxe Province
-[Warning] No ownership file for the realm Akkrada Province
-[Warning] No ownership file for the realm New Lupen
-[Warning] No ownership file for the realm Greater Greenhill
-[Warning] No ownership file for the realm Old Greenhill
-[Warning] No ownership file for the realm Redhill
-[Warning] No ownership file for the realm The Westhall Admiralty
-[Warning] No ownership file for the realm Goll-Gastogne
-[Warning] No ownership file for the realm Prianda
-[Warning] No ownership file for the realm Lovelhaus
-[Warning] No ownership file for the realm Dawnbreak
-[Warning] No ownership file for the realm Occelot
-[Warning] No ownership file for the realm Krama
-[Warning] No ownership file for the realm Polymeria
-[Warning] No ownership file for the realm Monomeria
-[Warning] No ownership file for the realm Grandhall
-[Warning] No ownership file for the realm Libernia
-[Warning] No ownership file for the realm Angelberg
-[Warning] No ownership file for the realm Dole
-[Warning] No ownership file for the realm Monkhe
-[Warning] No ownership file for the realm Honstadt
-[Warning] No ownership file for the realm Sudetana
-[Warning] No ownership file for the realm Mertz
 1 Auckland 7806981  
 	1278 Oldburough 4908236
 	1279 Aegis Island 4801229
@@ -247,8 +191,8 @@
 	1354 Zandalar 14706595
 	1355 Asse 12596301
 	1356 Boretera 7271093
-	1358 Ciriqhu 5508168
-	1357 Diril 14543983
+	1358 Diril 14543983
+	1357 Ciriqhu 5508168
 25 Limeria 7012182  
 	1561 Limerie 4163355
 26 Kani 1476360  
@@ -749,69 +693,70 @@
 	1592 Penda 11829397
 137 Sommer 2047633  
 	1593 Sommer 51057
-138 Baba Nagal 6128203  
-139 Theodorium 504063  
+138 Theodorium 504063  
 	1566 Theodorium 7174440
 	1567 Albigum 12659839
-140 Armorium 3173014  
+139 Armorium 3173014  
 	1558 Armorica 11980129
 	1559 Medionalum 15878929
 	1560 Alba 16563073
-141 Marnonga 11843328  
+140 Marnonga 11843328  
 	1568 Rapeto Camp 3745258
-142 Baragan 13421584  
+141 Baragan 13421584  
 	1584 Hrothgar Camp 4141726
 	1585 Icel Camp 13212458
-143 Gillis 7638138  
+142 Gillis 7638138  
 	1580 Gillstown 2227690
-144 Vindor 13405306  
+143 Vindor 13405306  
 	1583 Godwin 15607357
-145 Affion 10830136  
+144 Affion 10830136  
 	1546 Dalton 14396868
 	1547 Affion 16015100
-146 Pruzze 3497128  
+145 Pruzze 3497128  
 	1539 Pruzze 11156272
 	1540 Mankho 13565654
-147 Kanone 6645093  
+146 Kanone 6645093  
 	1544 Dora 6845929
 	1545 Kanonie 2458594
-148 Dual Commonwealth 11756901  
+147 Dual Commonwealth 11756901  
 	1527 Apitheta 7563916
 	1528 Brenchelo 7626681
-149 Olvile 5128504  
+148 Olvile 5128504  
 	1537 Olvile 6299319
 	1538 Kraz 16651508
-150 Lokkad 4893319  
+149 Lokkad 4893319  
 	1531 Wochto 7475176
 	1532 Lokkad 8363497
-151 Ashkad 4728726  
+150 Ashkad 4728726  
 	1486 Hochler 9966261
 	1487 Ashkad 16759696
-152 Gneisenau 9808519  
+151 Gneisenau 9808519  
 	1515 Gneiss 15156371
-153 Croeler 3092480  
+152 Croeler 3092480  
 	1395 Neu Croelerberg 1601922
 	1396 Danaes 9603453
 	1397 Reuthbund 15706190
 	1398 Sturmberg 10041181
 	1399 Croelerberg 16491287
 	1400 Obercroel 8476390
-154 Liberland 7237888  
-155 Northen Duchy 4737280  
+153 Northen Duchy 4737280  
 	1391 Nordberg 12254349
 	1392 Rotteberg 13837409
-156 Pierisia 6295866  
+154 Afurt 7237632  
+	1462 Afurt 9338406
+	1461 Edam 13695121
+155 Pierisia 6295866  
 	1382 Pierisia 324293
 	1383 Olmark 14852318
 	1384 Ebbonu 3730017
-157 Iol 3820098  
+156 Iol 3820098  
 	1276 Xanthi 676446
 	1277 Iolia 221813
-158 Assur 10373698  
+157 Assur 10373698  
 	1167 Sikka 520281
 	1168 Tangaria 14531164
 	1169 Uruk 9866035
-159 Gavala 10979463  
+158 Gavala 10979463  
 	1142 Jeria 8633706
 	1143 Sangaria 10112529
 	1144 Tagadir 2718754
@@ -821,24 +766,24 @@
 	1148 Abraham 7184096
 	1149 Yed 9770819
 	1150 Zavri 11971472
-160 Waterhill 4794946  
+159 Waterhill 4794946  
 	1322 Sarnford 10806511
 	1323 Waterhill 13667243
-161 Pecos 8999318  
+160 Pecos 8999318  
 	1327 Pecos 6121963
-162 Vazhai 9024150  
+161 Vazhai 9024150  
 	1314 Jarnurg 3053560
 	1315 Vazhai 9985891
-163 Totale 9926793  
+162 Totale 9926793  
 	1310 Totale 9495236
 	1311 Gottshalle 10074887
 	1312 Hennsberg 1650612
 	1313 Jaegerberg 8235574
-164 Lake Cities 10382667  
+163 Lake Cities 10382667  
 	812 Bariikhaghana 16646104
 	813 Chagha 4319491
 	814 Ostagha 8384535
-165 Shinghizhian 11575748  
+164 Shinghizhian 11575748  
 	613 Gonghan 15926483
 	614 Rughai 14676916
 	615 Yava Ma 14226323
@@ -916,14 +861,14 @@
 	1729 Agha 9079434
 	1730 Ikhaga 7438442
 	1731 Legho 7436604
-166 Jinghuan 12957403  
+165 Jinghuan 12957403  
 	887 Kraigzhan 1182722
 	888 Leth Vale 5595136
-167 Nanai 14141167  
+166 Nanai 14141167  
 	925 Changan'adu 10529854
-168 Kirigai 13549285  
+167 Kirigai 13549285  
 	889 Jinning 13700904
-169 Heavenly Kingdom 12689188  
+168 Heavenly Kingdom 12689188  
 	436 Lin 97326
 	437 Siquya 4270391
 	438 Niriqu 13518720
@@ -1011,7 +956,7 @@
 	522 Kancon 9321787
 	523 Isharhan 13491068
 	1728 Kirghgi 4211529
-170 Guanxhi 14201385  
+169 Guanxhi 14201385  
 	839 O'xi 7384065
 	840 Pupung 2475803
 	841 Bangon 1195616
@@ -1024,13 +969,13 @@
 	848 Guanxhi 11962073
 	512 Mong Ma 15831676
 	513 Ily Ma 12409304
-171 Vitala 15384876  
+170 Vitala 15384876  
 	919 Elling 3284464
 	920 Sallen 2791131
 	921 Itala 11518277
 	922 Nai 2885529
 	923 Viet Island 840771
-172 Khagaria 4998434  
+171 Khagaria 4998434  
 	301 Acamar 15730195
 	302 Bellatrix 4195244
 	303 Canopus 10367557
@@ -1117,27 +1062,27 @@
 	384 Leofric 14195615
 	385 Munderic 8287730
 	386 Nigaria 13047513
-173 Janaria 4998485  
+172 Janaria 4998485  
 	535 Janar 9626883
 	536 Ogdu 1546194
-174 Pii 3884643  
+173 Pii 3884643  
 	1029 Pyreli 1874311
 	1030 Pi'ili 14229276
-175 Poolo 8554239  
+174 Poolo 8554239  
 	1007 Popo 5482287
 	1008 Atoi 16320998
 	1009 Fjorland 14206663
 	1010 Lappa 5917245
 	1011 Pool 15400882
-176 Kiipi 2712460  
+175 Kiipi 2712460  
 	1074 Kiipi 9564374
-177 Eqie 11580159  
+176 Eqie 11580159  
 	1052 Gaatii 13863304
 	1053 Biili 14651428
 	1054 Kooki 14922667
 	1055 Alla 4873350
 	1056 Eqie 8386336
-178 Loo 5592967  
+177 Loo 5592967  
 	929 Bruno 12583043
 	930 Loo 9768
 	931 Dunii 16263031
@@ -1154,19 +1099,19 @@
 	942 Orii 4984033
 	943 Poo 6806441
 	944 Liini 10940806
-179 Uule 16745898  
+178 Uule 16745898  
 	1151 Uule 3786547
-180 Isnia 9023743  
+179 Isnia 9023743  
 	1110 Haad 7774977
 	1111 Ozii 8632678
 	1112 Isnia 11736799
 	1113 Isi 7415000
 	1114 Kornel 2576058
-181 Axxa 4548494  
+180 Axxa 4548494  
 	1071 Axxa 5335354
 	1072 Tiili 704886
 	1073 Artas 10952838
-182 Natt 3182222  
+181 Natt 3182222  
 	945 Tupel 7518434
 	946 Moria 3578664
 	947 Gorle 6096067
@@ -1182,7 +1127,7 @@
 	957 Atter Peak 13874352
 	958 Latal 12281200
 	959 Nathlier 433284
-183 Ool 11508735  
+182 Ool 11508735  
 	853 Stolisko 160274
 	854 Ool Peak 11894116
 	855 Peroo 7846325
@@ -1192,14 +1137,14 @@
 	859 Voskos Heights 5893195
 	860 Lisko 10444505
 	861 Obelia 7504615
-184 Suo 10195880  
+183 Suo 10195880  
 	867 Zouriel 5780740
 	868 Suzo 11918136
 	869 Amathia 16091201
 	870 Veria 8628106
 	871 Uriel 13214077
 	872 Bothe 3334532
-185 Embarga 10201000  
+184 Embarga 10201000  
 	754 Yovlivar 9480541
 	755 Popovly 8335209
 	756 Boryel-Risk 3843638
@@ -1235,34 +1180,98 @@
 	786 Garga 7232378
 	787 Herapol 12300830
 	788 Yasa 2838488
-186 Alois 10223528  
+185 Alois 10223528  
 	862 San Jorge 4047327
 	863 Ellio 7112492
 	864 Aloisse 6831672
 	865 Boton 10244462
-187 Bala 10188968  
+186 Bala 10188968  
 	688 Cysgov 6982025
 	689 Dinovka-Petrograd 9773437
 	690 Bala 862897
 	691 Olesya 4066958
 	692 Goripillia 9582976
-188 Col 4106152  
-189 Vanghuazi 14404809  
-190 Fuanxi 8550289  
-191 Erhuangzhi 12988227  
-192 Xeria 15677777  
-193 Julia-Magrada 6603885  
-194 Goodman 5212505  
-195 Thalia 7229033  
-196 Maria 6373475  
-197 Blanca Mana 2313833  
-198 Clarke 2121792  
-199 Livirium 6639159  
-200 Lomar 4416333  
-201 Zenevie 3829760  
-202 Yianna 2244707  
-203 Biiria-Avram 994144  
-204 Argostolou 2439252  
+187 Col 4106152  
+	595 Darkwood Realm 7017896
+	596 Erebor 10670035
+	597 Fangorn 6764926
+	598 Gondor 2408466
+	599 Harad 4509179
+188 Vanghuazi 14404809  
+	539 Pegasus 10780900
+	540 Quetzalcoatl 14710577
+	541 Roc 5556903
+	542 Scylla 7136178
+	543 Typhon 9514684
+	544 Undine 3019825
+	545 Valkyrie 11403642
+	546 Wendigo 8150787
+	547 Xelhua 170293
+	548 Ymir 11213437
+	549 Zidahn 14764868
+	550 Anhur 1087988
+	551 Bastet 10644986
+	552 Chronos 144063
+	553 Dionysus 10048430
+	554  Osiris 13908786
+	555 Freya Cult 1922229
+	556 Ganesha 14485667
+	557 Horus 8504421
+	558 Isis 7532646
+	559 Janus 1898514
+189 Fuanxi 8550289  
+	730 Fuanxi 14379811
+	731 Clonmacnoise 8607038
+	732 Dingle 16264985
+	733 Emain Macha 10839581
+	734 Fingal 16081846
+	735 Jinxi 5476687
+	736 Howth 2710354
+	737 Inishmore 14822185
+	738 Jerpoint 15232320
+	739 Kerhzi 10980097
+	740 Lismore 9039830
+	741 Monasterboice 16319532
+	742 Navan 6305131
+	743 Ouessant 2878975
+	744 Puilboreau 12883282
+	745 Quin Friary 9738959
+	746 RockofCashel 550369
+	747 Skellig 9003763
+	748 Tara 8649326
+	749 Urlaur 6330815
+	750 Valentia 9087310
+	751 Honzhi 7115912
+	752 Xenophon 7522263
+	753 Youghal 371365
+190 Erhuangzhi 12988227  
+	904 Erhuangzhi 12892558
+191 Xeria 15677777  
+	924 Xeria 12227243
+192 Julia-Magrada 6603885  
+	1012 Julia-Magrada 15815057
+193 Goodman 5212505  
+	1140 Saul 1360560
+	1141 Goodman 8019139
+194 Thalia 7229033  
+	1492 Thalia 6652515
+195 Maria 6373475  
+	1522 Maria 2584459
+196 Blanca Mana 2313833  
+	1542 Blanca Mana 2753035
+197 Clarke 2121792  
+	1521 Clarke 12116634
+198 Livirium 6639159  
+	1502 LIvirium 12848243
+199 Lomar 4416333  
+	1511 Lomar 16488123
+200 Zenevie 3829760  
+	1493 Zenevie 14553850
+201 Yianna 2244707  
+	1503 Yianna 378948
+202 Biiria-Avram 994144  
+	1489 Biiria 10570991
+203 Argostolou 2439252  
 	560 Anatolike Akte 15288274
 	561 Dytike Akte 4409106
 	562 Mizithras 9790268
@@ -1327,14 +1336,14 @@
 	1725 Neapoli 5116189
 	1726 Agathi 6299487
 	1733 Trapezi 35887
-205 Georgia 3362418  
+204 Georgia 3362418  
 	537 Nea Chora 2816544
 	538 Neo Loutraki 3570264
-206 Suhkara 4562590  
+205 Suhkara 4562590  
 	1019 Suhkara 5280837
 	1020 Shattrah 1819765
 	1732 Cherids 3575591
-207 Kanade 7143429  
+206 Kanade 7143429  
 	1294 Kazuki 15868393
 	1295 Kyo 2156086
 	1296 Oda 1875266
@@ -1346,13 +1355,13 @@
 	1302 Imai Ko 3671700
 	1303 Wada 8257671
 	1304 Kawaguchi 15155342
-208 Shinji 11993093  
+207 Shinji 11993093  
 	1268 Chuko 2996365
 	1269 Shinjiku 12140457
 	1270 Kimura 4055728
 	1271 Kobe 2362379
 	1272 Ajiku 14231077
-209 Mihishima 14680075  
+208 Mihishima 14680075  
 	1364 Kebo 13094629
 	1365 Rukyo 7325384
 	1366 Ru 1104789
@@ -1364,9 +1373,9 @@
 	1372 Redridge Mountain 8975855
 	1373 Takahiro 10320077
 	1374 Sasaki 27627
-210 Disire 4543069  
+209 Disire 4543069  
 	1026 Disire 721564
-211 Osa 7174713  
+210 Osa 7174713  
 	999 Lock 558179
 	1000 Kene 15468489
 	1001 Avram 11833348
@@ -1376,20 +1385,20 @@
 	1005 Dori 216213
 	1006 Amdal 8009272
 	1671 Osava 9124909
-212 United Duchies 6921728  
+211 United Duchies 6921728  
 	1116 Consworth 2531561
-213 Rimera 5274169  
+212 Rimera 5274169  
 	1152 Phames 9163668
 	1153 Lorey 1325856
-214 Concord 8428361  
+213 Concord 8428361  
 	1201 Costa 2646589
-215 Jevril 5929545  
+214 Jevril 5929545  
 	1138 Jervil 8796062
-216 Ogg'dtberg 8887136  
+215 Ogg'dtberg 8887136  
 	1065 Oggdo 4230131
-217 Veneri 7444827  
+216 Veneri 7444827  
 	1154 Veneri 4287040
-218 Groener 6315612  
+217 Groener 6315612  
 	1021 Glaide 1921230
 	1022 Groener Mines 12821181
 	1665 Ariel 5725809
@@ -1398,23 +1407,23 @@
 	1668 Benna 6004575
 	1669 Lovestein 8287356
 	1670 Menthus 5445448
-219 Noske 4472716  
+218 Noske 4472716  
 	928 Noskegrad 13519901
-220 Freikorp 16748277  
+219 Freikorp 16748277  
 	1023 Monte Avaro 7743147
-221 Batltitia 16748125  
+220 Batltitia 16748125  
 	1027 Ferei 2127282
-222 Welmar 4099677  
+221 Welmar 4099677  
 	998 Welmar 10263911
-223 Tyriel 4025484  
+222 Tyriel 4025484  
 	916 Tyriel 7646464
-224 Ostyriel 6120332  
+223 Ostyriel 6120332  
 	965 Maria 3819588
-225 Antiriel 2171169  
+224 Antiriel 2171169  
 	1016 Gornizi 1638791
 	1017 Anthiriel 12230073
 	1018 Tuplia 5526997
-226 Velvelot 5204105  
+225 Velvelot 5204105  
 	1075 Pader 3448016
 	1076 Velve 16355038
 	1077 Bashton 4993644
@@ -1423,16 +1432,16 @@
 	1673 Coruni 5596268
 	1740 Damien 2907478
 	1743 Veilgarden 1971800
-227 Wottier 3627657  
+226 Wottier 3627657  
 	1063 Wottier 7311944
 	1064 Malorne Grove 1160926
-228 Prunel 3620489  
+227 Prunel 3620489  
 	1117 Prunel 4562442
-229 Engels 12016910  
+228 Engels 12016910  
 	1170 Bruno 10341450
-230 Njol 12017001  
+229 Njol 12017001  
 	1211 Njola 14292041
-231 Ludeland State 2370690  
+230 Ludeland State 2370690  
 	1221 Heggs 14613530
 	1222 Conrad 13919805
 	1223 Wilfrey 2971572
@@ -1441,7 +1450,7 @@
 	1226 Zelda 11827778
 	1227 Lykourgos 12889911
 	1228 Hagger 5013654
-232 Ludeland 11510903  
+231 Ludeland 11510903  
 	1259 Garth 2563829
 	1260 Cornifex 12086167
 	1261 Curbland 8459106
@@ -1453,7 +1462,7 @@
 	1267 Pearlside Island 3138545
 	1694 Avutel 6455437
 	1695 Noglia 9131312
-233 The Governorate 7153573  
+232 The Governorate 7153573  
 	1402 Grand Basillica 10434668
 	1681 Longida 5082433
 	1682 Avara 4307754
@@ -1466,11 +1475,11 @@
 	1689 Gerland 7094102
 	1690 Gina 3261833
 	1691 Kouvas 8501650
-234 Falatzen 6389155  
+233 Falatzen 6389155  
 	1394 Falacrow 1570032
 	1692 Konitze 3099466
 	1693 Germ 5011832
-235 Franconie 4342638  
+234 Franconie 4342638  
 	1189 Onyon 14932022
 	1190 Pedantic City 8090305
 	1191 Ytaia 2047051
@@ -1481,7 +1490,7 @@
 	1196 Jooms 12233100
 	1197 Wulfric 7363282
 	1198 Xanthia 2041859
-236 Siera-Perideaux 6915237  
+235 Siera-Perideaux 6915237  
 	966 Bienco 14997587
 	967 Sierra 4670477
 	968 Pown 13432540
@@ -1514,29 +1523,29 @@
 	995 Rethbran 16737476
 	996 Essena 8583170
 	997 Tetherra 4122474
-237 Lothair-Saint Erz 6922159  
+236 Lothair-Saint Erz 6922159  
 	960 Lothair 2016599
 	961 Saint Erz 7293524
 	962 Lothar 6460902
 	963 Agapisha 6558072
 	964 Ironforge 14494323
-238 Abbote 5153911  
+237 Abbote 5153911  
 	1135 Teinas 904565
 	1136 Mithrilio 8701664
 	1137 Abbote 9007562
-239 Conclavia 5131895  
+238 Conclavia 5131895  
 	1171 Pondicello 6089227
 	1172 Conclavio 4083424
 	1744 Lamna 3619943
-240 Penelope 7696725  
+239 Penelope 7696725  
 	1080 Aori 12742205
 	1081 Elli 7733747
 	1082 Penelopopolis 13457982
-241 Herztog 9653879  
+240 Herztog 9653879  
 	1239 Herztog 5297456
-242 Pointe 7713365  
+241 Pointe 7713365  
 	1206 Pontos 8486773
-243 Bolle 7621225  
+242 Bolle 7621225  
 	293 Silghan 5900596
 	294 Tiwuan 4029906
 	295 Ulliang 14208026
@@ -1545,7 +1554,7 @@
 	298 Xang 2559001
 	299 Zilli 13563188
 	300 Zhan 4444175
-244 Author 6671564  
+243 Author 6671564  
 	402 Doda 15373653
 	403 Eghzhou 12920029
 	404 Funzhou 12909177
@@ -1554,25 +1563,79 @@
 	407 Ida 12275191
 	408 Alingol League 7366673
 	409 Koolingol 6151766
-245 Girible 6829617  
-246 Oppala 6901362  
-247 Lupara 4101993  
-248 Uxiana 14718825  
-249 Illiana 6639308  
-250 Eleana 7884402  
-251 Pelagia 5207924  
-252 Peleti 4372317  
-253 Piridieti 2966886  
-254 Romangha 9090909  
-255 Erretanuia 10171182  
-256 Lupen 11876918  
-257 Upper Duchy 12664378  
-258 Middle Duchy 13189436  
-259 Lower Duchy 14042432  
-260 Duxe Province 14698563  
-261 Akkrada Province 11023922  
-262 New Lupen 14698601  
-263 United Provinces Of Southern Westhall 5592513  
+244 Girible 6829617  
+	394 Gonickle 16385535
+	395 Betheg 12411105
+	396 Xenthi 5221507
+	397 Yric 1594446
+	398 Zeb 8766383
+	399 Girible 16737038
+	400 Nogni 15900632
+245 Oppala 6901362  
+	524 Oppala 3129297
+246 Lupara 4101993  
+	387 Lupara 2025664
+	388 Perala 15488273
+	389 Purl 10406198
+	390 Rora 10399387
+	391 Rule 5664939
+	392 Tig 3241934
+247 Uxiana 14718825  
+	401 Uxiana 13099383
+248 Illiana 6639308  
+	157 Iliana 11833787
+249 Eleana 7884402  
+	159 Eleana 812951
+250 Pelagia 5207924  
+	264 Pelagia 14654819
+251 Peleti 4372317  
+	265 Peresdo 2189821
+	266 Ragrano 523052
+	267 Geras 16432985
+	268 Reteras 6627058
+	269 Uther 11764830
+	270 Evel 5200650
+	271 Ratio 10751585
+	272 Zafiu 1771468
+	273 Seray 2142902
+	274 Peleti 1931403
+	275 Azamo 8242612
+	276 Balna 11207836
+	277 Chogli 1154735
+	278 Dewi 1769046
+	279 Elurel 3182845
+	280 Freyis 12565774
+	281 Hapata 3273204
+252 Piridieti 2966886  
+	284 Sidisi 253900
+	285 Katheli 2906159
+	286 Lokerns 5107069
+	287 Piri 13633567
+	288 Nozada 2167936
+	289 Ounis 11238668
+253 Romangha 9090909  
+	393 Romangha 10039410
+254 Erretanuia 10171182  
+	160 Carni 3704559
+	161 Mon 4631580
+	162 Lordareum 10634120
+	163 Lugo 11974302
+	164 Erretuania 15626441
+255 Lupen 11876918  
+	263 Akkrada 13905395
+256 Upper Duchy 12664378  
+	290 Sofia 14199596
+257 Middle Duchy 13189436  
+	292 Aria 12847062
+258 Lower Duchy 14042432  
+	291 Terpsithea 1182540
+259 Duxe Province 14698563  
+	158 Duxe 5891241
+260 Akkrada Province 11023922  
+	282 Hogger 15832857
+261 New Lupen 14698601  
+	283 New Lupen 6887656
+262 United Provinces Of Southern Westhall 5592513  
 	1031 Leastshire 16329733
 	1032 Evergreen 15149742
 	1033 Flint 885888
@@ -1588,9 +1651,9 @@
 	1043 Rachel Port 5009264
 	1044 Sentinel Island 6175634
 	1045 Mills 10970077
-264 New Port 4474009  
+263 New Port 4474009  
 	1046 New Port 9720510
-265 United Provinces Of Southern Austoria 9345694  
+264 United Provinces Of Southern Austoria 9345694  
 	891 Jefferson 1780897
 	892 Scone Hill 12545991
 	893 Cliffort 4634818
@@ -1603,7 +1666,7 @@
 	900 Winston 13398500
 	901 Great Plain 7073413
 	902 Earl 11350714
-266 United Provinces Of Austoria 5614273  
+265 United Provinces Of Austoria 5614273  
 	881 Manchester 13191980
 	882 Charlestown-on-ryne 8009710
 	883 Gundon 14876761
@@ -1616,7 +1679,7 @@
 	1737 Upton 3684408
 	1738 Leanwich 7225169
 	1739 Million City 6515564
-267 Progoda 5872504  
+266 Progoda 5872504  
 	697 Liasnaw 14075911
 	698 Murow 12278581
 	699 Nantiv 11411043
@@ -1645,48 +1708,48 @@
 	722 Danask 9177910
 	723 Karnagew 13003606
 	724 Rviv 7956192
-268 Qiridiyah 5685146  
+267 Qiridiyah 5685146  
 	911 Qiridiyah 6503554
 	912 Qirilium 15543410
-269 Nananite Qiridia 11965293  
+268 Nananite Qiridia 11965293  
 	1013 Al Basid 14460997
 	1014 Jair 1405240
 	1015 Al Mada 333525
-270 Migitia 6377030  
+269 Migitia 6377030  
 	1024 Gul 10568963
 	1025 Migitus 11496240
-271 Fiol 6388806  
+270 Fiol 6388806  
 	1028 Fiol 5713629
-272 Teurotia 13223363  
+271 Teurotia 13223363  
 	926 Ulbach 2723173
 	927 Teurotia 12558220
-273 South Qrana 6411105  
+272 South Qrana 6411105  
 	1066 Myra 6847730
 	1067 Ghavan 15987782
 	1068 Kutsh 4939097
 	1069 Dole 14426775
 	1070 Terium 1092969
-274 Qrana 5684310  
+273 Qrana 5684310  
 	913 Al-Qiri 11565196
 	914 Qran 1411642
 	915 Tirinth 9031400
-275 North Qrana 4759112  
+274 North Qrana 4759112  
 	805 Sina 4431945
 	806 Durze 6845368
 	807 Idala 10188326
 	808 Emiri 4658686
 	809 Galid 14007211
 	810 Lodrick 11653783
-276 Violenz 13205699  
+275 Violenz 13205699  
 	903 Violenz 16558319
-277 Rineria 6127811  
+276 Rineria 6127811  
 	873 Euzin 2741003
 	874 Steel 1630332
 	875 Yra 6976578
 	876 Zordio 9042631
 	877 Rinari 14801782
 	878 Baji 14451386
-278 Middle Westhall 4871635  
+277 Middle Westhall 4871635  
 	830 Cedar Rapids 3744441
 	831 Gabe City 11846168
 	832 South Valley 10944226
@@ -1696,56 +1759,103 @@
 	836 Lateral 7887235
 	837 Granary 319648
 	838 Newel 9012134
-279 Qiriyadaziz 6127721  
+278 Qiriyadaziz 6127721  
 	827 Aga'lil 7520235
 	828 Qiriyad 199821
 	829 Ulami 13481048
-280 Taullens 6384030  
+279 Taullens 6384030  
 	727 Ynsmark 9251620
 	728 Taullens 4964737
 	729 Askhus 9898077
-281 Qini-Qadar 6395753  
+280 Qini-Qadar 6395753  
 	802 Qini 16393936
-282 Moskov 11698281  
+281 Moskov 11698281  
 	799 Moskoviev 2844240
-283 Novhall 6113897  
+282 Novhall 6113897  
 	826 Novhall 11428873
-284 Episkope 4606645  
+283 Episkope 4606645  
 	592 Giannitsa 15525625
-285 Barbaria 4606503  
+284 Barbaria 4606503  
 	725 Vandalia 944446
-286 Saint Halle 4079177  
+285 Saint Halle 4079177  
 	726 Saint Halle 15916252
-287 Sunderland 8928841  
+286 Sunderland 8928841  
 	686 Alton 5440437
 	687 Summersby 2291818
-288 Greater Greenhill 8939849  
-289 Old Greenhill 8882025  
-290 Redhill 12535880  
-291 The Westhall Admiralty 1012671  
-292 Goll-Gastogne 3811134  
-293 Prianda 8867433  
-294 Lovelhaus 3823422  
-295 Dawnbreak 3825982  
-296 Occelot 120  
-297 Krama 3823479  
-298 Polymeria 5213792  
-299 Monomeria 16743736  
-300 Grandhall 16757248  
-301 Libernia 6538283  
-302 Angelberg 5651002  
-303 Dole 11039346  
-304 Monkhe 13536396  
-305 Honstadt 9527906  
-306 Sudetana 16230568  
-307 Mertz 14390677  
-308 Lower Mertz 5595746  
+287 Greater Greenhill 8939849  
+	593 Belerland 16452646
+	594 Calenhad 5743506
+288 Old Greenhill 8882025  
+	612 Greenhill 11132040
+289 Redhill 12535880  
+	693 Newvile 7542514
+	694 Toad 4984397
+	695 Redhill 9014781
+	696 Nework 9698669
+290 The Admiralty 1012671  
+	525 Borea 1987751
+	526 Carybdie 394598
+	527 Cherse 5324154
+	528 Kolon 6907469
+	529 Finn 12249674
+	530 Geryon 11417308
+	531 Hydrea 11514478
+	532 Viel 2738793
+	533 Werke 8775994
+	534 Gerne 3111241
+291 Goll-Gastogne 3811134  
+	811 Goll 4572461
+292 Prianda 8867433  
+	789 Prianda 2727184
+293 Lovelhaus 3823422  
+	825 Lovelhaus 5148540
+294 Dawnbreak 3825982  
+	823 Dawnbreak 708533
+	824 Vaul 15063000
+295 Occelot 120  
+	849 Occelot 6741102
+296 Krama 3823479  
+	852 Krama 15805780
+297 Polymeria 5213792  
+	800 Azoto 12571011
+	801 Polymeri 14741044
+298 Monomeria 16743736  
+	816 Monomeria 9239465
+299 Grandhall 16757248  
+	815 Grandhall 2063744
+300 Libernia 6538283  
+	803 Libernia 7792064
+	804 Traudheim 12620912
+301 Angelberg 5651002  
+	792 Olmark 10476001
+	793 Koenig 16651842
+	794 Thomberg 6968
+	795 Barone 1003565
+	796 Alesia 9904524
+	797 Angelberg 195008
+	798 Keppsteinberg 12206387
+302 Dole 11039346  
+	822 Dule 5443237
+303 Monkhe 13536396  
+	790 Monkhe 2033459
+	791 Gorling 7927722
+304 Honstadt 9527906  
+	817 Honstadt 3397115
+	818 Altberg 8156643
+	819 Groznan 13780938
+	820 Athale 10597403
+	821 Wilhelmstadt 5450048
+305 Sudetana 16230568  
+	851 Sudetane 1590465
+306 Mertz 14390677  
+	850 Merzi 937453
+307 Lower Mertz 5595746  
 	866 Katw Merzi 7547449
-309 New Mountain 4218927  
+308 New Mountain 4218927  
 	879 Neoriths 14965757
-310 Riva 6306897  
-	880 Holafat 6672554
-311 Derby-Karonda 4897491  
+309 Riva 6306897  
+	880 Riva 6672554
+310 Derby-Karonda 4897491  
 	600 Vitse 3328932
 	601 Hetaman 5776759
 	602 Orlov 2180830
@@ -1758,7 +1868,7 @@
 	609 Sirov 7594231
 	610 Tulusko 5518340
 	611 Derbytsov 9965670
-312 Pollong 6113640  
+311 Pollong 6113640  
 	410 Lionitz 15538991
 	411 Kerchi 9144583
 	412 Neva 10589002
@@ -1785,11 +1895,11 @@
 	433 Iberow 15200868
 	434 Jotzheim 12569391
 	435 Kroklin 10737402
-313 Ends 11972286  
+312 Ends 11972286  
 	1155 Ends 8112736
-314 Dantonxhi 15783700  
+313 Dantonxhi 15783700  
 	1678 Dantonxhi 4495416
-315 Uncolonised 16777215  
+314 Uncolonised 16777215  
 	1 Oakhaven 3379802
 	2 Eldoria 683045
 	3 Valoria 15693552

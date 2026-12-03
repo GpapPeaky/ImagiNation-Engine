@@ -155,17 +155,17 @@
 155 "Emberstrike" 231 214 49
 156 "Frostfire" 177 6 97
 
-157 "Gloomspire" 180 145 187
+157 "Iliana" 180 145 187
 
-158 "Hellfire" 89 228 169
+158 "Duxe" 89 228 169
 
-159 "Ironforge" 12 103 151
+159 "Eleana" 12 103 151
 
-160 "Jolund" 56 134 239
-161 "Kaldorei" 70 172 28
-162 "Lordaeron" 162 67 136
-163 "Mulgore" 182 182 158
-164 "Netherstorm" 238 112 201
+160 "Carni" 56 134 239
+161 "Mon" 70 172 28
+162 "Lordareum" 162 67 136
+163 "Lugo" 182 182 158
+164 "Erretuania" 238 112 201
 
 165 "Outland" 179 218 116
 166 "Norland" 112 97 8
@@ -266,44 +266,44 @@
 261 "Liadrin" 190 182 232
 262 "Malorne" 152 175 67
 
-263 "Nefarian" 212 45 243
+263 "Akkrada" 212 45 243
 
-264 "Onu" 223 157 99
+264 "Pelagia" 223 157 99
 
-265 "Perenolde" 33 105 253
-266 "Ragnaros" 7 251 44
-267 "Sargeras" 250 191 89
-268 "Terenas" 101 30 242
+265 "Peresdo" 33 105 253
+266 "Ragrano" 7 251 44
+267 "Geras" 250 191 89
+268 "Reteras" 101 30 242
 269 "Uther" 179 132 94
-270 "Velen" 79 91 10
-271 "Wrathion" 164 14 97
-272 "Xavius" 27 7 204
-273 "Ysera" 32 178 182
-274 "Zuljin" 29 120 139
-275 "Archimonde" 125 197 180
-276 "Balnazzar" 171 4 156
-277 "Chogall" 17 158 175
-278 "Deathwing" 26 254 86
-279 "Elune" 48 144 253
-280 "Freya" 191 189 14
-281 "Guldan" 49 241 244
+270 "Evel" 79 91 10
+271 "Ratio" 164 14 97
+272 "Zafiu" 27 7 204
+273 "Seray" 32 178 182
+274 "Peleti" 29 120 139
+275 "Azamo" 125 197 180
+276 "Balna" 171 4 156
+277 "Chogli" 17 158 175
+278 "Dewi" 26 254 86
+279 "Elurel" 48 144 253
+280 "Freyis" 191 189 14
+281 "Hapata" 49 241 244
 
 282 "Hogger" 241 151 25
 
-283 "Illidan" 105 24 232
+283 "New Lupen" 105 24 232
 
-284 "Jaraxxus" 3 223 204
-285 "Kaelthas" 44 88 47
-286 "Loken" 77 237 125
-287 "Malygos" 208 8 31
-288 "Nozdormu" 33 20 128
-289 "Onyx" 171 125 12
+284 "Sidisi" 3 223 204
+285 "Katheli" 44 88 47
+286 "Lokerns" 77 237 125
+287 "Piri" 208 8 31
+288 "Nozada" 33 20 128
+289 "Ounis" 171 125 12
 
-290 "Pterrordax" 216 171 44
+290 "Sofia" 216 171 44
 
-291 "Quilboar" 18 11 76
+291 "Terpsithea" 18 11 76
 
-292 "Rexxar" 196 7 214
+292 "Aria" 196 7 214
 
 293 "Silghan" 90 9 52
 294 "Tiwuan" 61 125 210
@@ -401,24 +401,24 @@
 385 "Munderic" 126 117 242
 386 "Nigaria" 199 22 217
 
-387 "Odo" 30 232 192
-388 "Penda" 236 85 17
-389 "Quendreda" 158 201 54
-390 "Roric" 158 174 155
-391 "Sigeric" 86 112 171
-392 "Tostig" 49 119 206
+387 "Lupara" 30 232 192
+388 "Perala" 236 85 17
+389 "Purl" 158 201 54
+390 "Rora" 158 174 155
+391 "Rule" 86 112 171
+392 "Tig" 49 119 206
 
-393 "Uhtred" 153 48 114
+393 "Romangha" 153 48 114
 
-394 "Vortigern" 250 5 255
-395 "Wulfric" 189 96 225
-396 "Xene" 79 172 131
+394 "Gonickle" 250 5 255
+395 "Betheg" 189 96 225
+396 "Xenthi" 79 172 131
 397 "Yric" 24 84 78
 398 "Zeb" 133 195 175
-399 "Agatha" 255 99 14
-400 "Bertha" 242 159 216
+399 "Girible" 255 99 14
+400 "Nogni" 242 159 216
 
-401 "Cuthburga" 199 225 119
+401 "Uxiana" 199 225 119
 
 402 "Doda" 234 149 85
 403 "Eghzhou" 197 36 221
@@ -545,18 +545,18 @@
 522 "Kancon" 142 61 59
 523 "Isharhan" 205 219 124
 
-524 "Abzu" 47 191 209
+524 "Oppala" 47 191 209
 
-525 "Boreas" 30 84 167
-526 "Charybdis" 6 5 102
-527 "Drakon" 81 61 122
-528 "Erebus" 105 102 77
-529 "Fafnir" 186 234 74
+525 "Borea" 30 84 167
+526 "Carybdie" 6 5 102
+527 "Cherse" 81 61 122
+528 "Kolon" 105 102 77
+529 "Finn" 186 234 74
 530 "Geryon" 174 54 220
-531 "Hydra" 175 178 110
-532 "Icarus" 41 202 105
-533 "Jormungandr" 133 233 58
-534 "Kharybdis" 47 121 73
+531 "Hydrea" 175 178 110
+532 "Viel" 41 202 105
+533 "Werke" 133 233 58
+534 "Gerne" 47 121 73
 
 535 "Janar" 146 229 3
 536 "Ogdu" 23 151 210
@@ -574,7 +574,7 @@
 546 "Wendigo" 124 95 3
 547 "Xelhua" 2 153 53
 548 "Ymir" 171 26 125
-549 "Ziz" 225 75 68
+549 "Zidahn" 225 75 68
 550 "Anhur" 16 153 244
 551 "Bastet" 162 109 250
 552 "Chronos" 2 50 191
@@ -621,8 +621,8 @@
 
 592 "Giannitsa" 236 230 249
 
-593 "Beleriand" 251 12 38
-594 "Calimshan" 87 163 146
+593 "Belerland" 251 12 38
+594 "Calenhad" 87 163 146
 
 595 "Darkwood Realm" 107 21 168
 596 "Erebor" 162 207 211
@@ -643,7 +643,7 @@
 610 "Tulusko" 84 52 4
 611 "Derbytsov" 152 16 102
 
-612 "Valinor" 169 220 136
+612 "Greenhill" 169 220 136
 
 613 "Gonghan" 243 4 211
 614 "Rughai" 223 243 180
@@ -728,10 +728,10 @@
 691 "Olesya" 62 14 142
 692 "Goripillia" 146 57 128
 
-693 "Heryn" 115 22 242
-694 "Illtud" 76 14 77
-695 "Juon" 137 141 253
-696 "Koad" 147 253 109
+693 "Newvile" 115 22 242
+694 "Toad" 76 14 77
+695 "Redhill" 137 141 253
+696 "Nework" 147 253 109
 
 697 "Liasnaw" 214 200 7
 698 "Murow" 187 91 53
@@ -770,16 +770,16 @@
 728 "Taullens" 75 193 129
 729 "Askhus" 151 8 93
 
-730 "Blasket" 219 107 35
+730 "Fuanxi" 219 107 35
 731 "Clonmacnoise" 131 85 62
 732 "Dingle" 248 47 25
 733 "Emain Macha" 165 102 29
 734 "Fingal" 245 99 182
-735 "Glendalough" 83 145 79
+735 "Jinxi" 83 145 79
 736 "Howth" 41 91 82
 737 "Inishmore" 226 43 41
 738 "Jerpoint" 232 109 64
-739 "Kells Abbey" 167 139 1
+739 "Kerhzi" 167 139 1
 740 "Lismore" 137 239 214
 741 "Monasterboice" 249 4 44
 742 "Navan" 96 53 107
@@ -791,7 +791,7 @@
 748 "Tara" 131 250 110
 749 "Urlaur" 96 153 191
 750 "Valentia" 138 169 78
-751 "Waterford" 108 148 136
+751 "Honzhi" 108 148 136
 752 "Xenophon" 114 199 215
 753 "Youghal" 5 170 165
 
@@ -831,28 +831,28 @@
 787 "Herapol" 187 178 30
 788 "Yasa" 43 79 216
 
-789 "Kallatis" 41 157 16
+789 "Prianda" 41 157 16
 
-790 "Mesembria" 31 7 51
-791 "Odessus" 120 247 170
+790 "Monkhe" 31 7 51
+791 "Gorling" 120 247 170
 
-792 "Phaselis" 159 217 225
-793 "Sestos" 254 22 66
-794 "Tomis" 0 27 56
-795 "Uluburun" 15 80 45
-796 "Xanthi" 151 33 140
-797 "Yalova" 2 249 192
-798 "Zeleia" 186 65 51
+792 "Olmark" 159 217 225
+793 "Koenig" 254 22 66
+794 "Thomberg" 0 27 56
+795 "Barone" 15 80 45
+796 "Alesia" 151 33 140
+797 "Angelberg" 2 249 192
+798 "Keppsteinberg" 186 65 51
 
 799 "Moskoviev" 43 102 80
 
-800 "Bertha Vale" 191 209 131
-801 "Senshuhuo" 224 238 52
+800 "Azoto" 191 209 131
+801 "Polymeri" 224 238 52
 
 802 "Qini" 250 38 208
 
-803 "Ealswith Hold" 118 229 192
-804 "Frideswide Fens" 192 148 112
+803 "Libernia" 118 229 192
+804 "Traudheim" 192 148 112
 
 805 "Sina" 67 160 73
 806 "Durze" 104 115 184
@@ -861,27 +861,27 @@
 809 "Galid" 213 187 171
 810 "Lodrick" 177 210 151
 
-811 "Mildred Sands" 69 197 45
+811 "Goll" 69 197 45
 
 812 "Bariikhaghana" 253 255 216
 813 "Chagha" 65 233 3
 814 "Ostagha" 127 240 23
 
-815 "Quenburga Peak" 31 125 128
+815 "Grandhall" 31 125 128
 
-816 "Ricula Camp" 140 251 169
-817 "Sexburga Market" 51 213 251
-818 "Thane Tomb" 124 117 227
-819 "Uul Temple" 210 71 202
-820 "Valda Grove" 161 180 27
-821 "Wilfrida Dungeon" 83 41 64
+816 "Monomeria" 140 251 169
+817 "Honstadt" 51 213 251
+818 "Altberg" 124 117 227
+819 "Groznan" 210 71 202
+820 "Athale" 161 180 27
+821 "Wilhelmstadt" 83 41 64
 
-822 "Xandra Capital" 83 14 165
+822 "Dule" 83 14 165
 
-823 "Ymma Tower" 10 207 181
-824 "Zelda Vault" 229 215 216
+823 "Dawnbreak" 10 207 181
+824 "Vaul" 229 215 216
 
-825 "Asgard Plains" 78 143 124
+825 "Lovelhaus" 78 143 124
 
 826 "Novhall" 174 100 9
 
@@ -910,13 +910,13 @@
 847 "Urukhai" 148 226 195
 848 "Guanxhi" 182 134 217
 
-849 "Yria Province" 102 220 110
+849 "Occelot" 102 220 110
 
-850 "Zion Mount" 14 77 237
+850 "Merzi" 14 77 237
 
-851 "Aachen Palace" 24 68 193
+851 "Sudetane" 24 68 193
 
-852 "Babylon Tower" 241 45 84
+852 "Krama" 241 45 84
 
 853 "Stolisko" 2 114 18
 854 "Ool Peak" 181 125 100
@@ -951,7 +951,7 @@
 
 879 "Neoriths" 228 91 253
 
-880 "Holafat" 101 208 170
+880 "Riva" 101 208 170
 
 881 "Manchester" 201 75 44
 882 "Charlestown-on-ryne" 122 55 238
@@ -982,7 +982,7 @@
 
 903 "Violenz" 252 168 239
 
-904 "Bregor Marches" 196 185 142
+904 "Erhuangzhi" 196 185 142
 
 905 "Valourian" 111 208 2
 906 "Saint Anna" 103 89 182
@@ -1009,7 +1009,7 @@
 922 "Nai" 44 7 153
 923 "Viet Island" 12 212 67
 
-924 "Wulfburg Castle" 186 146 171
+924 "Xeria" 186 146 171
 
 925 "Changan'adu" 160 172 62
 
@@ -1109,7 +1109,7 @@
 1010 "Lappa" 90 74 61
 1011 "Pool" 234 255 178
 
-1012 "Ironstrider Base" 241 81 145
+1012 "Julia-Magrada" 241 81 145
 
 1013 "Al Basid" 220 168 69
 1014 "Jair" 21 113 56
@@ -1272,8 +1272,8 @@
 
 1139 "Blue Cross City" 230 132 200
 
-1140 "Ogma Planet" 20 194 176
-1141 "Piautos Orbit" 122 92 195
+1140 "Saul" 20 194 176
+1141 "Goodman" 122 92 195
 
 1142 "Jeria" 131 189 106
 1143 "Sangaria" 154 78 17
@@ -1546,8 +1546,8 @@
 1354 "Zandalar" 224 103 163
 1355 "Asse" 192 52 77
 1356 "Boretera" 110 242 181
-1358 "Diril" 221 236 111
 1357 "Ciriqhu" 84 12 72
+1358 "Diril" 221 236 111
 
 1359 "Kapital-du-nord" 116 254 150
 1360 "Apefurt" 131 172 39
@@ -1695,8 +1695,8 @@
 
 1460 "Garadee" 12 141 231
 
-1461 "Halalaa Fort" 208 248 145
-1462 "Isildur Fort" 142 126 38
+1461 "Edam" 208 248 145
+1462 "Afurt" 142 126 38
 
 1463 "Kreigheim-du-nord" 174 139 15
 1464 "Kreigheim-du-sud" 155 138 184
@@ -1739,14 +1739,14 @@
 
 1488 "Vologt" 52 86 42
 
-1489 "Kaelthas Camp" 161 76 239
+1489 "Biiria" 161 76 239
 
 1490 "Galore" 177 9 72
 1491 "Magda" 207 248 160
 
-1492 "Nozdormu Camp" 101 130 99
+1492 "Thalia" 101 130 99
 
-1493 "Onyx Camp" 222 18 250
+1493 "Zenevie" 222 18 250
 
 1494 "Paratere" 164 20 209
 1495 "Quillboar" 35 241 82
@@ -1757,9 +1757,9 @@
 1500 "Voljeneke" 0 188 99
 1501 "Kolmark" 145 129 161
 
-1502 "Xarantaur Camp" 196 12 115
+1502 "LIvirium" 196 12 115
 
-1503 "Ymiron Camp" 5 200 68
+1503 "Yianna" 5 200 68
 
 1504 "Zulan Island" 191 33 128
 1505 "Acamar" 92 127 144
@@ -1772,7 +1772,7 @@
 
 1510 "Lor" 76 80 238
 
-1511 "Gacrux Camp" 251 150 187
+1511 "Lomar" 251 150 187
 
 1512 "Gunmark" 119 205 71
 
@@ -1787,9 +1787,9 @@
 1519 "Ragadir" 88 176 12
 1520 "Umara" 65 112 147
 
-1521 "Rasalas Camp" 184 226 154
+1521 "Clarke" 184 226 154
 
-1522 "Sabik Camp" 39 111 139
+1522 "Maria" 39 111 139
 
 1523 "Dolin" 249 131 208
 
@@ -1820,7 +1820,7 @@
 
 1541 "Amsee" 213 199 81
 
-1542 "Ogma Camp" 42 2 11
+1542 "Blanca Mana" 42 2 11
 
 1543 "Stauffenberg" 55 24 112
 

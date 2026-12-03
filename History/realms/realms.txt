@@ -172,10 +172,6 @@
 
 31 62 145   TRIBE                   "Sommer"
 
-#comp
-93 130 75   TRIBE                   "Baba Nagal"
-#comp
-
 7 176 255   KINGDOM                 "Theodorium"
 
 48 106 150  KINGDOM                 "Armorium"
@@ -204,11 +200,10 @@
 149 170 135 KINGDOM                 "Gneisenau"
 
 47 48 0     KINGDOM                 "Croeler"
-#comp
-110 113 0   DUCHY                   "Liberland"
-#comp
+
 72 73 0     DUCHY                   "Northen Duchy"
 
+110 112 0   DUCHY "Afurt"
 
 96 17 58    KINGDOM                 "Pierisia"
 
