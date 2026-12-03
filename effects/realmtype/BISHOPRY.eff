@@ -1,0 +1,6 @@
+EFFECT 2 0
+NAME Bishopry
+DESC A state governed by the a lesser messenger of god
+TAX% +5
+RELIGIOUS_CONVERSION_COST% +90
+END

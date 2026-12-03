@@ -1,3 +1,6 @@
-# TODO:
-# THIS IS AN EFFECT FILE, OTHER DATA LIKE HERITAGE DESC, TITLE, ICON, ETC WILL BE IN
-# THE History/ FOLDER
+EFFECT 1 0 #id and 
+NAME Heritage of the Merchant Guilds
+DESC Merchants have dominated every aspect of the Anetti social class, begining as a small trade outpost, the city has survived and thrived under the rule of the merchant guilds.
+TAX% 15
+CTRL% 5
+END

@@ -2,9 +2,9 @@
 
 namespace KENG {
     EffectParser::EffectParser(void) {
-        keys = {
+        keysStrings = {
             {EffectParserKeys::CONTROL_PER, "CTRL%"},
-            {EffectParserKeys::CONTROL_FLAT, "CTLR"},
+            {EffectParserKeys::CONTROL_FLAT, "CTRL"},
             {EffectParserKeys::TAX_PER, "TAX%"},
             {EffectParserKeys::TAX_FLAT, "TAX"},
             {EffectParserKeys::GOODS_GAIN_FLAT, "GOODS_GAIN"},
@@ -75,21 +75,128 @@ namespace KENG {
             
             {EffectParserKeys::STABILITY_INCREASE_COST_PER, "STAB_COST%"}
         };
+
+        // Build reverse
+        for (const auto& [k, name] : keysStrings) keyEnums[name] = k;
     }
 
     EffectParser::~EffectParser(void) {}
 
-    std::unordered_map<EffectParserKeys, std::string> EffectParser::Keys(void) const {
-        return keys;
+    std::unordered_map<EffectParserKeys, std::string>& EffectParser::Keys(void) {
+        return keysStrings;
+    }
+
+    std::unordered_map<std::string, EffectParserKeys>& EffectParser::KeyEnums(void) {
+        return keyEnums;
     }
 
     bool EffectParser::IsKey(std::string key) const {
-        for (const auto& pair : keys)
+        for (const auto& pair : keysStrings)
             if (pair.second == key) return true;
 
         return false;
     }
 
     // Read an effect file, and return it as a vector of effects
-    // std::vector<Effect> ReadEffectFile(std::string fname, EffectType type);
+    static std::string Trim(const std::string& s) {
+        const char* ws = " \t\r\n";
+        size_t b = s.find_first_not_of(ws);
+        if (b == std::string::npos) return "";
+        size_t e = s.find_last_not_of(ws);
+        return s.substr(b, e - b + 1);
+    }
+    
+    std::vector<Effect> EffectParser::ReadEffectFile(std::string fname) {
+        std::vector<Effect> readEffects;
+    
+        std::ifstream file(fname);
+        if (!file) {
+            Utils::LOG_EFF << "[Error] Couldn't open " << fname << "\n";
+            return readEffects;
+        }
+    
+        EffectParser parser;
+        const auto keyEnums = parser.KeyEnums();   // string -> enum
+    
+        Effect current;
+        bool inEffect = false;
+    
+        auto flush = [&]() {
+            if (inEffect) readEffects.push_back(current);
+            inEffect = false;
+        };
+    
+        std::string line;
+        int lineNum = 0;
+    
+        while (std::getline(file, line)) {
+            ++lineNum;
+    
+            // Peek at the first token on the RAW line, so NAME/DESC text keeps any '#'
+            size_t start = line.find_first_not_of(" \t\r");
+            if (start == std::string::npos) continue;
+            size_t end = line.find_first_of(" \t\r", start);
+            std::string first = line.substr(start, end == std::string::npos ? end : end - start);
+    
+            if (first == "NAME" || first == "DESC") {
+                if (!inEffect) {
+                    Utils::LOG_EFF << "[Error] " << fname << ":" << lineNum
+                            << " " << first << " outside an EFFECT block\n";
+                    continue;
+                }
+                std::string text = (end == std::string::npos) ? "" : Trim(line.substr(end));
+                if (first == "NAME") current.SetName(text);
+                else                 current.SetDesc(text);
+                continue;
+            }
+    
+            // Everything else: strip comments, then parse tokens
+            size_t pos = line.find('#');
+            if (pos != std::string::npos) line.erase(pos);
+    
+            std::istringstream iss(line);
+            std::string token;
+            if (!(iss >> token)) continue; // Empty / comment only
+    
+            if (token == "EFFECT") {
+                flush();
+                ui32 id, days;
+                if (!(iss >> id >> days)) {
+                    Utils::LOG_EFF << "[Error] " << fname << ":" << lineNum
+                            << " EFFECT needs <id> <duration_days>\n";
+                    continue;
+                }
+                current  = Effect(id, days);   // fresh effect: empty name/desc, zeroed values
+                inEffect = true;
+                continue;
+            }
+    
+            if (token == "END") { flush(); continue; }
+    
+            if (!inEffect) {
+                Utils::LOG_EFF << "[Error] " << fname << ":" << lineNum
+                        << " '" << token << "' outside an EFFECT block\n";
+                continue;
+            }
+    
+            auto it = keyEnums.find(token);
+            if (it == keyEnums.end()) {
+                Utils::LOG_EFF << "[Error] " << fname << ":" << lineNum
+                        << " unknown effect key " << token << "\n";
+                continue;
+            }
+    
+            f32 value;
+            if (!(iss >> value)) {
+                Utils::LOG_EFF << "[Error] " << fname << ":" << lineNum
+                        << " missing/invalid value for " << token << "\n";
+                continue;
+            }
+    
+            current.UpdateValue(static_cast<std::size_t>(it->second), value);
+        }
+    
+        flush(); // file ended without a final END
+        return readEffects;
+    }
 } // KENG

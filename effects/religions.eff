@@ -1,12 +1,13 @@
-# IDs start at 0
+# IDs start at 1
 
-# 0
-{
-    # + 2.5% Control growth
-    CTRL% = +2.5
+EFFECT 1 0
+NAME Apostolic
+DESC -
+# + 2.5% Control
+CTRL% +2.5
+END
 
-    # this is attached to the religions.txt file inside the History folder
-    # automatically. It's a 1-1 relation 
-    # Passive effect with id 0 attached to religion with id 0
-    # Passive effect with id 1 attached to religion with id 1
-}
+# this is attached to the religions.txt file inside the History folder
+# automatically. It's a 1-1 relation 
+# Passive effect with id 0 attached to religion with id 0
+# Passive effect with id 1 attached to religion with id 1

@@ -1,1 +1,5 @@
-// TODO:
+EFFECT 2 0
+NAME TECH 2
+DESC -
+TAX% +5
+END

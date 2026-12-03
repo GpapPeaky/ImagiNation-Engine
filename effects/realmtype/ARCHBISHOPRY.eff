@@ -1,0 +1,7 @@
+EFFECT 1 0
+NAME Archibishopry
+DESC A state governed by the a messenger of god, archbishopries focus on spreading their respective religions
+TAX% +5
+DEV_COST% -5
+RELIGIOUS_CONVERSION_COST% +70
+END

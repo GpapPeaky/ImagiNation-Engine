@@ -23,6 +23,9 @@ i32 main(i32, ui8**){
     KENG::RealmRegistry rreg;
     rreg.ReadRealmFile();
     rreg.Print(preg);
+    KENG::EffectParser epar;
+    KENG::EffectRegistry ereg;
+    ereg.Init(epar);
 
     /* Clock */
     KENG::Clock ck;

@@ -21,4 +21,5 @@ namespace KENG::Utils {
     extern std::ofstream LOG_RLM;  // Realm logging file
     extern std::ofstream LOG_PROV; // Province logging file
     extern std::ofstream LOG_DEV;  // Dev logging file
+    extern std::ofstream LOG_EFF;  // Effect logging file
 } // Keng/Utils
