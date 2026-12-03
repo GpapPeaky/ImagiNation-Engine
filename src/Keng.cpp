@@ -161,7 +161,7 @@ i32 main(i32, ui8**){
         OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
         static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
 
-        OGL_RenderText(*glyphRenderObject, "Days passed: " + std::to_string(ck.GetDaysPassed()), \
+        OGL_RenderText(*glyphRenderObject, ck.GetCalendar().ToString(), \
                 static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
 
         if (ck.IsPaused()) {

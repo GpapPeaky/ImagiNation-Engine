@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KENG_Utils.hpp"
+#include "KENG_Calendar.hpp"
 
 namespace KENG {
     enum class ClockSpeed : ui8 {
@@ -16,6 +16,7 @@ namespace KENG {
         private:
             llui daysPassed = 0;
             ClockSpeed currentSpeed = ClockSpeed::ONE;
+            Calendar calendar;
             bool isPaused = true;
         public:
             Clock(void);
@@ -34,5 +35,7 @@ namespace KENG {
             llui GetDaysPassed(void);
 
             std::string SpeedName(ClockSpeed spd);
+
+            Calendar& GetCalendar(void);
     };
 } // KENG

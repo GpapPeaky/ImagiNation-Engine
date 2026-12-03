@@ -6,6 +6,7 @@ namespace KENG {
 
     void Clock::Update(void) {
         daysPassed++;
+        calendar.AdvanceDay();
     }
 
     ClockSpeed Clock::GetSpeed(void) {
@@ -45,5 +46,9 @@ namespace KENG {
             default:
                 return "BAD";
         }
+    }
+
+    Calendar& Clock::GetCalendar(void) {
+        return calendar;
     }
 }
