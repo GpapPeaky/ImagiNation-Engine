@@ -31,15 +31,11 @@ i32 main(i32, ui8**){
     KENG::Clock ck;
     ui8 gameCycles = 0;
 
-    /* Generate effect parser keys */
-    KENG::EffectParser effParser;
-    // KENG::EffectRegistry effReg; // TODO: 
-
     /* Lightweight root object */
     OGL_Object* rootObj = OGL_CreateObject(OGL_GetShader("rootobj"));
     OGL_Scene = OGL_CreateNode(rootObj, "root");
 
-    const f32 mapScale = 55.f;
+    const f32 mapScale = 30.f;
     
     OGL_Object* provinceMap = OGL_CreateObject(OGL_GetShader("tex"));       /* Not need for an object node */
     OGL_CreateTextureQuad(*provinceMap->mesh);
