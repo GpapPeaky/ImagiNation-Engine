@@ -27,8 +27,8 @@ namespace KENG {
 
     f32 Province::GetIncome(void) {
         return
-            dev.adm / 10.f +
-            dev.prd / 15.f * // Good price // *
+            (dev.adm / 4.2f) +
+            (dev.prd / 2.1f) * 3.5f * // Good price // *
             // adm efficiency
             // prod efficiency
             // effects if any
