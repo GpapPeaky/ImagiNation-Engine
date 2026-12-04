@@ -27,7 +27,7 @@ i32 main(i32, ui8**){
     KENG::EffectRegistry ereg;
     ereg.Init(epar);
 
-    KENG::Realm& playerRealm = rreg.GetRealm(1);
+    KENG::Realm& playerRealm = rreg.GetRealm(264);
 
     /* Clock */
     KENG::Clock ck;
@@ -129,29 +129,37 @@ i32 main(i32, ui8**){
         // Hovering
         if (hoveredProvinceID != KENG::PROV::NULL_PROV_ID && hoveredRealmID != KENG::RLM::NULL_RLM_ID) {
             #if defined(INE_DEBUG)
-                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverProv().Name().c_str(), \
+                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverProv().Name(), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight / 2), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverRealm().Name().c_str(), \
+                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverRealm().Name(), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 2), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*glyphRenderObject, std::to_string(hoveredProvinceID).c_str(), \
+                OGL_RenderText(*glyphRenderObject, std::to_string(hoveredProvinceID), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 3), \
+                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
+
+                OGL_RenderText(*glyphRenderObject, "Yearly +" + std::to_string(hoverCtrl.HoverProv().GetIncome()), \
+                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 4), \
+                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
+
+                OGL_RenderText(*glyphRenderObject, "Monthly +" + std::to_string(hoverCtrl.HoverProv().GetIncome() / 12.f), \
+                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 5), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
             #endif
         }
 
         // Clicked
         if (leftClickedProvinceID != KENG::PROV::NULL_PROV_ID) {
-            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedProvince().Name().c_str(), \
+            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedProvince().Name(), \
             0.0f, hoverFontHeight, \
             1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         }
 
         if (rightClickedRealmID != KENG::RLM::NULL_RLM_ID) {
-            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedRealm().Name().c_str(), \
+            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedRealm().Name(), \
             0.0f, hoverFontHeight * 2, \
             1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         } 
