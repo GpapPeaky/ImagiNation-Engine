@@ -27,6 +27,8 @@ i32 main(i32, ui8**){
     KENG::EffectRegistry ereg;
     ereg.Init(epar);
 
+    KENG::Realm& playerRealm = rreg.GetRealm(1);
+
     /* Clock */
     KENG::Clock ck;
     ui8 gameCycles = 0;
@@ -155,14 +157,27 @@ i32 main(i32, ui8**){
         } 
 
         OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
-        static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
 
         OGL_RenderText(*glyphRenderObject, ck.GetCalendar().ToString(), \
-                static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+                static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+                
+        OGL_RenderText(*glyphRenderObject, playerRealm.Name(), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        
+        OGL_RenderText(*glyphRenderObject, "CROWNS: " + std::to_string(playerRealm.Crowns()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        
+        OGL_RenderText(*glyphRenderObject, "MONTHLY INCOME: " + std::to_string(playerRealm.MonthlyIncome()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        
+        OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + std::to_string(playerRealm.YearlyIncome()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 4, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        
 
         if (ck.IsPaused()) {
             OGL_RenderText(*glyphRenderObject, "PAUSED", \
-                static_cast<f32>(SDL2_WinWidth) - 300.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+                static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         }
 
         /* TEST */
@@ -185,7 +200,13 @@ i32 main(i32, ui8**){
         gameCycles++;
         if (!ck.IsPaused()) {
             if (gameCycles % static_cast<ui8>(ck.GetSpeed()) == 0) {
-                ck.Update(); // Game updates, not graphical ones
+                if (ck.Update()) { // MONTHLY TICK
+                    // Test with one realm
+                    playerRealm.UpdateYearlyIncome(preg);
+                    playerRealm.UpdateTreasury(); // Provide the monthly income
+
+                } // Game updates, not graphical ones
+
             }
         }
             

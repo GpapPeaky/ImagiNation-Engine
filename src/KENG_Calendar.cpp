@@ -12,11 +12,15 @@ namespace KENG {
         return days[m - 1];
     }
 
-    void Calendar::AdvanceDay(void) {
+    bool Calendar::AdvanceDay(void) {
         if (++day > DaysInMonth(month)) {
             day = 1;
             AdvanceMonth();
+
+            return true;
         }
+
+        return false;
     }
 
     void Calendar::AdvanceMonth(void) {

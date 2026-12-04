@@ -14,7 +14,7 @@ namespace KENG {
 
         public:
             // Called once per day tick; rolls over month/year as needed
-            void AdvanceDay(void);
+            bool AdvanceDay(void); // Note month tick
             void AdvanceMonth(void);
             void AdvanceYear(void);
 

@@ -22,7 +22,7 @@ namespace KENG {
             Clock(void);
             ~Clock(void);
 
-            void Update(void);
+            bool Update(void); // return if a monthly tick has passed -> notify for other updates 
 
             void SetSpeed(ClockSpeed spd);
 

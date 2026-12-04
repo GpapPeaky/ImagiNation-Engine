@@ -100,7 +100,29 @@ namespace KENG {
     }
 
     llui Realm::Crowns(void) {
-        return crowns;
+        return static_cast<llui>(crowns);
+    }
+
+    void Realm::UpdateYearlyIncome(ProvinceRegistry& preg) {
+        yearlyIncome = 0; // There might exist a better solution
+
+        for (llui id : provinces) {
+            Province& p = preg.GetProvince(id);
+
+            yearlyIncome += p.GetIncome();
+        }
+    }
+
+    void Realm::UpdateTreasury(void) {
+        crowns += MonthlyIncome();
+    }
+
+    f32 Realm::YearlyIncome(void) {
+        return yearlyIncome;
+    }
+
+    f32 Realm::MonthlyIncome(void) {
+        return YearlyIncome() / 12;
     }
 
     namespace RLM {

@@ -18,7 +18,8 @@ namespace KENG {
             std::string name = "REALM"; 
             RealmType type;              // Realm type
             Culture primaryCulture;      // Primary culture
-            llui crowns = 0;             // Crowns
+            f32 crowns = 0.f;             // Crowns
+            f32 yearlyIncome = 0.f;       // Update to apply it /12 per month
         public:
             Realm(llui id, std::string name, ui32 color);
 
@@ -48,6 +49,13 @@ namespace KENG {
             std::vector<llui>& Provinces(void);
 
             llui Crowns(void); // get crowns
+
+            void UpdateYearlyIncome(ProvinceRegistry& preg); // Get total income values
+
+            void UpdateTreasury(void); // Monthly update total income / 12 add to crowns
+
+            f32 YearlyIncome(void);
+            f32 MonthlyIncome(void);
     };
 
     namespace RLM {

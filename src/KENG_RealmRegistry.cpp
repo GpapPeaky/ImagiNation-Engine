@@ -83,7 +83,9 @@ namespace KENG {
     }
 
     Realm& RealmRegistry::GetRealm(llui id) {
-        return realms[id];
+        if (id == 0) return realms[1]; // Wow
+
+        return realms[id - 1]; // realm ids are indexed 1-base, reduce to id - 1 for the correct placement
     }
 
     Realm& RealmRegistry::GetRealm(std::array<ui8, 3> color) {

@@ -25,6 +25,17 @@ namespace KENG {
     Development& Province::Dev(void) { return dev; }
     const Development& Province::Dev(void) const { return dev; }
 
+    f32 Province::GetIncome(void) {
+        return
+            dev.adm / 10.f +
+            dev.prd / 15.f * // Good price // *
+            // adm efficiency
+            // prod efficiency
+            // effects if any
+            // terrain effects
+            control; // control
+    }
+
     namespace PROV {
         llui NULL_PROV_ID = 0xffffffff;
     }

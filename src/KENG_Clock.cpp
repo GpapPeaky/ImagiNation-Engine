@@ -4,9 +4,10 @@ namespace KENG {
     Clock::Clock(void) {}
     Clock::~Clock(void) {}
 
-    void Clock::Update(void) {
+    // On da clockie 🗣️🗣️🗣️🗣️🗣️🗣️
+    bool Clock::Update(void) {
         daysPassed++;
-        calendar.AdvanceDay();
+        return calendar.AdvanceDay();
     }
 
     ClockSpeed Clock::GetSpeed(void) {

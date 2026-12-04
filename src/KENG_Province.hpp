@@ -29,6 +29,8 @@ namespace KENG {
 
             Development& Dev(void);
             const Development& Dev(void) const;
+
+            f32 GetIncome(void);
     }; // Province class
 
     namespace PROV {
