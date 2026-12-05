@@ -1,0 +1,6 @@
+EFFECT 1 120
+TAX% -5
+CTRL -0.1
+NAME Peasant Movement
+DESC There is a peasant movement organising in the capital and they demand reform
+END

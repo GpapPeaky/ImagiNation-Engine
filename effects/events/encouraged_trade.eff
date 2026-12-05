@@ -1,0 +1,6 @@
+EFFECT 4 120
+GOODS_GAIN +1
+CTRL% +10
+NAME Encouraging trade
+DESC A surplus in goods is encouraging our population to trade. The flow of products will benefit us greatly
+END

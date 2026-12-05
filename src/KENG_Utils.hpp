@@ -9,6 +9,8 @@ typedef float f32;
 
 #include <iostream> // For args
 #include <fstream>
+#include <iomanip>
+#include <sstream>
 
 #include "../OGL.hpp"
 
@@ -22,4 +24,9 @@ namespace KENG::Utils {
     extern std::ofstream LOG_PROV; // Province logging file
     extern std::ofstream LOG_DEV;  // Dev logging file
     extern std::ofstream LOG_EFF;  // Effect logging file
+
+    std::string FormatF322(f32 f); // Format to 2 point prescision string
+    #define Fmt2(x) FormatF322(x)
+    std::string FormatF321(f32 f);
+    #define Fmt1(x) FormatF321(x)
 } // Keng/Utils

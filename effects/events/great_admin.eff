@@ -1,0 +1,7 @@
+EFFECT 2 365
+TAX +1
+BUILD_COST% -25
+DEV_COST% -10
+NAME Administration of provinces yields benefits
+DESC The administration of our provinces yields us a great many benefits!
+END

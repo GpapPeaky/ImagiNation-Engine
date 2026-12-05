@@ -1,10 +1,83 @@
 EFFECT 1 0
 MNPOWER% +25
+NAME Organised conscription
+DESC We should empower our military capabilities by encouraging a more organised conscription
 END
 
 EFFECT 2 0
 TAX% +15
-GOODS_GAIN +1
+GOODS_GAIN% +25
+NAME Iron quotas
+DESC Effectively improve our industrial output by engaging in a more strict quota system for iron workers
 END
 
 EFFECT 3 0
+CTRL +5
+NAME Newspaper distribution
+DESC Establish firm control over our realm with a newspaper network
+END
+
+EFFECT 4 0
+UNIT_RECRUIT_COST% -10
+CTRL -5
+LEADER_LDEF +1
+LEADER_HDEF +1
+NAME Local lords
+DESC Local lords may pop up around the realm for the sole porpose of defending its integrity against conflict. These lords though may grow more powerful by the day
+END
+
+EFFECT 5 0
+STAB_COST% -10
+NAME State assemblies
+DESC Assemblies of governors, industrialists and merchants can allow us to further discuss the stability of the realm
+END
+
+EFFECT 6 0
+STAB_COST% +10
+ACCEPTED_CULTURAL_CONVERSION_COST% -40
+CULTURAL_CONVERSION_COST% +50
+CULTURAL_ACCEPTANCE_COST% +50
+DEV_COST% -5
+CTRL% +5
+NAME Conservative agendas
+DESC By pursuing a more conservative agenda on our societal exchanges, we can further improve our realm in the long term, but also halt us in times of change
+END
+
+EFFECT 7 0
+STAB_COST% +50
+CULTURAL_ACCEPTANCE_COST% +90
+CULTURAL_CONVERSION_COST% -50
+RELIGIOUS_CONVERSION_COST% -50
+NAME Ethnarchy
+DESC Our great peoples should be the only ones residing in the realm 
+END
+
+EFFECT 8 0
+UNIT_MNPOWER_REINFORCE% +20
+UNIT_RECRUIT_TIME% -50
+NAME Understanding supply lines
+DESC The military must be anywhere on time and fully supplied
+END
+
+EFFECT 9 0
+GOODS_GAIN +1
+NAME Economic standards
+DESC The realm should be able to control the currency and set standards for better industrial throughput 
+END
+
+EFFECT 10 0
+CULTURAL_ACCEPTANCE_COST% -50
+STAB_COST% +10
+NAME Humanity
+DESC We must learn to accept the ones different from us even if it destabalizes the realm
+END
+
+EFFECT 11 0
+UNIT_LUNIT_LATT% +10
+UNIT_LUNIT_HATT% +5
+UNIT_LUNIT_LDEF% +10
+UNIT_LUNIT_HDEF% +5
+UNIT_LUNIT_CAS_DEALT% +2.5
+NAME Militarism
+DESC In order to establish our realm, we need to militarize every aspect of it
+END

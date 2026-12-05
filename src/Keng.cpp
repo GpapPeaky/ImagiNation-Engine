@@ -141,11 +141,11 @@ i32 main(i32, ui8**){
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 3), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*glyphRenderObject, "Yearly +" + std::to_string(hoverCtrl.HoverProv().GetIncome()), \
+                OGL_RenderText(*glyphRenderObject, "Yearly +" + KENG::Utils::Fmt2(hoverCtrl.HoverProv().GetIncome()), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 4), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*glyphRenderObject, "Monthly +" + std::to_string(hoverCtrl.HoverProv().GetIncome() / 12.f), \
+                OGL_RenderText(*glyphRenderObject, "Monthly +" + KENG::Utils::Fmt2(hoverCtrl.HoverProv().GetIncome() / 12.f), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 5), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
             #endif
@@ -173,13 +173,13 @@ i32 main(i32, ui8**){
         OGL_RenderText(*glyphRenderObject, playerRealm.Name(), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "CROWNS: " + std::to_string(playerRealm.Crowns()), \
+        OGL_RenderText(*glyphRenderObject, "CROWNS: " + KENG::Utils::Fmt1(playerRealm.Crowns()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "MONTHLY INCOME: " + std::to_string(playerRealm.MonthlyIncome()), \
+        OGL_RenderText(*glyphRenderObject, "MONTHLY INCOME: " + KENG::Utils::Fmt2(playerRealm.MonthlyIncome()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + std::to_string(playerRealm.YearlyIncome()), \
+        OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + KENG::Utils::Fmt2(playerRealm.YearlyIncome()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 4, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
 

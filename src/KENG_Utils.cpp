@@ -47,4 +47,20 @@ namespace KENG::Utils{
     std::ofstream LOG_RLM = std::ofstream("logs/rlm.log");
     std::ofstream LOG_DEV = std::ofstream("logs/dev.log");
     std::ofstream LOG_EFF = std::ofstream("logs/eff.log");
+
+    std::string FormatF322(f32 f) {
+        std::stringstream stream;
+        stream << std::fixed << std::setprecision(2) << f;
+
+        std::string s = stream.str();
+        return s;
+    }
+
+    std::string FormatF321(f32 f) {
+        std::stringstream stream;
+        stream << std::fixed << std::setprecision(0) << f;
+
+        std::string s = stream.str();
+        return s;
+    }
 }
