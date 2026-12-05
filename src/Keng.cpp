@@ -27,7 +27,7 @@ i32 main(i32, ui8**){
     KENG::EffectRegistry ereg;
     ereg.Init(epar);
 
-    KENG::Realm& playerRealm = rreg.GetRealm(264);
+    KENG::Realm& playerRealm = rreg.GetRealm("Argostolou");
 
     /* Clock */
     KENG::Clock ck;

@@ -101,6 +101,15 @@ namespace KENG {
         return nullRealm;
     }
 
+    Realm& RealmRegistry::GetRealm(std::string name) {
+        for (auto& rlm : realms) {
+            if (rlm.Name()== name) return rlm;
+        }
+        
+        static Realm nullRealm{RLM::NULL_RLM_ID, "nullrlm", 0xffffff}; // This is some sort of discoverable province getter func
+        return nullRealm;
+    }
+
     Realm& RealmRegistry::GetOwnerOfProvince(llui provId) {
         for (Realm& rlm : realms) {
             for (llui id : rlm.Provinces()) {
