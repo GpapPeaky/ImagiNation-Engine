@@ -11,7 +11,8 @@
 namespace KENG::GPU {
     typedef enum MapMode {
         OWNERSHIP,
-        DEV
+        DEV,
+        INCOME,
     } MapMode;
 
     typedef struct MapMaskMaterial {
@@ -27,6 +28,7 @@ namespace KENG::GPU {
         */
         GLuint realmPalTex = 0;              /* provinceCount+1 wide, texel[id] = owning realm color */
         GLuint devPalTex   = 0;              /* Development palette texture, update per dev change, same logic as realmPalTex */
+        GLuint incomePalTex = 0;             /* Income pallete texture */
         float provinceCount = 0.0f;
         int selectedRealmID = -1;       /* Selected realm color for highlighting */
 
@@ -63,6 +65,15 @@ namespace KENG::GPU {
 
     // Min/max can change when any province changes, so this recomputes and re-uploads the whole (tiny) texture
     void UpdateDevPaletteTexture(GLuint& devPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount);
+
+    // CPU side, so it can be tested or reused
+    std::vector<std::array<float,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount);
+
+    // GPU side 
+    GLuint BuildIncomePaletteTexture(std::vector<std::array<float,3>> cpu);
+
+    // Min/max can change when any province changes, so this recomputes and re-uploads the whole (tiny) texture
+    void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount);
 
     /* ----------------------------------------------------------------------------------------------------------- */
 

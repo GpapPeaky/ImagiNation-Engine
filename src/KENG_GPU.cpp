@@ -19,6 +19,10 @@ namespace KENG::GPU {
                 activePal  = (mmm.devPalTex != 0) ? mmm.devPalTex : mmm.realmPalTex;
                 // selectedID = -1;    // realm highlight is meaningless here, render everything
                 break;
+
+            case INCOME:
+                // fall back
+                activePal = (mmm.incomePalTex != 0) ? mmm.incomePalTex : mmm.realmPalTex;
         }
 
         GLuint shader = object->mat.shader;
@@ -170,12 +174,12 @@ namespace KENG::GPU {
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
-    std::vector<std::array<float,3>> BuildRealmPaletteCPU(KENG::RealmRegistry& rreg, size_t provinceCount){
+    std::vector<std::array<f32,3>> BuildRealmPaletteCPU(KENG::RealmRegistry& rreg, size_t provinceCount){
         /* Index 0 reserved for "no owner" pixels (ocean / unmatched) */
-        std::vector<std::array<float,3>> palette(provinceCount + 1, {0.0f, 0.0f, 0.0f});
+        std::vector<std::array<f32,3>> palette(provinceCount + 1, {0.0f, 0.0f, 0.0f});
 
         for(auto& realm : rreg.Realms()){
-            std::array<float,3> rgb = Utils::UnpackRGB_01(realm.Color());
+            std::array<f32,3> rgb = Utils::UnpackRGB_01(realm.Color());
             for(llui provId : realm.Provinces()){
                 if(provId >= 1 && provId <= provinceCount){
                     palette[provId] = rgb;
@@ -186,7 +190,7 @@ namespace KENG::GPU {
         return palette;
     }
 
-    GLuint BuildRealmPaletteTexture(const std::vector<std::array<float,3>>& paletteCPU){
+    GLuint BuildRealmPaletteTexture(const std::vector<std::array<f32,3>>& paletteCPU){
         GLuint tex;
         glGenTextures(1, &tex);
         glBindTexture(GL_TEXTURE_2D, tex);
@@ -200,29 +204,29 @@ namespace KENG::GPU {
     }
 
     /* Call this after any AddProvince/RemoveProvince changes ownership */
-    void UpdateRealmPaletteEntry(GLuint paletteTex, llui provinceId, std::array<float, 3> rgb){
+    void UpdateRealmPaletteEntry(GLuint paletteTex, llui provinceId, std::array<f32, 3> rgb){
         glBindTexture(GL_TEXTURE_2D, paletteTex);
         glTexSubImage2D(GL_TEXTURE_2D, 0, (GLint)provinceId, 0, 1, 1, GL_RGB, GL_FLOAT, rgb.data());
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
-    std::vector<std::array<float,3>> BuildDevPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount) {
-        std::vector<std::array<float,3>> pal(provinceCount + 1, {0.35f, 0.35f, 0.35f}); // grey for unknown/null ids
+    std::vector<std::array<f32,3>> BuildDevPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount) {
+        std::vector<std::array<f32,3>> pal(provinceCount + 1, {0.35f, 0.35f, 0.35f}); // grey for unknown/null ids
 
         int lo = INT_MAX, hi = INT_MIN;
-        for (auto& p : preg.Provinces()) {
+        for (Province& p : preg.Provinces()) {
             if (p.Id() == KENG::PROV::NULL_PROV_ID) continue;
             int t = p.Dev().Total();
             lo = std::min(lo, t);
             hi = std::max(hi, t);
         }
         if (lo > hi) return pal;                                // no provinces
-        float range = (hi > lo) ? float(hi - lo) : 1.f;         // all equal -> avoid divide by zero
+        f32 range = (hi > lo) ? f32(hi - lo) : 1.f;         // all equal -> avoid divide by zero
 
-        for (auto& p : preg.Provinces()) {
+        for (Province& p : preg.Provinces()) {
             if (p.Id() == KENG::PROV::NULL_PROV_ID || p.Id() > provinceCount) continue;
             
-            float t = (p.Dev().Total() - lo) / range;         // 0 = lowest, 1 = highest
+            f32 t = (p.Dev().Total() - lo) / range;         // 0 = lowest, 1 = highest
             
             auto c = Utils::HSV2RGB(t * 120.0f, 0.85f, 0.9f);
             pal[p.Id()] = { c[0] / 255.0f, c[1] / 255.0f, c[2] / 255.0f };
@@ -238,6 +242,41 @@ namespace KENG::GPU {
     void UpdateDevPaletteTexture(GLuint& devPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount) {
         if (devPalTex) glDeleteTextures(1, &devPalTex);
         devPalTex = BuildDevPaletteTexture(preg, provinceCount);
+    }
+
+    std::vector<std::array<f32,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount) {
+        std::vector<std::array<f32,3>> pal(provinceCount + 1, {0.35f, 0.35f, 0.35f}); // grey for unknown/null ids
+
+        int lo = INT_MAX, hi = INT_MIN;
+        for (Province& p : preg.Provinces()) {
+            if (p.Id() == KENG::PROV::NULL_PROV_ID) continue;
+            int t = (int)p.GetIncome();
+            lo = std::min(lo, t);
+            hi = std::max(hi, t);
+        }
+        if (lo > hi) return pal;                                // no provinces
+        f32 range = (hi > lo) ? f32(hi - lo) : 1.f;         // all equal -> avoid divide by zero
+
+        for (Province& p : preg.Provinces()) {
+            if (p.Id() == KENG::PROV::NULL_PROV_ID || p.Id() > provinceCount) continue;
+            
+            f32 t = (p.GetIncome() - lo) / range;         // 0 = lowest, 1 = highest
+
+            // 0-119, 0-1, 0-1
+            auto c = Utils::HSV2RGB(119.f, 1.0f, 0.2f + t * 0.8f);
+            pal[p.Id()] = { c[0] / 255.0f, c[1] / 255.0f, c[2] / 255.0f };
+        }
+
+        return pal;
+    }
+
+    GLuint BuildIncomePaletteTexture(std::vector<std::array<f32,3>> cpu) {
+        return BuildRealmPaletteTexture(cpu); // Reusable, just change the cpu palette
+    }
+
+    void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount) {
+        if (incPalTex) glDeleteTextures(1, &incPalTex);
+        incPalTex = BuildIncomePaletteTexture(BuildIncomePaletteCPU(preg, provinceCount));
     }
 
     /* ----------------------------------------------------------------------------------------------------------- */
@@ -264,8 +303,8 @@ namespace KENG::GPU {
             return (r << 16) | (g << 8) | b;
         };
 
-        auto normX = [&](int x){ return ((float)x / (float)w) * 2.0f - 1.0f; };
-        auto normY = [&](int y){ return ((float)y / (float)h) * 2.0f - 1.0f; };
+        auto normX = [&](int x){ return ((f32)x / (f32)w) * 2.0f - 1.0f; };
+        auto normY = [&](int y){ return ((f32)y / (f32)h) * 2.0f - 1.0f; };
 
         for(int y = 0; y < h; y++){
             for(int x = 0; x < w; x++){
@@ -276,7 +315,7 @@ namespace KENG::GPU {
                 if(x < w - 1){
                     int right = getColorID(x + 1, y);
                     if(id != right){
-                        float px = normX(x + 1);
+                        f32 px = normX(x + 1);
 
                         vertices.push_back({ px, normY(y),     0.0f });
                         vertices.push_back({ px, normY(y + 1), 0.0f });
@@ -287,7 +326,7 @@ namespace KENG::GPU {
                 if(y < h - 1){
                     int down = getColorID(x, y + 1);
                     if(id != down){
-                        float py = normY(y + 1);
+                        f32 py = normY(y + 1);
 
                         vertices.push_back({ normX(x),     py, 0.0f });
                         vertices.push_back({ normX(x + 1), py, 0.0f });

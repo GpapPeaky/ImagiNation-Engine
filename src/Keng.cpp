@@ -58,23 +58,26 @@ i32 main(i32, ui8**){
     OGL_CreateTextureQuad(*bgObject->mesh);
     OGL_LoadBitmapToObject(*bgObject, "assets/img/bg.png");
     TRS::S(*bgObject, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
-    
-    i32 provMapW, provMapH;
-    GLuint provinceIndexTex = KENG::GPU::BuildProvinceIndexTexture("History/provinces/province_map.png", preg, provMapW, provMapH);
-    
-    std::vector<std::array<float,3>> paletteCPU = KENG::GPU::BuildRealmPaletteCPU(rreg, preg.Count());
-    GLuint realmPaletteTex = KENG::GPU::BuildRealmPaletteTexture(paletteCPU);
 
+    /* CPU Side for palettes and realm mask */
+    i32 provMapW, provMapH;
+    std::vector<std::array<float,3>> realmPaletteCPU = KENG::GPU::BuildRealmPaletteCPU(rreg, preg.Count());
+    std::vector<std::array<float,3>> incomePaletteCPU = KENG::GPU::BuildIncomePaletteCPU(preg, preg.Count());
+
+    /* Realm mask */
     KENG::GPU::MapMaskMaterial mmm;
-    mmm.mat.shader = OGL_GetShader("mapmask");
-    mmm.provIdxTex = provinceIndexTex;
-    mmm.rlmIdxTex  = KENG::GPU::BuildRealmIndexTexture(preg, rreg);
-    mmm.realmPalTex = realmPaletteTex;
-    mmm.provinceCount = (float)(preg.Count() + 1);
-    mmm.devPalTex = KENG::GPU::BuildDevPaletteTexture(preg, preg.Count());
+    mmm.mat.shader      = OGL_GetShader("mapmask");
+    mmm.provinceCount   = (float)(preg.Count() + 1);
+    mmm.provIdxTex      = KENG::GPU::BuildProvinceIndexTexture("History/provinces/province_map.png", preg, provMapW, provMapH);
+    mmm.rlmIdxTex       = KENG::GPU::BuildRealmIndexTexture(preg, rreg);
+    mmm.realmPalTex     = KENG::GPU::BuildRealmPaletteTexture(realmPaletteCPU);
+    mmm.devPalTex       = KENG::GPU::BuildDevPaletteTexture(preg, preg.Count());
+    mmm.incomePalTex    = KENG::GPU::BuildIncomePaletteTexture(incomePaletteCPU);
 
     // whenever any province's development changes
-    // KENG::GPU::RefreshDevPaletteTexture(mmm.devPalTex, preg, provinceCount);
+    // KENG::GPU::UpdateDevPaletteTexture(mmm.devPalTex, preg, provinceCount);
+    // anytime:
+    // KENG::GPU::UpdateIncomePaletteTexture(mmm.incPalTex, preg, provinceCount);
 
     /* Outlines */
     OGL_Object* provinceOutlines = OGL_CreateObject(OGL_GetShader("provinceoutline"));

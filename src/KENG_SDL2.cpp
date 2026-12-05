@@ -49,6 +49,8 @@ void KENG::SDL2::HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController&
             mmm.mm = GPU::OWNERSHIP;
         } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_e ))) {
             mmm.mm = GPU::DEV;
+        } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_r ))) {
+            mmm.mm = GPU::INCOME;
         }
 
         /* ESCAPE */

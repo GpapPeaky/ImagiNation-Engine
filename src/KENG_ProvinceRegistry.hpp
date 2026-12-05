@@ -27,7 +27,7 @@ namespace KENG {
             
             Province& GetProvince(llui id);
 
-            const std::vector<Province>& Provinces(void) const ;
+            std::vector<Province>& Provinces(void);
 
             void Print(void); // Prints the generated entries, debug only.
 
