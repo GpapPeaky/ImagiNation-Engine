@@ -86,11 +86,11 @@ i32 main(i32, ui8**){
     TRS::S(*provinceOutlines, {mapScale * SDL2_AspectRatio, mapScale, 1.f}); // Match scale
 
     /* Font */
-    ui32 hoverFontHeight = 18;
-    ui32 UIClockFontHeight = 15;
+    ui32 hoverFontHeight = 22;
+    ui32 UIClockFontHeight = 20;
     FT_Library FTLib = OGL_InitFreeType();
-    FT_Face provinceHover_FTFace = OGL_LoadFont(FTLib, "assets/fonts/BodoniXT.ttf", hoverFontHeight);
-    FT_Face UIClock_FTFace = OGL_LoadFont(FTLib, "assets/fonts/BodoniXT.ttf", UIClockFontHeight);
+    FT_Face provinceHover_FTFace = OGL_LoadFont(FTLib, "assets/fonts/LibreCaslonDisplay-Regular.ttf", hoverFontHeight);
+    FT_Face UIClock_FTFace = OGL_LoadFont(FTLib, "assets/fonts/LibreCaslonDisplay-Regular.ttf", UIClockFontHeight);
     std::map<char, OGL_Character> hover_CharMap = OGL_LoadCharacters(provinceHover_FTFace);
     std::map<char, OGL_Character> UIClock_CharMap = OGL_LoadCharacters(UIClock_FTFace);
     // FT_Done_Face(face); // Do when we are done with it, will be used in realm names which are dynamic so we keep it 
