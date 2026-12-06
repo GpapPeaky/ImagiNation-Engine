@@ -15,6 +15,80 @@ void KENG::SDL2::Zoom(float direction) {
     OGL_RenderView->pos.z = z;
 }
 
+void KENG::SDL2::HandleRealmPickEvents(bool& quit, OGL_Controller* ctrl, HoverController& hoverCtrl,\
+                              RealmRegistry& rreg, KENG::GPU::MapMaskMaterial& mmm, Realm& playerRealm,\
+                              KENG::ProvinceRegistry preg, OGL_Object* provMapObj) {
+    /* Update hover */
+    
+    hoverCtrl.GetHoveredProvince(preg, *provMapObj);
+    hoverCtrl.GetHoveredRealm(rreg, hoverCtrl.HoverProv());
+    
+    SDL_Event e;
+
+    while(SDL_PollEvent(&e)){
+        if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_RETURN) && playerRealm.Id() != KENG::RLM::NULL_RLM_ID) {
+            quit = true;
+        }
+
+        if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_q ))) {
+            mmm.mm = GPU::OWNERSHIP;
+        } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_e ))) {
+            mmm.mm = GPU::DEV;
+        } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_r ))) {
+            mmm.mm = GPU::INCOME;
+        }
+
+        /* ESCAPE */
+        if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_ESCAPE ))) {
+            hoverCtrl.ResetClickedRealm();
+            playerRealm = hoverCtrl.ClickedRealm(); // Reset
+
+            // mmm.selectedRealmID = -1; // Reset
+        }
+
+        /* - */
+        if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_MINUS ))) {
+            Zoom(+1.0f);
+        }
+
+        /* + */
+        if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_EQUALS ))) {
+            Zoom(-1.0f);
+        }
+
+        /* Basic mouse zoom in/out */
+        if (e.type == SDL_MOUSEWHEEL) {
+            if (ctrl->mouseZoom) {
+                if (e.wheel.y > 0.0f) {
+                    Zoom(-1.0f);
+                } else if (e.wheel.y < 0.0f) {
+                    Zoom(+1.0f);
+                }
+            }
+        }
+
+        /* Mouse movement */
+        if(e.type == SDL_MOUSEMOTION){
+            float xRel = e.motion.xrel;
+            float yRel = e.motion.yrel;
+            
+            OGL_HandleControllerMouse(ctrl, xRel, yRel);
+        }
+
+        /* Mouse buttons */
+        if(e.type == SDL_MOUSEBUTTONDOWN){
+            if (e.button.button == SDL_BUTTON_LEFT) {
+                hoverCtrl.SetHoveredRealmAsClicked();
+                playerRealm = hoverCtrl.HoverRealm();
+                // mmm.selectedRealmID = hoverCtrl.ClickedRealm().Id();
+                // std::cout << hoverCtrl.ClickedRealm().Name() << "\n";
+            }
+        }
+    }
+
+    return;
+}
+
 void KENG::SDL2::HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController& hoverCtrl, ProvinceRegistry& preg, \
                               RealmRegistry& rreg, OGL_Object* provMap, KENG::GPU::MapMaskMaterial& mmm, KENG::Clock& ck) {
     /* Update hover */

@@ -27,7 +27,8 @@ i32 main(i32, ui8**){
     KENG::EffectRegistry ereg;
     ereg.Init(epar);
 
-    KENG::Realm& playerRealm = rreg.GetRealm("Argostolou");
+    KENG::Realm nullRealm(KENG::RLM::NULL_RLM_ID, "nullrlm", 0xffffff);
+    KENG::Realm& playerRealm = nullRealm;
 
     /* Clock */
     KENG::Clock ck;
@@ -39,10 +40,10 @@ i32 main(i32, ui8**){
 
     const f32 mapScale = 30.f;
     
-    OGL_Object* provinceMap = OGL_CreateObject(OGL_GetShader("tex"));       /* Not need for an object node */
-    OGL_CreateTextureQuad(*provinceMap->mesh);
-    OGL_LoadBitmapToObject(*provinceMap, "History/provinces/province_map.png");
-    TRS::S(*provinceMap, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
+    OGL_Object* provinceMapObj = OGL_CreateObject(OGL_GetShader("tex"));       /* Not need for an object node */
+    OGL_CreateTextureQuad(*provinceMapObj->mesh);
+    OGL_LoadBitmapToObject(*provinceMapObj, "History/provinces/province_map.png");
+    TRS::S(*provinceMapObj, {mapScale * SDL2_AspectRatio, mapScale, 1.f});
 
     /* Text rendering */
     OGL_Object* glyphRenderObject = OGL_CreateObject(OGL_GetShader("glyph"));
@@ -102,6 +103,69 @@ i32 main(i32, ui8**){
     // OGL_AttachChild(OGL_Scene, onodeRealmMap);           // Render manually, to avoid some problems
 
     ui32 lastTime = SDL_GetTicks();
+    bool realmPicked = false;
+    while (!realmPicked) {
+        ui32 now = SDL_GetTicks();
+        OGL_GameDt = (now - lastTime) / 1000.0f;            /* Convert to seconds */
+        lastTime = now;
+
+        SDL_GetMouseState(&ctrl->lastX, &ctrl->lastY);
+        KENG::SDL2::HandleRealmPickEvents(realmPicked, ctrl, hoverCtrl, rreg, mmm, playerRealm, preg, provinceMapObj);      /* Creates a new event to poll per call (Might need to be optimised) */
+        const ui8* keys = SDL_GetKeyboardState(NULL);
+        OGL_HandleControllerKeyboard(ctrl, keys, OGL_GameDt);
+
+        /* Rendering order matters */
+        /* Need to pass each uniform before drawing */
+        
+        /* Updates */
+        OGL_SetScreenBackground(0.f, 0.f, 0.f, 1.f);
+        OGL_RenderVisitChildren(OGL_Scene); // Normal render visit for other objects
+        
+        KENG::GPU::RenderProvinceOutlines(provinceOutlines, {0.0f, 0.0f, 0.0f}); /* Outlines, on top of the realm masks */
+        KENG::GPU::RenderMapMask(maskedMap, mmm); /* Actual coloured realm map rendering */
+        OGL_Render(bgObject); // Manually render, figure this out
+        
+        llui hoveredRealmID = hoverCtrl.HoverRealm().Id();
+        llui leftClickedRealmID = hoverCtrl.ClickedRealm().Id();
+
+        if (playerRealm.Id() == KENG::RLM::NULL_RLM_ID) {
+            OGL_RenderText(*glyphRenderObject, "Please select a realm to play as", \
+                SDL2_WinWidth / 2, SDL2_WinHeight / 2, 1.0f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        } else {
+            OGL_RenderText(*glyphRenderObject, "Selected " + playerRealm.Name(), \
+                SDL2_WinWidth / 2, SDL2_WinHeight / 2, 1.0f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+
+            OGL_RenderText(*glyphRenderObject, "Press enter to play", \
+                SDL2_WinWidth / 2, SDL2_WinHeight / 2 + UIClockFontHeight, 1.0f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        }
+
+        // Hovering
+        if (hoveredRealmID != KENG::RLM::NULL_RLM_ID) {
+            #if defined(INE_DEBUG)
+                OGL_RenderText(*glyphRenderObject, hoverCtrl.HoverRealm().Name(), \
+                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 2), \
+                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
+            #endif
+        }
+
+        // Clicked
+        if (leftClickedRealmID != KENG::RLM::NULL_RLM_ID) {
+            playerRealm = rreg.GetRealm(leftClickedRealmID);
+        }
+
+        /* Swap frame buffers */
+        SDL_GL_SwapWindow(SDL2_Win);
+
+        /* Accumulate time */
+        OGL_GameTime += OGL_GameDt;
+        /* Frame limiter to OGL_FrameLimit FPS */
+        ui32 frameTime = SDL_GetTicks() - now;
+        if(frameTime < 1000 / OGL_FrameLimit){
+            SDL_Delay(1000 / OGL_FrameLimit - frameTime);
+        }
+    }
+
+    lastTime = SDL_GetTicks();
     bool OGL_GameQuit = false;
     while(!OGL_GameQuit){
         ui32 now = SDL_GetTicks();
@@ -109,7 +173,7 @@ i32 main(i32, ui8**){
         lastTime = now;
 
         SDL_GetMouseState(&ctrl->lastX, &ctrl->lastY);
-        KENG::SDL2::HandleEvents(OGL_GameQuit, ctrl, hoverCtrl, preg, rreg, provinceMap, mmm, ck);      /* Creates a new event to poll per call (Might need to be optimised) */
+        KENG::SDL2::HandleEvents(OGL_GameQuit, ctrl, hoverCtrl, preg, rreg, provinceMapObj, mmm, ck);      /* Creates a new event to poll per call (Might need to be optimised) */
         const ui8* keys = SDL_GetKeyboardState(NULL);
         OGL_HandleControllerKeyboard(ctrl, keys, OGL_GameDt);
         

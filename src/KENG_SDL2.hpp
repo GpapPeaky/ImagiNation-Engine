@@ -10,6 +10,10 @@ namespace KENG::SDL2 {
 
     void Zoom(float direction);
 
+    void HandleRealmPickEvents(bool& quit, OGL_Controller* ctrl, HoverController& hoverCtrl,\
+                              RealmRegistry& rreg, KENG::GPU::MapMaskMaterial& mmm, Realm& playerRealm,\
+                              KENG::ProvinceRegistry preg, OGL_Object* provMapObj);
+
     void HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController& provCtrl, ProvinceRegistry& preg, \
                         RealmRegistry& rreg, OGL_Object* provMap, KENG::GPU::MapMaskMaterial& mmm, KENG::Clock& ck \
                     ); // Custom event handling function
