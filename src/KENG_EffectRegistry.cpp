@@ -29,6 +29,7 @@ namespace KENG {
             { EffectType::HERITAGE_PASSIVE,   "heritage",      Source::DIR  },
             { EffectType::REALM_TYPE,         "realmtype",     Source::DIR  },
             { EffectType::RESEARCH_PASSIVE,   "research",      Source::DIR  },
+            { EffectType::SPIRITS,            "spirits",       Source::DIR  },
 
             // Not on disk yet. Add when the folders exist:
             { EffectType::MISSION_AFTEREFFECT,   "missions",   Source::DIR },

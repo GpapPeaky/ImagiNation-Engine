@@ -13,6 +13,7 @@ namespace KENG {
         DESCISIONS_AFTEREFFECT,
         REALM_TYPE,
         HERITAGE_PASSIVE,
+        SPIRITS,
 
         EFFECT_TYPES
     }; // Effect type enumerators, to calssify in effects registry, will be used as an index in the registry

@@ -83,6 +83,8 @@ namespace KENG {
         /* STABILITY */
         STABILITY_INCREASE_COST_PER,
 
+        UNREST,
+
         EFFECT_KEY_COUNT
     } EffectParserKeys ; // Effect Parser Keyword class
 }

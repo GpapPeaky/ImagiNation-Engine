@@ -73,7 +73,8 @@ namespace KENG {
             {EffectParserKeys::CULTURAL_ACCEPTANCE_COST_PER, "CULTURAL_ACCEPTANCE_COST%"},
             {EffectParserKeys::RELIGIOUS_CONVERSION_COST_PER, "RELIGIOUS_CONVERSION_COST%"},
             
-            {EffectParserKeys::STABILITY_INCREASE_COST_PER, "STAB_COST%"}
+            {EffectParserKeys::STABILITY_INCREASE_COST_PER, "STAB_COST%"},
+            {EffectParserKeys::UNREST, "UNREST"}
         };
 
         // Build reverse
