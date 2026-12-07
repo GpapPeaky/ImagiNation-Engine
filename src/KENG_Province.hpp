@@ -14,7 +14,7 @@ namespace KENG {
             ui32 color                            = 0xffffff;
             Development dev                       = { 1, 1, 1 }; // Read from History/dev.txt
             // Good        g                         = ...
-            f32 control                           = 1.0f;      // Default
+            f32 control                           = 100.0f;      // Default
             // TODO: Terrain type               // Read from Map/terrain.txt
             // TODO: Buildings                  // Read from History/buildings.txt
         public:

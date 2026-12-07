@@ -4,7 +4,7 @@ STAB_COST% +50
 CTRL -25
 UNREST +15
 TAX% -10
-MANPOWER% -25
+MNPOWER% -25
 NAME Insufficient bureaucracy
 DESC The colonial charter given to us by the Reichsprasident, and the rapid expansion of our realm, has put us in a situation where the administration is failing to provide for all its subjects, allowing strife and unrest to explode
 END

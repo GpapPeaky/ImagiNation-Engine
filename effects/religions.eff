@@ -3,8 +3,8 @@
 EFFECT 1 0
 NAME Apostolic
 DESC -
-# + 2.5% Control
-CTRL% +2.5
+# + 2.5 MAX Control
+CTRL +2.5
 END
 
 # this is attached to the religions.txt file inside the History folder

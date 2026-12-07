@@ -3,7 +3,6 @@
 namespace KENG {
     EffectParser::EffectParser(void) {
         keysStrings = {
-            {EffectParserKeys::CONTROL_PER, "CTRL%"},
             {EffectParserKeys::CONTROL_FLAT, "CTRL"},
             {EffectParserKeys::TAX_PER, "TAX%"},
             {EffectParserKeys::TAX_FLAT, "TAX"},

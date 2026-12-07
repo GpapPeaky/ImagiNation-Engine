@@ -39,7 +39,7 @@ ACCEPTED_CULTURAL_CONVERSION_COST% -40
 CULTURAL_CONVERSION_COST% +50
 CULTURAL_ACCEPTANCE_COST% +50
 DEV_COST% -5
-CTRL% +5
+CTRL +5
 UNREST -3
 NAME Conservative agendas
 DESC By pursuing a more conservative agenda on our societal exchanges, we can further improve our realm in the long term, but also halt us in times of change

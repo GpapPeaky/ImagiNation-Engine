@@ -33,7 +33,7 @@ namespace KENG {
             // prod efficiency
             // effects if any
             // terrain effects
-            control; // control
+            control / 100.0f; // control
     }
 
     namespace PROV {

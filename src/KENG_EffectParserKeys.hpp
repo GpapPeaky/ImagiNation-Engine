@@ -3,7 +3,6 @@
 namespace KENG {
     typedef enum class EffectParserKeys : std::size_t { /* Effect parser keywords */
         /* CONTROL */
-        CONTROL_PER,
         CONTROL_FLAT,
 
         /* ECONOMIC */
