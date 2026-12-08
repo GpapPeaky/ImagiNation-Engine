@@ -65,6 +65,6 @@ namespace KENG {
         COCAINE,
         HEROIN,
 
-        COUNT // Utility value for total number of goods (45)
+        COUNT // Utility value for total number of goods
     }; // GoodTypes
 } // KENG
