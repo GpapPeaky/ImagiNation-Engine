@@ -25,7 +25,9 @@ i32 main(i32, ui8**){
     rreg.Print(preg);
     KENG::EffectParser epar;
     KENG::EffectRegistry ereg;
-    ereg.Init(epar);
+    ereg.ReadEffectFiles(epar);
+    KENG::GoodsRegistry greg;
+    greg.ReadGoodsFile();
 
     KENG::Realm nullRealm(KENG::RLM::NULL_RLM_ID, "nullrlm", 0xffffff);
     KENG::Realm& playerRealm = nullRealm;

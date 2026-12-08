@@ -92,7 +92,7 @@ namespace KENG {
         return total;
     }
 
-    void EffectRegistry::Init(EffectParser& ep) {
+    void EffectRegistry::ReadEffectFiles(EffectParser& ep) {
         Clear();   // safe to call again
 
         const fs::path root = EFFECTS_DIR;

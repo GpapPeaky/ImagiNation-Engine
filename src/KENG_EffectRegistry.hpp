@@ -30,7 +30,7 @@ namespace KENG {
             ~EffectRegistry(void);
 
             // Loads all effects from effects/ and organises them by type
-            void Init(EffectParser& ep);
+            void ReadEffectFiles (EffectParser& ep);
 
             // Read a single file and add its effects. Returns how many were added.
             std::size_t LoadFile(EffectParser& ep, EffectType type, const std::string& fname);

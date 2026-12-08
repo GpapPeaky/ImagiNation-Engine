@@ -5,14 +5,18 @@
 #include <vector>
 
 namespace KENG {
-    class GoodsManager {
+    class GoodsRegistry {
         private:
             std::vector<Good> goods; // Goods type shi
         public:
-            GoodsManager(void);
-            ~GoodsManager(void);
-            void ReadGoodsFiles(void);
+            GoodsRegistry(void);
+            
+            ~GoodsRegistry(void);
+            
+            void ReadGoodsFile(void);
+            
             f32 GetGoodsPrice(void);
+            
             std::vector<Good>& Goods(void);
     }; // Goods manager class  
 } // KENG
