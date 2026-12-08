@@ -1,0 +1,8 @@
+EFFECT 2 0
+NAME The gendarmerie
+DESC The gendarmerie has been part of our military history for the last decades, enforcing public order and being used as fort storm troops. They are now considered an elite force, prestigious enought to guard the king.
+MNPOWER% -5
+UNREST -2.5
+UNIT_HUNIT_HATT +1
+UNIT_HUNIT_HDEF +1
+END
