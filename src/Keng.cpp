@@ -29,8 +29,16 @@ i32 main(i32, ui8**){
     KENG::GoodsRegistry greg;
     greg.ReadGoodsFile();
 
+
+    // NOTE:
+    //
+    // int a = 10;
+    // int b = 20;
+    // int& ref = a;  // ref refers to a
+    // ref = b;       // Copies b's VALUE into a
+    //
     KENG::Realm nullRealm(KENG::RLM::NULL_RLM_ID, "nullrlm", 0xffffff);
-    KENG::Realm& playerRealm = nullRealm;
+    KENG::Realm* playerRealm = &nullRealm;
 
     /* Clock */
     KENG::Clock ck;
@@ -112,7 +120,7 @@ i32 main(i32, ui8**){
         lastTime = now;
 
         SDL_GetMouseState(&ctrl->lastX, &ctrl->lastY);
-        KENG::SDL2::HandleRealmPickEvents(realmPicked, ctrl, hoverCtrl, rreg, mmm, playerRealm, preg, provinceMapObj);      /* Creates a new event to poll per call (Might need to be optimised) */
+        KENG::SDL2::HandleRealmPickEvents(realmPicked, ctrl, hoverCtrl, rreg, mmm, *playerRealm, preg, provinceMapObj);      /* Creates a new event to poll per call (Might need to be optimised) */
         const ui8* keys = SDL_GetKeyboardState(NULL);
         OGL_HandleControllerKeyboard(ctrl, keys, OGL_GameDt);
 
@@ -130,11 +138,11 @@ i32 main(i32, ui8**){
         llui hoveredRealmID = hoverCtrl.HoverRealm().Id();
         llui leftClickedRealmID = hoverCtrl.ClickedRealm().Id();
 
-        if (playerRealm.Id() == KENG::RLM::NULL_RLM_ID) {
+        if (playerRealm->Id() == KENG::RLM::NULL_RLM_ID) {
             OGL_RenderText(*glyphRenderObject, "Please select a realm to play as", \
                 SDL2_WinWidth / 2, SDL2_WinHeight / 2, 1.0f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         } else {
-            OGL_RenderText(*glyphRenderObject, "Selected " + playerRealm.Name(), \
+            OGL_RenderText(*glyphRenderObject, "Selected " + playerRealm->Name(), \
                 SDL2_WinWidth / 2, SDL2_WinHeight / 2, 1.0f, {1.f, 1.f, 1.f}, UIClock_CharMap);
 
             OGL_RenderText(*glyphRenderObject, "Press enter to play", \
@@ -152,7 +160,7 @@ i32 main(i32, ui8**){
 
         // Clicked
         if (leftClickedRealmID != KENG::RLM::NULL_RLM_ID) {
-            playerRealm = rreg.GetRealm(leftClickedRealmID);
+            playerRealm = &rreg.GetRealm(leftClickedRealmID);
         }
 
         /* Swap frame buffers */
@@ -217,6 +225,10 @@ i32 main(i32, ui8**){
                 OGL_RenderText(*glyphRenderObject, "Monthly +" + KENG::Utils::Fmt2(hoverCtrl.HoverProv().GetIncome() / 12.f), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 5), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
+
+                OGL_RenderText(*glyphRenderObject, "Treasury: " + KENG::Utils::Fmt2(hoverCtrl.HoverRealm().Crowns()), \
+                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 6), \
+                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
             #endif
         }
 
@@ -239,16 +251,16 @@ i32 main(i32, ui8**){
         OGL_RenderText(*glyphRenderObject, ck.GetCalendar().ToString(), \
                 static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
                 
-        OGL_RenderText(*glyphRenderObject, playerRealm.Name(), \
+        OGL_RenderText(*glyphRenderObject, playerRealm->Name(), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "CROWNS: " + KENG::Utils::Fmt1(playerRealm.Crowns()), \
+        OGL_RenderText(*glyphRenderObject, "CROWNS: " + KENG::Utils::Fmt1(playerRealm->Crowns()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 2, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "MONTHLY INCOME: " + KENG::Utils::Fmt2(playerRealm.MonthlyIncome()), \
+        OGL_RenderText(*glyphRenderObject, "MONTHLY INCOME: " + KENG::Utils::Fmt2(playerRealm->MonthlyIncome()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 3, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
-        OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + KENG::Utils::Fmt2(playerRealm.YearlyIncome()), \
+        OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + KENG::Utils::Fmt2(playerRealm->YearlyIncome()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 4, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
 
@@ -279,8 +291,10 @@ i32 main(i32, ui8**){
             if (gameCycles % static_cast<ui8>(ck.GetSpeed()) == 0) {
                 if (ck.Update()) { // MONTHLY TICK
                     // Test with one realm
-                    playerRealm.UpdateYearlyIncome(preg);
-                    playerRealm.UpdateTreasury(); // Provide the monthly income
+                    for (auto& rlm : rreg.Realms()) {
+                        rlm.UpdateYearlyIncome(preg);
+                        rlm.UpdateTreasury(); // Provide the monthly income
+                    }
 
                 } // Game updates, not graphical ones
 

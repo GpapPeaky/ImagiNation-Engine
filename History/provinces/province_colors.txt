@@ -1448,23 +1448,23 @@
 1276 "Xanthi" 10 82 94
 1277 "Iolia" 3 98 117
 
-1278 "Oldburough" 74 228 204
+1278 "Newsborough" 74 228 204
 1279 "Aegis Island" 73 66 205
-1280 "Bael" 107 230 227
-1281 "Central Auckland" 26 59 120
+1280 "Elwich" 107 230 227
+1281 "Elyru" 26 59 120
 1282 "Durnham" 194 172 247
-1283 "Eld Island" 205 164 203
+1283 "Pellet Island" 205 164 203
 1284 "Forn Island" 165 141 94
-1285 "Maeyin" 182 209 28
+1285 "Carnay" 182 209 28
 1286 "Hraefyn Island" 106 220 110
-1287 "Iorum-Dungham" 43 25 191
-1288 "Jarlham" 101 241 123
+1287 "Iorum" 43 25 191
+1288 "Jarrham" 101 241 123
 1289 "Gascone" 129 208 11
 1290 "Leith" 236 32 219
 
 1291 "Apple Island" 14 75 85
-1292 "Vista" 83 190 227
-1293 "Offwich" 39 225 241
+1292 "Yanek" 83 190 227
+1293 "Vistae" 39 225 241
 1294 "Kazuki" 242 33 233
 1295 "Kyo" 32 230 54
 1296 "Oda" 28 157 66
@@ -1902,16 +1902,16 @@
 1593 "Sommer" 0 199 113
 
 1594 "Dockland"  178 21 230
-1595 "Owlham"    178 151 230
-1596 "South Auckland" 178 151 101
-1597 "Mothran"        119 0 25
+1595 "Powl" 178 151 230
+1596 "Dungham" 178 151 101
+1597 "Scone" 119 0 25
 1598 "Twin Rivers"    119 52 67
-1599 "Koegg"          0 89 0
+1599 "Ko'eg" 0 89 0
 1600 "Ballask"        86 6 45
 1601 "The Praire"     74 42 86
-1602 "Titia"          74 163 86
-1603 "Cravan"         226 59 210   
-1604 "Blightrough"    226 75 72
+1602 "Wedberg" 74 163 86
+1603 "Carver" 226 59 210
+1604 "Blighton" 226 75 72
 
 1605 "Manchais" 55 31 31
 1606 "Mereria" 18 0 53
