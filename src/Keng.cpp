@@ -29,7 +29,6 @@ i32 main(i32, ui8**){
     KENG::GoodsRegistry greg;
     greg.ReadGoodsFile();
 
-
     // NOTE:
     //
     // int a = 10;
