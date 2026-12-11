@@ -1,33 +1,18 @@
 #include "auxf/includes.aux"
 
-i32 main(i32, ui8**){
-    /* Initialise SDL2 and OpenGL */
-    SDL2_InitWin();
-    OGL_InitContext(SDL2_Win);
-    OGL_InitShaderRegistry();
-    OGL_CreateShaderProgram("mapmask", OGLS_TRS_MVP_TextureV, INATE_SHADER_RealmMaskF); /* Pushed into the registry */
-    OGL_CreateShaderProgram("provinceoutline", OGLS_TRS_MVP_ColorV, INATE_SHADER_ProvOutlineMaskF); /* No texture, we render geometry */
-
-    /* Main controller, camera and bindings */
-    OGL_Controller* ctrl = OGL_CreateController(15.0f, 0.1f);
-    OGL_Camera* cam = OGL_CreateCamera({0.0f, 0.0f, 50.0f}, {0, 1, 0}, 0.0f, 0.0f);
-    OGL_BindCameraToController(ctrl, cam);
-    OGL_BindCameraToRenderView(cam);
-    OGL_BindControllerWASD2D(ctrl);
+i32 main(i32, char**){
+    OGL_Camera* cam;
+    OGL_Controller* ctrl;
+    OGL_Object* rootObj;
+    AUX::InitOGL(cam, ctrl, rootObj);
 
     /* Registries */
     KENG::ProvinceRegistry preg;
-    preg.ReadProvinceFile();
-    preg.ReadDevelopmentFile();
-    preg.Print();
     KENG::RealmRegistry rreg;
-    rreg.ReadRealmFile();
-    rreg.Print(preg);
     KENG::EffectParser epar;
     KENG::EffectRegistry ereg;
-    ereg.ReadEffectFiles(epar);
     KENG::GoodsRegistry greg;
-    greg.ReadGoodsFile();
+    AUX::InitRegistries(preg, rreg, ereg, epar, greg);
 
     // NOTE:
     //
@@ -42,10 +27,6 @@ i32 main(i32, ui8**){
     /* Clock */
     KENG::Clock ck;
     ui8 gameCycles = 0;
-
-    /* Lightweight root object */
-    OGL_Object* rootObj = OGL_CreateObject(OGL_GetShader("rootobj"));
-    OGL_Scene = OGL_CreateNode(rootObj, "root");
 
     const f32 mapScale = 30.f;
     

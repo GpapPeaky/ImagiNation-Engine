@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../KENG_RealmRegistry.hpp"
 #include "../KENG_ProvinceRegistry.hpp"
 #include "../KENG_EffectRegistry.hpp"
@@ -13,4 +15,9 @@
 #include "../../shaders/SHADER_RealmMask.hpp"
 #include "../../shaders/SHADER_ProvinceOutlineMask.hpp"
 
+namespace AUX {
+    void InitOGL(OGL_Camera* cam, OGL_Controller* ctrl, OGL_Object* rootObj); // Ogl setup
+    
+    void InitRegistries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg);
+}
 #define INE_DEBUG
