@@ -1,7 +1,7 @@
-#include "includes.aux"
+#include "auxf/includes.aux"
 
-namespace KENG {
-    void AUX::InitOGL(OGL_Camera* cam, OGL_Controller* ctrl, OGL_Object* rootObj) {
+namespace KENG::INIT {
+    void OpenGL(OGL_Camera*& cam, OGL_Controller*& ctrl, OGL_Object*& rootObj) {
         SDL2_InitWin();
         OGL_InitContext(SDL2_Win);
         OGL_InitShaderRegistry();
@@ -19,7 +19,7 @@ namespace KENG {
         OGL_Scene = OGL_CreateNode(rootObj, "root");
     }
 
-    void AUX::InitRegistries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg) {
+    void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg) {
         preg.ReadProvinceFile();
         preg.ReadDevelopmentFile();
         preg.Print();

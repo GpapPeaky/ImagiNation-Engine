@@ -15,9 +15,12 @@
 #include "../../shaders/SHADER_RealmMask.hpp"
 #include "../../shaders/SHADER_ProvinceOutlineMask.hpp"
 
-namespace AUX {
-    void InitOGL(OGL_Camera* cam, OGL_Controller* ctrl, OGL_Object* rootObj); // Ogl setup
-    
-    void InitRegistries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg);
+namespace KENG {
+    namespace INIT {
+        void OpenGL(OGL_Camera*& cam, OGL_Controller*& ctrl, OGL_Object*& rootObj); // Ogl setup
+        
+        void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg);
+    }
 }
+
 #define INE_DEBUG

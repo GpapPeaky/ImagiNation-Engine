@@ -1,10 +1,10 @@
 #include "auxf/includes.aux"
 
 i32 main(i32, char**){
-    OGL_Camera* cam;
-    OGL_Controller* ctrl;
-    OGL_Object* rootObj;
-    AUX::InitOGL(cam, ctrl, rootObj);
+    OGL_Camera* cam         = nullptr;
+    OGL_Controller* ctrl    = nullptr;
+    OGL_Object* rootObj     = nullptr;
+    KENG::INIT::OpenGL(cam, ctrl, rootObj);
 
     /* Registries */
     KENG::ProvinceRegistry preg;
@@ -12,7 +12,7 @@ i32 main(i32, char**){
     KENG::EffectParser epar;
     KENG::EffectRegistry ereg;
     KENG::GoodsRegistry greg;
-    AUX::InitRegistries(preg, rreg, ereg, epar, greg);
+    KENG::INIT::Registries(preg, rreg, ereg, epar, greg);
 
     // NOTE:
     //
