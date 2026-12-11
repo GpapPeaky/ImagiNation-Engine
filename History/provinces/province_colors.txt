@@ -1605,7 +1605,7 @@
 1394 "Falacrow" 23 244 240
 
 1395 "Neu Croelerberg" 24 113 130
-1396 "Danaes" 146 137 125
+1396 "Sumpf" 146 137 125
 1397 "Reuthbund" 239 168 78
 1398 "Sturmberg" 153 55 93
 1399 "Croelerberg" 251 163 23
