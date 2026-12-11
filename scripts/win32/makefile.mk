@@ -1,16 +1,18 @@
 # --- Compiler and Flags ---
 CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -I. -IBasic-OpenGL -IBasic-OpenGL/src -IBasic-OpenGL/ThirdParty/freetype-2.14.3/include -DSDL_MAIN_HANDLED -D_WIN32_WINNT=0x0601
+CXXFLAGS := -std=c++17 -Wall -Wextra -I. -IBasic-OpenGL -IBasic-OpenGL/src -IBasic-OpenGL/ThirdParty/dependencies/win32/win32_freetype/freetype-2.14.3/include -DSDL_MAIN_HANDLED -D_WIN32_WINNT=0x0601
 
 # --- UPDATED FLAGS ---
 # -L points directly to your SDL2 lib folder containing the .a files
 # We keep -mconsole so MinGW expects a standard console main()
-LDFLAGS  := -LBasic-OpenGL/ThirdParty/SDL2/lib 				\
-		-LBasic-OpenGL/ThirdParty/freetype-2.14.3/objs 		\
+
+LDFLAGS  := -LBasic-OpenGL/ThirdParty/dependencies/win32/win32_SDL2/SDL2/lib 				\
+		-LBasic-OpenGL/ThirdParty/dependencies/win32/win32_freetype/freetype-2.14.3/objs 		\
     	-lfreetype											\
 		-mconsole -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_mixer -lSDL2_ttf
 
 # --- Directories ---
+SDL2_DIR := Basic-OpenGL/ThirdParty/dependencies/win32/win32_SDL2
 SRC_DIR    := src
 SHADER_DIR := shaders
 OBJ_DIR    := obj
@@ -35,11 +37,12 @@ ENGINE_OBJS := $(filter-out $(ENGINE_OBJ)/src/main.o, $(ALL_ENGINE_OBJS))
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS) | $(BIN_DIR)
+$(TARGET): $(OBJS) $(ENGINE_OBJS) | $(BIN_DIR)
 	@echo "Linking $(TARGET)..."
-	$(CXX) $(OBJS) $(ENGINE_OBJS) -o $(TARGET) $(LDFLAGS)
-	@echo "Copying engine DLLs to application binary folder..."
-	@cp -f Basic-OpenGL/*.dll $(BIN_DIR)/ 2>/dev/null || copy /Y Basic-OpenGL\*.dll $(BIN_DIR) >nul 2>&1 || true
+	$(CXX) $(OBJS) $(ENGINE_OBJS) -o $(TARGET) $(LDFLAGS) $(LDLIBS)
+
+	@echo "Copying SDL2 DLLs..."
+	@powershell -NoProfile -Command "Get-ChildItem '$(SDL2_DIR)' -Filter '*.dll' -Recurse | Copy-Item -Destination '$(BIN_DIR)' -Force"
 
 $(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
 	@echo "Compiling $<..."
