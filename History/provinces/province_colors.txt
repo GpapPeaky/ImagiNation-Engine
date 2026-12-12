@@ -1669,7 +1669,7 @@
 1437 "Oreamure" 184 172 159
 
 1438 "Ilisidi" 46 150 66
-1439 "Kargatha" 7 6 57
+1439 "Frias" 7 6 57
 1440 "Lakka" 174 104 240
 1441 "Cruz" 141 37 209
 1442 "Pablona" 15 169 71
@@ -1683,7 +1683,7 @@
 1450 "Valmeria" 9 181 223
 1451 "Villa" 5 243 79
 1452 "Ascuncion" 207 35 127
-1453 "VIlla La MIguel" 210 175 216
+1453 "Miguelor" 210 175 216
 1454 "Granaria" 119 1 199
 1455 "Valido" 42 133 181
 1456 "Centaura" 86 164 13
@@ -2131,3 +2131,18 @@
 1775 "La Croix" 135 136 162
 
 1776 "Barrois" 143 0 167
+
+1777 "Guasa" 147 153 32
+1778 "Chaparal" 85 86 51
+1779 "Navajun" 161 165 100
+1780 "Los Infiernos" 49 151 109
+1781 "Guarroman" 103 131 119
+1782 "Barcena" 22 5 243
+1783 "Alquesar" 0 0 82
+
+1784 "Krun" 177 161 140
+1785 "Grainz" 34 84 33
+1786 "Dorfus" 175 136 84
+1787 "Ettal" 110 187 237
+1788 "Walgau" 87 123 147
+1789 "Unterwossen" 18 112 51

@@ -32,8 +32,14 @@ ALL_ENGINE_OBJS := $(wildcard $(ENGINE_OBJ)/src/*.o) \
 
 ENGINE_OBJS := $(filter-out $(ENGINE_OBJ)/src/main.o, $(ALL_ENGINE_OBJS))
 
+# --- Editor ---
+EDITOR_DIR    := $(SRC_DIR)/editor
+EDITOR_TARGET := $(BIN_DIR)/editor.exe
+EDITOR_OBJ    := $(OBJ_DIR)/KengEditor.o
+GAME_LIB_OBJS := $(filter-out $(OBJ_DIR)/Keng.o,$(OBJS))
+
 # --- Build Rules ---
-.PHONY: all clean
+.PHONY: all clean editor
 
 all: $(TARGET)
 
@@ -52,6 +58,18 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
 	@echo "Compiling $<..."
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(EDITOR_OBJ): $(EDITOR_DIR)/KengEditor.cpp | $(OBJ_DIR)
+	@echo "Compiling editor..."
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+editor: $(EDITOR_OBJ) $(GAME_LIB_OBJS) $(ENGINE_OBJS)
+	@if not exist "$(BIN_DIR)" mkdir "$(BIN_DIR)"
+	@echo "Linking editor..."
+	$(CXX) $^ -o $(EDITOR_TARGET) $(LDFLAGS) $(LDLIBS)
+
+	@echo "Copying SDL2 DLLs..."
+	@powershell -NoProfile -Command "Get-ChildItem '$(SDL2_DIR)' -Filter '*.dll' -Recurse | Copy-Item -Destination '$(BIN_DIR)' -Force"
+
 # SHADER RULE
 $(OBJ_DIR)/%.o: $(SHADER_DIR)/%.cpp | $(OBJ_DIR)
 	@echo "Compiling $<..."
@@ -59,6 +77,9 @@ $(OBJ_DIR)/%.o: $(SHADER_DIR)/%.cpp | $(OBJ_DIR)
 
 $(OBJ_DIR):
 	@if not exist "$(OBJ_DIR)" (mkdir "$(OBJ_DIR)" 2>nul || mkdir -p "$(OBJ_DIR)")
+
+$(OBJ_DIR)/editor:
+	@if not exist "$@" mkdir "$@"
 
 $(BIN_DIR):
 	@if not exist "$(BIN_DIR)" (mkdir "$(BIN_DIR)" 2>nul || mkdir -p "$(BIN_DIR)")
