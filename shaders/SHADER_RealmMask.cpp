@@ -26,11 +26,12 @@ uniform sampler2D uRealmIndexTex;
 // GL_NEAREST is required to prevent interpolation between IDs.
 
 uniform sampler2D uPaletteTex;
-// Dynamic province-to-realm-color lookup table.
-//
 // Dimensions: (provinceCount + 1) x 1.
-// Each texel, indexed by province ID, stores the RGB color
-// of the realm that currently owns that province.
+// Each texel, indexed by province ID stores different palettes based 
+// on the map mode
+//
+// 
+//
 //
 // Updated when ownership or realm colors change.
 //
