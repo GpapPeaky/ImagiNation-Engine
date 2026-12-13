@@ -30,10 +30,13 @@ uniform sampler2D uPaletteTex;
 // Each texel, indexed by province ID stores different palettes based 
 // on the map mode
 //
-// 
+// Changing palette changes to either ownership, -> different realm owners, each texel is the owner color
+//                                               -> dev, each texel has a precalced color based on dev init at cpu 
+//                                               -> income, each texel has a precalced color based on income init at cpu 
 //
 //
 // Updated when ownership or realm colors change.
+// when dev/income change
 //
 // GL_NEAREST is required to preserve exact palette entries.
 
