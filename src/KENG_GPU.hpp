@@ -19,21 +19,15 @@ namespace KENG::GPU {
 
     typedef struct MapMaskMaterial {
         OGL_Material mat;
-        GLuint provIdxTex = 0;          /* Province-ID map, baked once from province_map.png */
+        GLuint provIdxTex = 0;                  /* Province-ID map, baked once from province_map.png */
+        // Realm-ID map, baked after each change of ownership. provinceCount+1 wide, 1d texture for faster lookup. Every entry contains the province's owning realm ID.
         GLuint rlmIdxTex  = 0;          
-        /*
-            Realm-ID map, baked after each change of ownership.
-            
-            provinceCount+1 wide, 1d texture for faster lookup
-
-            Every entry contains the province's owning realm ID.
-        */
-        GLuint realmPalTex = 0;              /* provinceCount+1 wide, texel[id] = owning realm color */
-        GLuint devPalTex   = 0;              /* Development palette texture, update per dev change, same logic as realmPalTex */
-        GLuint incomePalTex = 0;             /* Income pallete texture */
-        GLuint terrainPalTex = 0;
-        float provinceCount = 0.0f;
-        int selectedRealmID = -1;       /* Selected realm color for highlighting */
+        GLuint realmPalTex   = 0;               /* provinceCount+1 wide, texel[id] = owning realm color */
+        GLuint devPalTex     = 0;               /* Development palette texture, update per dev change, same logic as realmPalTex */
+        GLuint incomePalTex  = 0;               /* Income pallete texture */
+        GLuint terrainPalTex = 0;               /* Terrain palette texture, static */
+        i32 selectedRealmID  = -1;              /* Selected realm color for highlighting */
+        f32 provinceCount  = 0.0f;
 
         MapMode mm = OWNERSHIP;
     } MapMaskMaterial;
