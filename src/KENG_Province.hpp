@@ -2,6 +2,7 @@
 
 #include "KENG_Utils.hpp"
 #include "KENG_Dev.hpp"
+#include "KENG_TerrainList.hpp"
 
 #include <string>
 #include <array>
@@ -31,6 +32,11 @@ namespace KENG {
             const Development& Dev(void) const;
 
             f32 GetIncome(void);
+
+            void SetTerrain(ui8 terId);
+            ui8 GetTerrain(void);
+
+            std::string GetTerrainName(TerrainList& terlist);
     }; // Province class
 
     namespace PROV {

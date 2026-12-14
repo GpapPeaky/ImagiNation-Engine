@@ -287,12 +287,28 @@ namespace KENG::GPU {
         incPalTex = BuildIncomePaletteTexture(BuildIncomePaletteCPU(preg, provinceCount));
     }
 
-    std::vector<std::array<float, 3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, TerrainList& terlist) {
-
+    std::vector<std::array<f32,3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, KENG::TerrainList& terlist) {
+        // Terrain 0 (unassigned) = white. Index 0 (ocean / unmatched pixels) stays grey like the other modes.
+        std::vector<std::array<f32,3>> pal(provinceCount + 1, {1.0f, 1.0f, 1.0f});
+        pal[0] = {0.35f, 0.35f, 0.35f};
+    
+        for (Province& p : preg.Provinces()) {
+            if (p.Id() == KENG::PROV::NULL_PROV_ID || p.Id() > provinceCount) continue;
+    
+            ui8 tid = p.GetTerrain();
+            if (tid == 0) continue;                     // unassigned -> white
+    
+            KENG::Terrain& t = terlist.GetTerrain(tid);
+            if (t.Id() == 0) continue;                  // id not in the terrain file -> white
+    
+            pal[p.Id()] = Utils::UnpackRGB_01(t.Color());
+        }
+    
+        return pal;
     }
-
-    GLuint BuildTerrainPalleteTexture(std::vector<std::array<float, 3>> cpu) {
-
+    
+    GLuint BuildTerrainPaletteTexture(std::vector<std::array<f32,3>> cpu) {
+        return BuildRealmPaletteTexture(cpu);           // Same layout as the other palettes
     }
 
     /* ----------------------------------------------------------------------------------------------------------- */
@@ -360,6 +376,7 @@ namespace KENG::GPU {
 
         return vertices;
     }
+    
     void RenderProvinceOutlines(OGL_Object* object, glm::vec3 color) {
         OGL_Render(object, true);
 

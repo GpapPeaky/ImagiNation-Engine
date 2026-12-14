@@ -2,6 +2,7 @@
 
 #include "KENG_Utils.hpp"
 #include "KENG_Province.hpp"
+#include "KENG_TerrainList.hpp"
 
 #include <vector>
 #include <unordered_map>
@@ -23,13 +24,15 @@ namespace KENG {
 
             void ReadDevelopmentFile(void); // One specific file History/dev.txt -> id and dev
 
+            void ReadTerrainFile(TerrainList& terlist);     // One specific file Map/province_terrain.txt id and terrain_id
+
             Province& GetProvince(std::array<ui8, 3> color);
             
             Province& GetProvince(llui id);
 
             std::vector<Province>& Provinces(void);
 
-            void Print(void); // Prints the generated entries, debug only.
+            void Print(TerrainList& terlist); // Prints the generated entries, debug only.
 
             llui Count(void);
     };

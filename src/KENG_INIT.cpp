@@ -22,15 +22,18 @@ namespace KENG::INIT {
     void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg, TerrainList& terlist) {
         preg.ReadProvinceFile();
         preg.ReadDevelopmentFile();
-        preg.Print();
-
+        
         rreg.ReadRealmFile();
         rreg.Print(preg);
-
+        
         ereg.ReadEffectFiles(epar);
-
+        
         greg.ReadGoodsFile();
-
-        terlist.ReadTerrainFile();
+        
+        terlist.ReadTerrainFile(); // Read possible terrain types and applied effects
+        
+        preg.ReadTerrainFile(terlist); // Read province terrain types
+        
+        preg.Print(terlist);
     }
 }

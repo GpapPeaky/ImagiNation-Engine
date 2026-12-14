@@ -53,8 +53,9 @@ i32 main(i32, char**){
 
     /* CPU Side for palettes and realm mask */
     i32 provMapW, provMapH;
-    std::vector<std::array<float,3>> realmPaletteCPU = KENG::GPU::BuildRealmPaletteCPU(rreg, preg.Count());
-    std::vector<std::array<float,3>> incomePaletteCPU = KENG::GPU::BuildIncomePaletteCPU(preg, preg.Count());
+    std::vector<std::array<f32,3>> realmPaletteCPU   = KENG::GPU::BuildRealmPaletteCPU(rreg, preg.Count());
+    std::vector<std::array<f32,3>> incomePaletteCPU  = KENG::GPU::BuildIncomePaletteCPU(preg, preg.Count());
+    std::vector<std::array<f32,3>> terrainPaletteCPU = KENG::GPU::BuildTerrainPaletteCPU(preg, preg.Count(), terlist);
 
     /* Realm mask */
     KENG::GPU::MapMaskMaterial mmm;
@@ -65,6 +66,7 @@ i32 main(i32, char**){
     mmm.realmPalTex     = KENG::GPU::BuildRealmPaletteTexture(realmPaletteCPU);
     mmm.devPalTex       = KENG::GPU::BuildDevPaletteTexture(preg, preg.Count());
     mmm.incomePalTex    = KENG::GPU::BuildIncomePaletteTexture(incomePaletteCPU);
+    mmm.terrainPalTex   = KENG::GPU::BuildTerrainPaletteTexture(terrainPaletteCPU);
 
     // whenever any province's development changes
     // KENG::GPU::UpdateDevPaletteTexture(mmm.devPalTex, preg, provinceCount);

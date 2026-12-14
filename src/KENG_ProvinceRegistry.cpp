@@ -135,6 +135,68 @@ namespace KENG {
             }
         }
     }
+
+    void ProvinceRegistry::ReadTerrainFile(TerrainList& terlist) {
+        const char* path = "Map/province_terrain.txt";
+        std::ifstream file(path);
+        if (!file.is_open()) {
+            std::cerr << "[ProvinceRegistry] Could not open " << path << "\n";
+            return;
+        }
+    
+        std::vector<bool> seen(provinces.size(), false);
+        std::string line;
+        size_t lineNo = 0;
+        size_t applied = 0;
+    
+        while (std::getline(file, line)) {
+            ++lineNo;
+    
+            size_t hash = line.find('#');
+            if (hash != std::string::npos) line.erase(hash);
+            if (line.find_first_not_of(" \t\r\n") == std::string::npos) continue;
+    
+            std::istringstream ss(line);
+            long long id, TERID;
+            std::string extra;
+    
+            if (!(ss >> id >> TERID) || (ss >> extra)) {
+                std::cerr << "[Error] " << path << ":" << lineNo << ": malformed line\n";
+                continue;
+            }
+            if (id < 1 || TERID > terlist.GetTerrains().size() || TERID < 0) {
+                std::cerr << "[Error] " << path << ":" << lineNo << ": negative or zero value\n";
+                continue;
+            }
+    
+            size_t index = static_cast<size_t>(id - 1);
+            if (index >= provinces.size() || provinces[index].Id() != static_cast<llui>(id)) {
+                std::cerr << "[Error] " << path << ":" << lineNo << ": unknown province id " << id << "\n";
+                continue;
+            }
+    
+            if (seen[index]) {
+                std::cerr << "[Error] " << path << ":" << lineNo
+                        << ": duplicate entry for province " << id << " (overwriting)\n";
+            } else {
+                seen[index] = true;
+                ++applied;   // now counts distinct provinces
+            }
+    
+            provinces[index].SetTerrain(TERID); 
+        }
+    
+        std::cout << "[Good] Applied terrain to " << applied
+                << " / " << provinces.size() << " provinces\n";
+    
+        // List provinces that got no dev entry
+        for (size_t i = 0; i < provinces.size(); ++i) {
+            if (!seen[i]) {
+                std::cout << "[Warning] No terrain entry for province "
+                        << provinces[i].Id() << " (" << provinces[i].Name() << ")\n";
+            }
+        }
+    }
     
     Province& ProvinceRegistry::GetProvince(llui id) {
         if (id >= 1 && id <= provinces.size()) {
@@ -149,9 +211,9 @@ namespace KENG {
         return provinces;
     }
 
-    void ProvinceRegistry::Print(void) {
+    void ProvinceRegistry::Print(TerrainList& terlist) {
         for (auto& prov : provinces) {
-            Utils::LOG_PROV << prov.Id() << " " << prov.Name() << " " << prov.Color() << "\n";
+            Utils::LOG_PROV << prov.Id() << " " << prov.Name() << " " << prov.Color() << " " << prov.GetTerrainName(terlist) << "\n";
         }
     }
 

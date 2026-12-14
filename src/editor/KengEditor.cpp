@@ -20,8 +20,43 @@
 
 static const char* PROVINCE_FILE = "History/provinces/province_colors.txt"; // Same file ProvinceRegistry reads
 static const char* DEV_FILE      = "History/dev.txt";                       // Format: id adm prd mil
+static const char* TERRAIN_FILE = "Map/province_terrain.txt";               // Format: id GetTerrain
 static const size_t MAX_NAME_LEN   = 48;
 static const size_t MAX_DEV_DIGITS = 3;
+
+
+static bool WriteProvinceTerrain(llui id, int terId, std::string& err) {
+    std::vector<std::string> lines;
+    {
+        std::ifstream in(TERRAIN_FILE);
+        if (in.is_open()) { std::string l; while (std::getline(in, l)) lines.push_back(l); }
+    }
+
+    const std::string newLine = std::to_string(id) + " " + std::to_string(terId);
+    bool found = false;
+    for (std::string& l : lines) {
+        if (l.empty() || l[0] == '#') continue;
+        bool cr = (l.back() == '\r');
+        std::stringstream ss(l);
+        llui lid;
+        if (!(ss >> lid) || lid != id) continue;
+        l = newLine + (cr ? "\r" : "");
+        found = true;
+        break;
+    }
+    if (!found) lines.push_back(newLine);
+
+    std::string tmpPath = std::string(TERRAIN_FILE) + ".tmp";
+    {
+        std::ofstream out(tmpPath, std::ios::trunc);
+        if (!out.is_open()) { err = "Cannot write temp file"; return false; }
+        for (const std::string& l : lines) out << l << '\n';
+    }
+    std::error_code ec;
+    std::filesystem::rename(tmpPath, TERRAIN_FILE, ec);
+    if (ec) { err = "Rename failed: " + ec.message(); return false; }
+    return true;
+}
 
 /* Rewrites the line of province `id`, keeping its colour, other lines are untouched */
 static bool WriteProvinceName(llui id, const std::string& newName, std::string& err) {
@@ -154,11 +189,12 @@ static const char* MapModeName(KENG::GPU::MapMode m) {
     switch (m) {
         case KENG::GPU::OWNERSHIP:   return "Ownership";
         case KENG::GPU::DEV: return "Development";
+        case KENG::GPU::TERRAIN: return "Terrain";
     }
     return "?";
 }
 
-enum class EditKind { Name, Dev };
+enum class EditKind { Name, Dev, Terrain };
 
 i32 main(i32, ui8**) {
     /* Initialise SDL2 and OpenGL */
@@ -181,6 +217,10 @@ i32 main(i32, ui8**) {
     KENG::RealmRegistry rreg;
     rreg.ReadRealmFile();
 
+    KENG::TerrainList terlist;
+    terlist.ReadTerrainFile();      //
+    preg.ReadTerrainFile(terlist);         // reads province_terrain.txt, mirror ReadDevelopmentFile
+    
     OGL_Object* rootObj = OGL_CreateObject(OGL_GetShader("rootobj"));
     OGL_Scene = OGL_CreateNode(rootObj, "root");
 
@@ -209,6 +249,7 @@ i32 main(i32, ui8**) {
     rmm.rlmIdxTex = KENG::GPU::BuildRealmIndexTexture(preg, rreg);
     rmm.realmPalTex = realmPaletteTex;                                        // Ownership palette (was realmPalTex)
     rmm.devPalTex = KENG::GPU::BuildDevPaletteTexture(preg, preg.Count()); // Development palette
+    rmm.terrainPalTex = KENG::GPU::BuildTerrainPaletteTexture(KENG::GPU::BuildTerrainPaletteCPU(preg, preg.Count(), terlist));
     rmm.provinceCount = (float)(preg.Count() + 1);
     rmm.mm = KENG::GPU::OWNERSHIP;
 
@@ -233,6 +274,7 @@ i32 main(i32, ui8**) {
     int devField = 0;              // Which dev field is active
     std::string statusMsg;         // Result of the last action
     float statusUntil = 0.0f;      // OGL_GameTime until which the status is shown
+    std::string terBuf;
 
     auto stopEditing = [&]() {
         nameBuffer.clear();
@@ -240,6 +282,7 @@ i32 main(i32, ui8**) {
         devField = 0;
         editing = false;
         SDL_StopTextInput();
+        terBuf.clear();
     };
 
     ui32 lastTime = SDL_GetTicks();
@@ -275,13 +318,16 @@ i32 main(i32, ui8**) {
                     if (startedThisFrame) continue;
                     for (const char* c = e.text.text; *c; ++c) {
                         if (editKind == EditKind::Name) {
-                            // Printable ASCII only (the font map is char based), no quotes: they break the file format
                             if (*c >= 32 && *c <= 126 && *c != '"' && nameBuffer.size() < MAX_NAME_LEN)
                                 nameBuffer.push_back(*c);
-                        } else {
-                            // Development: digits only
+                        }
+                        else if (editKind == EditKind::Dev) {
                             if (*c >= '0' && *c <= '9' && devBuf[devField].size() < MAX_DEV_DIGITS)
                                 devBuf[devField].push_back(*c);
+                        }
+                        else { // Terrain
+                            if (*c >= '0' && *c <= '9' && terBuf.size() < 3)
+                                terBuf.push_back(*c);
                         }
                     }
                 }
@@ -322,7 +368,7 @@ i32 main(i32, ui8**) {
                             stopEditing();
                         }
                     }
-                    else { // EditKind::Dev
+                    else if (editKind == EditKind::Dev) { // EditKind::Dev
                         if (k == SDLK_BACKSPACE) {
                             if (!devBuf[devField].empty()) devBuf[devField].pop_back();
                         }
@@ -337,13 +383,13 @@ i32 main(i32, ui8**) {
                             const KENG::Development& cur = sel.Dev();
 
                             // Empty field = keep the current value
-                            int v[3] = { (int)cur.adm, (int)cur.prd, (int)cur.mil };   // ADAPT: Development member names
+                            int v[3] = { (int)cur.adm, (int)cur.prd, (int)cur.mil };
                             for (int i = 0; i < 3; i++)
                                 if (!devBuf[i].empty()) v[i] = std::stoi(devBuf[i]);   // max 4 digits, cannot overflow
 
                             std::string err;
                             if (WriteProvinceDev(sel.Id(), v[0], v[1], v[2], err)) {
-                                KENG::Development nd{ v[0], v[1], v[2] };               // ADAPT: Development constructor
+                                KENG::Development nd{ v[0], v[1], v[2] };
                                 // Same double sync as the rename: registry entry and the selection
                                 preg.GetProvince(KENG::Utils::UnpackRGB_0255(sel.Color())).Dev() = nd;
                                 sel.Dev() = nd;
@@ -359,6 +405,41 @@ i32 main(i32, ui8**) {
                                 KENG::GPU::UpdateDevPaletteTexture(rmm.devPalTex, preg, preg.Count());
                             } else {
                                 statusMsg = "Write failed: " + err;
+                            }
+                            statusUntil = OGL_GameTime + 3.0f;
+                            stopEditing();
+                        }
+                    } else { // EditKind::Terrain
+                        KENG::Province& sel = hoverCtrl.ClickedProvince();
+                        int maxId = (int)terlist.GetTerrains().size();
+                    
+                        if (k == SDLK_BACKSPACE) {
+                            if (!terBuf.empty()) terBuf.pop_back();
+                        }
+                        else if (k == SDLK_UP || k == SDLK_DOWN) {
+                            // Cycle 0..maxId (0 = none), starting from what is shown now
+                            int cur = terBuf.empty() ? (int)sel.GetTerrain() : std::stoi(terBuf);  
+                            cur += (k == SDLK_UP) ? 1 : -1;
+                            if (cur >= maxId) cur = 0;
+                            if (cur <= 0) cur = maxId;
+                            terBuf = std::to_string(cur);
+                        }
+                        else if (k == SDLK_RETURN || k == SDLK_KP_ENTER) {
+                            int tid = terBuf.empty() ? (int)sel.GetTerrain() : std::stoi(terBuf);   // empty = keep
+                    
+                            if (tid > maxId) {
+                                statusMsg = "No such terrain: " + std::to_string(tid);
+                            } else {
+                                std::string err;
+                                if (WriteProvinceTerrain(sel.Id(), tid, err)) {
+                                    preg.GetProvince(KENG::Utils::UnpackRGB_0255(sel.Color())).SetTerrain((ui8)tid);
+                                    sel.SetTerrain((ui8)tid);                                                       
+                    
+                                    rmm.terrainPalTex = KENG::GPU::BuildTerrainPaletteTexture(KENG::GPU::BuildTerrainPaletteCPU(preg, preg.Count(), terlist));
+                                    statusMsg = "Terrain: " + (tid ? terlist.GetTerrain((ui8)tid).Name() : std::string("None"));
+                                } else {
+                                    statusMsg = "Write failed: " + err;
+                                }
                             }
                             statusUntil = OGL_GameTime + 3.0f;
                             stopEditing();
@@ -388,6 +469,12 @@ i32 main(i32, ui8**) {
                         statusUntil = OGL_GameTime + 2.0f;
                     }
 
+                    if (k == SDLK_2) {
+                        rmm.mm = KENG::GPU::TERRAIN;
+                        statusMsg = std::string("Map mode: ") + MapModeName(rmm.mm);
+                        statusUntil = OGL_GameTime + 2.0f;
+                    }
+
                     /* Rename */
                     if (k == SDLK_p && hoverCtrl.ClickedProvince().Id() != KENG::PROV::NULL_PROV_ID) {
                         editing = true;
@@ -403,6 +490,15 @@ i32 main(i32, ui8**) {
                         editKind = EditKind::Dev;
                         for (std::string& s : devBuf) s.clear();
                         devField = 0;
+                        startedThisFrame = true;
+                        SDL_StartTextInput();
+                    }
+
+                    /* Terrain */
+                    if (k == SDLK_t && hoverCtrl.ClickedProvince().Id() != KENG::PROV::NULL_PROV_ID) {
+                        editing = true;
+                        editKind = EditKind::Terrain;
+                        terBuf.clear();
                         startedThisFrame = true;
                         SDL_StartTextInput();
                     }
@@ -446,7 +542,7 @@ i32 main(i32, ui8**) {
             }
             else if (editing && editKind == EditKind::Dev) {
                 const KENG::Development& cur = hoverCtrl.ClickedProvince().Dev();
-                int curV[3] = { (int)cur.adm, (int)cur.prd, (int)cur.mil };             // ADAPT: Development member names
+                int curV[3] = { (int)cur.adm, (int)cur.prd, (int)cur.mil };
                 const char* labels[3] = { "ADM", "PRD", "MIL" };
 
                 DrawBox(8, 8, 560, 92, 0.08f, 0.08f, 0.12f);
@@ -462,10 +558,23 @@ i32 main(i32, ui8**) {
                 OGL_RenderText(*textObj, row.c_str(), 16.0f, (f32)fontHeight * 2.5f + 6.0f, 1.0f, {1.0f, 1.0f, 1.0f}, charMap);
                 OGL_RenderText(*textObj, "TAB/SPACE: next   ENTER: save   ESC: cancel", 16.0f,
                                (f32)fontHeight * 4.0f + 6.0f, 1.0f, {0.7f, 0.7f, 0.7f}, charMap);
+            } else if (editing && editKind == EditKind::Terrain) {
+                int curT = (int)hoverCtrl.ClickedProvince().GetTerrain();                   
+                int shown = terBuf.empty() ? curT : std::stoi(terBuf);
+                std::string tname = (shown >= 1 && shown <= (int)terlist.GetTerrains().size())
+                                    ? terlist.GetTerrain((ui8)shown).Name() : "None";
+            
+                DrawBox(8, 8, 560, 92, 0.08f, 0.08f, 0.12f);
+                OGL_RenderText(*textObj, header.c_str(), 16.0f, (f32)fontHeight + 6.0f, 1.0f, {1.0f, 1.0f, 0.4f}, charMap);
+            
+                std::string row = "Terrain: " + (terBuf.empty() ? "(" + std::to_string(curT) + ")" : terBuf + "_") + "  " + tname;
+                OGL_RenderText(*textObj, row.c_str(), 16.0f, (f32)fontHeight * 2.5f + 6.0f, 1.0f, {1.0f, 1.0f, 1.0f}, charMap);
+                OGL_RenderText(*textObj, "digits / UP / DOWN: pick   0: none   ENTER: save   ESC: cancel", 16.0f,
+                            (f32)fontHeight * 4.0f + 6.0f, 1.0f, {0.7f, 0.7f, 0.7f}, charMap);
             }
             else {
                 OGL_RenderText(*textObj, header.c_str(), 0.0f, (f32)fontHeight, 1.0f, {1.0f, 1.0f, 1.0f}, charMap);
-                OGL_RenderText(*textObj, "P: rename   O: development   ESC: deselect", 0.0f, (f32)fontHeight * 2.0f, 1.0f, {0.7f, 0.7f, 0.7f}, charMap);
+                OGL_RenderText(*textObj, "P: rename   O: development   ESC: deselect T: terrain", 0.0f, (f32)fontHeight * 2.0f, 1.0f, {0.7f, 0.7f, 0.7f}, charMap);
             }
         }
 
@@ -480,22 +589,23 @@ i32 main(i32, ui8**) {
 
             std::string realmName = (hr.Id() != KENG::RLM::NULL_RLM_ID) ? hr.Name() : "None";
 
-            std::string lines[4] = {
+            std::string lines[5] = {
                 "Realm Name: "    + realmName,
                 "Province Name: " + hp.Name(),
                 "Province ID: "   + std::to_string(hp.Id()),
                 "Province Dev: " + std::to_string(hp.Dev().adm) + ' '
                                  + std::to_string(hp.Dev().prd) + ' '
-                                 + std::to_string(hp.Dev().mil)
+                                 + std::to_string(hp.Dev().mil),
+                "Province Terrain: " + hp.GetTerrainName(terlist)
             };
 
             int   boxX   = ctrl->lastX + 20;
             int   boxTop = ctrl->lastY + 16;
             float lineH  = (f32)fontHeight * 1.5f;
 
-            DrawBox(boxX - 6, boxTop, 300, (int)(lineH * 4.0f) + 8, 0.08f, 0.08f, 0.12f);
+            DrawBox(boxX - 6, boxTop, 300, (int)(lineH * 5.0f) + 8, 0.08f, 0.08f, 0.12f);
 
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 5; i++) {
                 OGL_RenderText(*textObj, lines[i].c_str(),
                                (f32)boxX, (f32)boxTop + 4.0f + (f32)fontHeight + lineH * (f32)i,
                                1.0f, {1.0f, 1.0f, 1.0f}, charMap);

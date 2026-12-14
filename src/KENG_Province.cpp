@@ -36,6 +36,19 @@ namespace KENG {
             control / 100.0f; // control
     }
 
+    void Province::SetTerrain(ui8 terId) {
+        this->terId = terId;
+    }
+
+    ui8 Province::GetTerrain(void) {
+        return terId;
+    }
+
+    std::string Province::GetTerrainName(TerrainList& terlist) {
+        if (terId == 0) return "None";
+        return terlist.GetTerrain(terId).Name();
+    }
+
     namespace PROV {
         llui NULL_PROV_ID = 0xffffffff;
     }

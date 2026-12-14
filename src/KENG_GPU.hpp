@@ -81,7 +81,7 @@ namespace KENG::GPU {
     // Built once generally
     std::vector<std::array<float, 3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, TerrainList& terlist);
 
-    GLuint BuildTerrainPalleteTexture(std::vector<std::array<float, 3>> cpu);
+    GLuint BuildTerrainPaletteTexture(std::vector<std::array<float, 3>> cpu);
 
     /* ----------------------------------------------------------------------------------------------------------- */
 

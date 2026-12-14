@@ -6,10 +6,10 @@ namespace KENG {
 
     Terrain& TerrainList::GetTerrain(ui8 id) {
         static Terrain nullTerrain;
-        if (id == 0 || id > terrains.size()) return nullTerrain;
-
-        return terrains.at(id);
-    }    
+        for (Terrain& t : terrains)
+            if (t.Id() == id) return t;
+        return nullTerrain;
+    }
     
     Terrain& TerrainList::GetTerrain(std::string name) {
         for (Terrain& t : terrains) {
@@ -70,5 +70,9 @@ namespace KENG {
  
             terrains.emplace_back(id, name, static_cast<ui32>(effId), color);
         }
+
+        Utils::LOG_PROV << "Terrains loaded: " << terrains.size() << "\n";
+            for (KENG::Terrain& t : terrains)
+                Utils::LOG_PROV << (int)t.Id() << " " << t.Name() << " effId = " << t.EffId() << "\n";
     }
 } // KENG
