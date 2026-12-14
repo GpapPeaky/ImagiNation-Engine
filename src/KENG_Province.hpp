@@ -15,7 +15,7 @@ namespace KENG {
             Development dev                       = { 1, 1, 1 }; // Read from History/dev.txt
             // Good        g                         = ...
             f32 control                           = 100.0f;      // Default
-            // TODO: Terrain type               // Read from Map/terrain.txt
+            ui8 terId                             = 0;           // Read from Map/terrain.txt
             // TODO: Buildings                  // Read from History/buildings.txt
         public:
             Province(llui id, std::string name, ui32 color);

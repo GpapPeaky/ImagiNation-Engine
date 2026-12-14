@@ -36,6 +36,8 @@ void KENG::SDL2::HandleRealmPickEvents(bool& quit, OGL_Controller* ctrl, HoverCo
             mmm.mm = GPU::DEV;
         } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_r ))) {
             mmm.mm = GPU::INCOME;
+        } else if ((e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_t ))) {
+            mmm.mm = GPU::TERRAIN;
         }
 
         /* ESCAPE */

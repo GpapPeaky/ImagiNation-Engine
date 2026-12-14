@@ -29,4 +29,6 @@ namespace KENG::Utils {
     #define Fmt2(x) FormatF322(x)
     std::string FormatF321(f32 f);
     #define Fmt1(x) FormatF321(x)
+
+    std::string Trim(const std::string& s);
 } // Keng/Utils

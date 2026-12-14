@@ -12,7 +12,8 @@ i32 main(i32, char**){
     KENG::EffectParser epar;
     KENG::EffectRegistry ereg;
     KENG::GoodsRegistry greg;
-    KENG::INIT::Registries(preg, rreg, ereg, epar, greg);
+    KENG::TerrainList terlist;
+    KENG::INIT::Registries(preg, rreg, ereg, epar, greg, terlist);
 
     // NOTE:
     //

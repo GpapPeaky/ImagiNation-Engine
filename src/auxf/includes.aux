@@ -4,6 +4,7 @@
 #include "../KENG_ProvinceRegistry.hpp"
 #include "../KENG_EffectRegistry.hpp"
 #include "../KENG_GoodsRegistry.hpp"
+#include "../KENG_TerrainList.hpp"
 #include "../KENG_HoverController.hpp"
 #include "../KENG_Clock.hpp"
 #include "../../OGL.hpp"
@@ -19,7 +20,8 @@ namespace KENG {
     namespace INIT {
         void OpenGL(OGL_Camera*& cam, OGL_Controller*& ctrl, OGL_Object*& rootObj); // Ogl setup
         
-        void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg);
+        void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg,\
+                    TerrainList& terlist);
     }
 }
 

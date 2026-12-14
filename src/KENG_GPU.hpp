@@ -2,6 +2,7 @@
 
 #include "KENG_ProvinceRegistry.hpp"
 #include "KENG_RealmRegistry.hpp"
+#include "KENG_TerrainList.hpp"
 
 #include <climits>
 #include <cmath>
@@ -13,6 +14,7 @@ namespace KENG::GPU {
         OWNERSHIP,
         DEV,
         INCOME,
+        TERRAIN,
     } MapMode;
 
     typedef struct MapMaskMaterial {
@@ -29,6 +31,7 @@ namespace KENG::GPU {
         GLuint realmPalTex = 0;              /* provinceCount+1 wide, texel[id] = owning realm color */
         GLuint devPalTex   = 0;              /* Development palette texture, update per dev change, same logic as realmPalTex */
         GLuint incomePalTex = 0;             /* Income pallete texture */
+        GLuint terrainPalTex = 0;
         float provinceCount = 0.0f;
         int selectedRealmID = -1;       /* Selected realm color for highlighting */
 
@@ -74,6 +77,11 @@ namespace KENG::GPU {
 
     // Min/max can change when any province changes, so this recomputes and re-uploads the whole (tiny) texture
     void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount);
+
+    // Built once generally
+    std::vector<std::array<float, 3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, TerrainList& terlist);
+
+    GLuint BuildTerrainPalleteTexture(std::vector<std::array<float, 3>> cpu);
 
     /* ----------------------------------------------------------------------------------------------------------- */
 

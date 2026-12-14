@@ -96,14 +96,6 @@ namespace KENG {
 
         return false;
     }
-
-    static std::string Trim(const std::string& s) {
-        const char* ws = " \t\r\n";
-        size_t b = s.find_first_not_of(ws);
-        if (b == std::string::npos) return "";
-        size_t e = s.find_last_not_of(ws);
-        return s.substr(b, e - b + 1);
-    }
     
     // Read an effect file, and return it as a vector of effects
     std::vector<Effect> EffectParser::ReadEffectFile(std::string fname) {
@@ -144,7 +136,7 @@ namespace KENG {
                             << " " << first << " outside an EFFECT block\n";
                     continue;
                 }
-                std::string text = (end == std::string::npos) ? "" : Trim(line.substr(end));
+                std::string text = (end == std::string::npos) ? "" : Utils::Trim(line.substr(end));
                 if (first == "NAME") current.SetName(text);
                 else                 current.SetDesc(text);
                 continue;

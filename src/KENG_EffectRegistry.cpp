@@ -24,6 +24,7 @@ namespace KENG {
             { EffectType::CULTURE_PASSIVE,    "cultures.eff",  Source::FILE },
             { EffectType::RELIGION_PASSIVE,   "religions.eff", Source::FILE },
             { EffectType::IDEAS_PASSIVE,      "ideas.eff",     Source::FILE },
+            { EffectType::TERRAIN,            "terrain.eff",   Source::FILE },
 
             { EffectType::EVENTS_AFTEREFFECT, "events",        Source::DIR  },
             { EffectType::HERITAGE_PASSIVE,   "heritage",      Source::DIR  },

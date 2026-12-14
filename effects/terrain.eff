@@ -1,0 +1,78 @@
+# Terrain effect file
+
+EFFECT 1 0 
+NAME Plains
+DESC -
+END
+
+EFFECT 2 0
+NAME Urban
+DESC - 
+END
+
+EFFECT 3 0
+NAME Farmlands
+DESC -
+END
+
+EFFECT 4 0
+NAME Mountains
+DESC -
+END
+
+EFFECT 5 0
+NAME Hills
+DESC -
+END
+
+EFFECT 6 0
+NAME Desert
+DESC -
+END
+
+EFFECT 7 0
+NAME Swamps
+DESC -
+END
+
+EFFECT 8 0
+NAME Forest
+DESC -
+END
+
+EFFECT 9 0
+NAME Glacial
+DESC -
+END
+
+EFFECT 10 0
+NAME Jungle
+DESC -
+END
+
+# City specific
+
+EFFECT 11 0
+NAME Mereria
+DESC -
+END
+
+EFFECT 12 0
+NAME Largue
+DESC -
+END
+
+EFFECT 13 0
+NAME Scone
+DESC -
+END
+
+EFFECT 14 0
+NAME Lorrian
+DESC -
+END
+
+EFFECT 15 0
+NAME Kastro
+DESC -
+END

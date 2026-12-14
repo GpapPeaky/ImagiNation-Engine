@@ -19,7 +19,7 @@ namespace KENG::INIT {
         OGL_Scene = OGL_CreateNode(rootObj, "root");
     }
 
-    void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg) {
+    void Registries(ProvinceRegistry& preg, RealmRegistry& rreg, EffectRegistry& ereg, EffectParser& epar, GoodsRegistry& greg, TerrainList& terlist) {
         preg.ReadProvinceFile();
         preg.ReadDevelopmentFile();
         preg.Print();
@@ -30,5 +30,7 @@ namespace KENG::INIT {
         ereg.ReadEffectFiles(epar);
 
         greg.ReadGoodsFile();
+
+        terlist.ReadTerrainFile();
     }
 }

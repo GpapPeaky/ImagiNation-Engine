@@ -23,6 +23,14 @@ namespace KENG::GPU {
             case INCOME:
                 // fall back
                 activePal = (mmm.incomePalTex != 0) ? mmm.incomePalTex : mmm.realmPalTex;
+                
+                break;
+
+            case TERRAIN:
+                // fall back
+                activePal = (mmm.terrainPalTex != 0) ? mmm.terrainPalTex : mmm.realmPalTex;
+                
+                break;
         }
 
         GLuint shader = object->mat.shader;
@@ -277,6 +285,14 @@ namespace KENG::GPU {
     void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount) {
         if (incPalTex) glDeleteTextures(1, &incPalTex);
         incPalTex = BuildIncomePaletteTexture(BuildIncomePaletteCPU(preg, provinceCount));
+    }
+
+    std::vector<std::array<float, 3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, TerrainList& terlist) {
+
+    }
+
+    GLuint BuildTerrainPalleteTexture(std::vector<std::array<float, 3>> cpu) {
+
     }
 
     /* ----------------------------------------------------------------------------------------------------------- */

@@ -63,4 +63,12 @@ namespace KENG::Utils{
         std::string s = stream.str();
         return s;
     }
+
+    std::string Trim(const std::string& s) {
+        const char* ws = " \t\r\n";
+        size_t b = s.find_first_not_of(ws);
+        if (b == std::string::npos) return "";
+        size_t e = s.find_last_not_of(ws);
+        return s.substr(b, e - b + 1);
+    }
 }

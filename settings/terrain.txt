@@ -1,0 +1,33 @@
+# effect from terrain.eff, color, terrain type
+
+1 Plains 38 153 12
+
+2 Urban 56 56 56
+
+3 Farmlands 28 156 11
+
+4 Mountains 61 25 6
+
+5 Hills 156 62 11
+
+6 Desert 191 184 78
+
+7 Swamps 0 61 33
+
+8 Forest 5 61 0
+
+9 Glacial 161 212 209
+
+10 Jungle 121 255 59
+
+# City specific terrain types
+
+11 Mereria 255 255 0
+
+12 Largue 255 255 0
+
+13 Scone 255 255 0
+
+14 Lorrian 255 255 0
+
+15 Kastro 255 255 0
