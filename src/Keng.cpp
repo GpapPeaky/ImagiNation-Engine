@@ -13,6 +13,7 @@ i32 main(i32, char**){
     KENG::EffectRegistry ereg;
     KENG::GoodsRegistry greg;
     KENG::TerrainList terlist;
+    KENG::ProvinceInspector inspec;
     KENG::INIT::Registries(preg, rreg, ereg, epar, greg, terlist);
 
     // NOTE:
@@ -82,11 +83,14 @@ i32 main(i32, char**){
     /* Font */
     ui32 hoverFontHeight = 22;
     ui32 UIClockFontHeight = 20;
+    ui32 UIProvInpecFontHeight = 16;
     FT_Library FTLib = OGL_InitFreeType();
     FT_Face provinceHover_FTFace = OGL_LoadFont(FTLib, "assets/fonts/LibreCaslonDisplay-Regular.ttf", hoverFontHeight);
     FT_Face UIClock_FTFace = OGL_LoadFont(FTLib, "assets/fonts/LibreCaslonDisplay-Regular.ttf", UIClockFontHeight);
+    FT_Face UIProvInspec_FTFace = OGL_LoadFont(FTLib, "assets/fonts/LibreCaslonDisplay-Regular.ttf", UIProvInpecFontHeight);
     std::map<char, OGL_Character> hover_CharMap = OGL_LoadCharacters(provinceHover_FTFace);
     std::map<char, OGL_Character> UIClock_CharMap = OGL_LoadCharacters(UIClock_FTFace);
+    std::map<char, OGL_Character> UIProvInspec_CharMap = OGL_LoadCharacters(UIProvInspec_FTFace);
     // FT_Done_Face(face); // Do when we are done with it, will be used in realm names which are dynamic so we keep it 
 
     /* Controllers */
@@ -201,25 +205,10 @@ i32 main(i32, char**){
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 3), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
 
-                OGL_RenderText(*glyphRenderObject, "Yearly +" + KENG::Utils::Fmt2(hoverCtrl.HoverProv().GetIncome()), \
-                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 4), \
-                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
-
-                OGL_RenderText(*glyphRenderObject, "Monthly +" + KENG::Utils::Fmt2(hoverCtrl.HoverProv().GetIncome() / 12.f), \
-                (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 5), \
-                1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
-
                 OGL_RenderText(*glyphRenderObject, "Treasury: " + KENG::Utils::Fmt2(hoverCtrl.HoverRealm().Crowns()), \
                 (f32)ctrl->lastX + (f32)hoverFontHeight, (f32)ctrl->lastY + (f32)(hoverFontHeight * 6), \
                 1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
             #endif
-        }
-
-        // Clicked
-        if (leftClickedProvinceID != KENG::PROV::NULL_PROV_ID) {
-            OGL_RenderText(*glyphRenderObject, hoverCtrl.ClickedProvince().Name(), \
-            0.0f, hoverFontHeight, \
-            1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         }
 
         if (rightClickedRealmID != KENG::RLM::NULL_RLM_ID) {
@@ -227,6 +216,9 @@ i32 main(i32, char**){
             0.0f, hoverFontHeight * 2, \
             1.0f, {1.0f, 1.0f, 1.0f}, hover_CharMap);
         } 
+
+        /* Prov inspector */
+        inspec.DrawProvinceInfo(leftClickedProvinceID, preg, glyphRenderObject, UIProvInspec_CharMap, UIClock_CharMap, UIProvInpecFontHeight);
 
         OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
         static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
