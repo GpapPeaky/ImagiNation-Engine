@@ -10,7 +10,7 @@ namespace KENG {
             ~ProvinceInspector();
 
             void DrawProvinceInfo(ui32 pid, ProvinceRegistry& preg, OGL_Object* glyphObj,\
-            std::map<char, OGL_Character> charMap1, std::map<char, OGL_Character> charMap2, f32 fontHeight);
+            std::map<char, OGL_Character> charMap1, std::map<char, OGL_Character> charMap2, f32 fontHeight, f32 fontHeight2);
 
     };
 } // KENG

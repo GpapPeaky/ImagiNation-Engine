@@ -218,7 +218,7 @@ i32 main(i32, char**){
         } 
 
         /* Prov inspector */
-        inspec.DrawProvinceInfo(leftClickedProvinceID, preg, glyphRenderObject, UIProvInspec_CharMap, UIClock_CharMap, UIProvInpecFontHeight);
+        inspec.DrawProvinceInfo(leftClickedProvinceID, preg, glyphRenderObject, UIProvInspec_CharMap, UIClock_CharMap, UIProvInpecFontHeight, UIClockFontHeight);
 
         OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
         static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
