@@ -23,8 +23,21 @@ void KENG::SDL2::HandleRealmPickEvents(bool& quit, OGL_Controller* ctrl, HoverCo
     hoverCtrl.GetHoveredProvince(preg, *provMapObj);
     hoverCtrl.GetHoveredRealm(rreg, hoverCtrl.HoverProv());
     
-    SDL_Event e;
+    i32 mouseX, mouseY;
+    SDL_GetMouseState(&mouseX, &mouseY);
 
+    // MOUSE PAN TESTING
+    if (mouseX < 1) {
+        ctrl->cam->pos -= ctrl->cam->right;
+    } else if (mouseX > SDL2_WinWidth - 10) {
+        ctrl->cam->pos += ctrl->cam->right;
+    } else if (mouseY < 1) {
+        ctrl->cam->pos += ctrl->cam->up;
+    } else if (mouseY > SDL2_WinHeight - 10) {
+        ctrl->cam->pos -= ctrl->cam->up;
+    }
+
+    SDL_Event e;
     while(SDL_PollEvent(&e)){
         if ((e.type == SDL_KEYDOWN) && (e.key.keysym.sym == SDLK_RETURN) && playerRealm.Id() != KENG::RLM::NULL_RLM_ID) {
             quit = true;
@@ -97,9 +110,23 @@ void KENG::SDL2::HandleEvents(bool& quit, OGL_Controller* ctrl, HoverController&
     
     hoverCtrl.GetHoveredProvince(preg, *provMap);
     hoverCtrl.GetHoveredRealm(rreg, hoverCtrl.HoverProv());
+
+    /* OPT: Make sure this is called once in each frame */
+    i32 mouseX, mouseY;
+    SDL_GetMouseState(&mouseX, &mouseY);
+
+    // MOUSE PAN TESTING
+    if (mouseX < 1) {
+        ctrl->cam->pos -= ctrl->cam->right;
+    } else if (mouseX > SDL2_WinWidth - 10) {
+        ctrl->cam->pos += ctrl->cam->right;
+    } else if (mouseY < 1) {
+        ctrl->cam->pos += ctrl->cam->up;
+    } else if (mouseY > SDL2_WinHeight - 10) {
+        ctrl->cam->pos -= ctrl->cam->up;
+    }
     
     SDL_Event e;
-
     while(SDL_PollEvent(&e)){
         if(e.type == SDL_QUIT ){
             quit = true;
