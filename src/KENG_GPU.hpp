@@ -17,6 +17,20 @@ namespace KENG::GPU {
         TERRAIN,
     } MapMode;
 
+    typedef struct TerrainTex {
+        GLuint desert = 0;
+        GLuint farms = 0;
+        GLuint forest = 0;
+        GLuint glacial = 0;
+        GLuint hills = 0;
+        GLuint jungle = 0;
+        GLuint mountain = 0;
+        GLuint plains = 0;
+        GLuint special = 0;
+        GLuint swamp = 0;
+        GLuint urban = 0;
+    } TerrainTex;
+
     typedef struct MapMaskMaterial {
         OGL_Material mat;
         GLuint provIdxTex = 0;                  /* Province-ID map, baked once from province_map.png */
@@ -29,6 +43,7 @@ namespace KENG::GPU {
         i32 selectedRealmID  = -1;              /* Selected realm color for highlighting */
         f32 provinceCount  = 0.0f;
 
+        TerrainTex terTextures;
         MapMode mm = OWNERSHIP;
     } MapMaskMaterial;
 
