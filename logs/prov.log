@@ -1,4 +1,4 @@
-Terrains loaded: 15
+Terrains loaded: 23
 1 Plains effId = 1
 2 Urban effId = 2
 3 Farmlands effId = 3
@@ -14,3 +14,11 @@ Terrains loaded: 15
 13 Scone effId = 13
 14 Lorrian effId = 14
 15 Kastro effId = 15
+16 North_Herakleion effId = 16
+17 South_Herakleion effId = 17
+18 Ascuncion effId = 18
+19 Sadrith effId = 19
+20 Dirac effId = 20
+21 Xilin effId = 21
+22 Porfyrria effId = 22
+23 Njola effId = 23

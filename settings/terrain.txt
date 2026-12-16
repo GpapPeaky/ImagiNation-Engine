@@ -22,12 +22,28 @@
 
 # City specific terrain types
 
-11 Mereria 255 255 0
+11 Mereria 255 0 255
 
-12 Largue 255 255 0
+12 Largue 255 0 255
 
-13 Scone 255 255 0
+13 Scone 255 0 255
 
-14 Lorrian 255 255 0
+14 Lorrian 255 0 255
 
-15 Kastro 255 255 0
+15 Kastro 255 0 255
+
+16 North_Herakleion 255 0 255
+
+17 South_Herakleion 255 0 255
+
+18 Ascuncion 255 0 255
+
+19 Sadrith 255 0 255
+
+20 Dirac 255 0 255
+
+21 Xilin 255 0 255
+
+22 Porfyrria 255 0 255
+
+23 Njola 255 0 255

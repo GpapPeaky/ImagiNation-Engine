@@ -76,3 +76,54 @@ EFFECT 15 0
 NAME Kastro
 DESC -
 END
+
+# 16 North_Herakleion 255 0 255
+# 17 South_Herakleion 255 0 255
+# 18 Ascuncion 255 0 255
+# 19 Sadrith 255 0 255
+# 20 Dirac 255 0 255
+# 21 Xilin 255 0 255
+# 22 Porfyrria 255 0 255
+# 23 Njola 255 0 255
+
+EFFECT 16 0
+NAME North Herakleion
+DESC -
+END
+
+
+EFFECT 17 0
+NAME South Herakleion
+DESC -
+END
+
+
+EFFECT 18 0
+NAME Ascuncion
+DESC -
+END
+
+EFFECT 19 0
+NAME Sadrith
+DESC -
+END
+
+EFFECT 20 0
+NAME Dirac
+DESC -
+END
+
+EFFECT 21 0
+NAME Xilin
+DESC -
+END
+
+EFFECT 22 0
+NAME Porfyrria
+DESC -
+END
+
+EFFECT 23 0
+NAME Njola
+DESC -
+END
