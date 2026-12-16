@@ -14,9 +14,13 @@ namespace KENG {
             ~GoodsRegistry(void);
             
             void ReadGoodsFile(void);
+
+            Good& GetGood(ui8 id);
             
-            f32 GetGoodsPrice(void);
+            f32 GetGoodsPrice(ui8 id);
             
             std::vector<Good>& Goods(void);
+
+            void Print(void);
     }; // Goods manager class  
 } // KENG

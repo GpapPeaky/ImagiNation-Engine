@@ -29,6 +29,7 @@ namespace KENG::INIT {
         ereg.ReadEffectFiles(epar);
         
         greg.ReadGoodsFile();
+        greg.Print();
         
         terlist.ReadTerrainFile(); // Read possible terrain types and applied effects
         

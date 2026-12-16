@@ -1,7 +1,10 @@
 #include "KENG_Goods.hpp"
 
 namespace KENG {
-    Good::Good(f32 price, std::string name) {
+    Good::Good(void) {}
+
+    Good::Good(ui8 id, f32 price, std::string name) {
+        this->id = id;
         this->price = price;
         this->name = name;
     }
@@ -14,5 +17,9 @@ namespace KENG {
 
     std::string Good::Name(void) {
         return name;
+    }
+
+    ui8 Good::Id(void) {
+        return id;
     }
 }

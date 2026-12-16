@@ -2,6 +2,7 @@
 
 #include "KENG_Utils.hpp"
 #include "KENG_Dev.hpp"
+#include "KENG_Goods.hpp"
 #include "KENG_TerrainList.hpp"
 
 #include <string>
@@ -12,10 +13,10 @@ namespace KENG {
         private:
             llui id                               = 0;
             std::string name                      = "PROV";
-            ui32 color                            = 0xffffff;
             Development dev                       = { 1, 1, 1 }; // Read from History/dev.txt
-            // Good        g                         = ...
+            ui32 color                            = 0xffffff;
             f32 control                           = 100.0f;      // Default
+            ui8 goodId                            = 0;
             ui8 terId                             = 0;           // Read from Map/terrain.txt
             // TODO: Buildings                  // Read from History/buildings.txt
         public:
