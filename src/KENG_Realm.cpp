@@ -103,13 +103,13 @@ namespace KENG {
         return static_cast<llui>(crowns);
     }
 
-    void Realm::UpdateYearlyIncome(ProvinceRegistry& preg) {
+    void Realm::UpdateYearlyIncome(ProvinceRegistry& preg, EffectRegistry& ereg) {
         yearlyIncome = 0; // There might exist a better solution
 
         for (llui id : provinces) {
             Province& p = preg.GetProvince(id);
 
-            yearlyIncome += p.GetIncome();
+            yearlyIncome += p.GetIncome(ereg);
         }
     }
 

@@ -252,13 +252,13 @@ namespace KENG::GPU {
         devPalTex = BuildDevPaletteTexture(preg, provinceCount);
     }
 
-    std::vector<std::array<f32,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount) {
+    std::vector<std::array<f32,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, KENG::EffectRegistry& ereg) {
         std::vector<std::array<f32,3>> pal(provinceCount + 1, {0.35f, 0.35f, 0.35f}); // grey for unknown/null ids
 
         int lo = INT_MAX, hi = INT_MIN;
         for (Province& p : preg.Provinces()) {
             if (p.Id() == KENG::PROV::NULL_PROV_ID) continue;
-            int t = (int)p.GetIncome();
+            int t = (int)p.GetIncome(ereg);
             lo = std::min(lo, t);
             hi = std::max(hi, t);
         }
@@ -268,7 +268,7 @@ namespace KENG::GPU {
         for (Province& p : preg.Provinces()) {
             if (p.Id() == KENG::PROV::NULL_PROV_ID || p.Id() > provinceCount) continue;
             
-            f32 t = (p.GetIncome() - lo) / range;         // 0 = lowest, 1 = highest
+            f32 t = (p.GetIncome(ereg) - lo) / range;         // 0 = lowest, 1 = highest
 
             // 0-119, 0-1, 0-1
             auto c = Utils::HSV2RGB(119.f, 1.0f, 0.2f + t * 0.8f);
@@ -282,9 +282,9 @@ namespace KENG::GPU {
         return BuildRealmPaletteTexture(cpu); // Reusable, just change the cpu palette
     }
 
-    void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount) {
+    void UpdateIncomePaletteTexture(GLuint& incPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount, KENG::EffectRegistry& ereg) {
         if (incPalTex) glDeleteTextures(1, &incPalTex);
-        incPalTex = BuildIncomePaletteTexture(BuildIncomePaletteCPU(preg, provinceCount));
+        incPalTex = BuildIncomePaletteTexture(BuildIncomePaletteCPU(preg, provinceCount, ereg));
     }
 
     std::vector<std::array<f32,3>> BuildTerrainPaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, KENG::TerrainList& terlist) {

@@ -55,7 +55,7 @@ i32 main(i32, char**){
     /* CPU Side for palettes and realm mask */
     i32 provMapW, provMapH;
     std::vector<std::array<f32,3>> realmPaletteCPU   = KENG::GPU::BuildRealmPaletteCPU(rreg, preg.Count());
-    std::vector<std::array<f32,3>> incomePaletteCPU  = KENG::GPU::BuildIncomePaletteCPU(preg, preg.Count());
+    std::vector<std::array<f32,3>> incomePaletteCPU  = KENG::GPU::BuildIncomePaletteCPU(preg, preg.Count(), ereg);
     std::vector<std::array<f32,3>> terrainPaletteCPU = KENG::GPU::BuildTerrainPaletteCPU(preg, preg.Count(), terlist);
 
     /* Realm mask */
@@ -218,7 +218,7 @@ i32 main(i32, char**){
         } 
 
         /* Prov inspector */
-        inspec.DrawProvinceInfo(leftClickedProvinceID, preg, glyphRenderObject, UIProvInspec_CharMap, UIClock_CharMap, UIProvInpecFontHeight, UIClockFontHeight);
+        inspec.DrawProvinceInfo(leftClickedProvinceID, preg, glyphRenderObject, UIProvInspec_CharMap, UIClock_CharMap, UIProvInpecFontHeight, UIClockFontHeight, ereg);
 
         OGL_RenderText(*glyphRenderObject, "Clock speed: " + ck.SpeedName(ck.GetSpeed()), \
         static_cast<f32>(SDL2_WinWidth) - 600.f, UIClockFontHeight, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
@@ -267,7 +267,7 @@ i32 main(i32, char**){
                 if (ck.Update()) { // MONTHLY TICK
                     // Test with one realm
                     for (auto& rlm : rreg.Realms()) {
-                        rlm.UpdateYearlyIncome(preg);
+                        rlm.UpdateYearlyIncome(preg, ereg);
                         rlm.UpdateTreasury(); // Provide the monthly income
                     }
 

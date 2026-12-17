@@ -33,6 +33,8 @@ namespace KENG {
             // Get a value
             f32 ValueAt(std::size_t effectArrayIndex) const ;
 
+            f32 ValueOf(EffectParserKeys key) const ;
+
             ui32 Duration(void) const ;
 
             void SetName(std::string& str);

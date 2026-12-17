@@ -29,6 +29,10 @@ namespace KENG {
         return vals.at(effectArrayIndex);
     }
 
+    f32 Effect::ValueOf(EffectParserKeys key) const {
+        return vals[(size_t)key];
+    }
+
     ui32 Effect::Duration(void) const {
         return durationInDays;
     }

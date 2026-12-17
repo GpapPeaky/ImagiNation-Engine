@@ -50,7 +50,7 @@ namespace KENG {
 
             llui Crowns(void); // get crowns
 
-            void UpdateYearlyIncome(ProvinceRegistry& preg); // Get total income values
+            void UpdateYearlyIncome(ProvinceRegistry& preg, EffectRegistry& ereg); // Get total income values
 
             void UpdateTreasury(void); // Monthly update total income / 12 add to crowns
 

@@ -36,7 +36,7 @@ namespace KENG {
             std::size_t LoadFile(EffectParser& ep, EffectType type, const std::string& fname);
 
             // nullptr if missing. Pointer stays valid until Clear()/Init()/destruction.
-            const Effect* Get(EffectType type, ui32 id) const;
+            Effect* Get(EffectType type, ui32 id);
 
             std::size_t Count(EffectType type) const;
             void Clear(void);

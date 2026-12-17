@@ -3,6 +3,7 @@
 #include "KENG_Utils.hpp"
 #include "KENG_Dev.hpp"
 #include "KENG_Goods.hpp"
+#include "KENG_EffectRegistry.hpp"
 #include "KENG_TerrainList.hpp"
 
 #include <string>
@@ -16,6 +17,7 @@ namespace KENG {
             Development dev                       = { 1, 1, 1 }; // Read from History/dev.txt
             ui32 color                            = 0xffffff;
             f32 control                           = 100.0f;      // Default
+            f32 unrest                            = 0.0f;
             ui8 goodId                            = 0;
             ui8 terId                             = 0;           // Read from Map/terrain.txt
             // TODO: Buildings                  // Read from History/buildings.txt
@@ -32,7 +34,7 @@ namespace KENG {
             Development& Dev(void);
             const Development& Dev(void) const;
 
-            f32 GetIncome(void);
+            f32 GetIncome(EffectRegistry& ereg);
 
             void SetTerrain(ui8 terId);
             ui8 GetTerrain(void);

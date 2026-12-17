@@ -79,7 +79,7 @@ namespace KENG::GPU {
     void UpdateDevPaletteTexture(GLuint& devPalTex, KENG::ProvinceRegistry& preg, size_t provinceCount);
 
     // CPU side, so it can be tested or reused
-    std::vector<std::array<float,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount);
+    std::vector<std::array<float,3>> BuildIncomePaletteCPU(KENG::ProvinceRegistry& preg, size_t provinceCount, KENG::EffectRegistry& ereg);
 
     // GPU side 
     GLuint BuildIncomePaletteTexture(std::vector<std::array<float,3>> cpu);

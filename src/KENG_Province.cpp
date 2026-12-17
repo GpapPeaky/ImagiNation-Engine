@@ -25,15 +25,19 @@ namespace KENG {
     Development& Province::Dev(void) { return dev; }
     const Development& Province::Dev(void) const { return dev; }
 
-    f32 Province::GetIncome(void) {
+    f32 Province::GetIncome(EffectRegistry& ereg) {
+        Effect* terrainEffect = ereg.Get(EffectType::TERRAIN, GetTerrain());
+        f32 localTax = dev.adm / 4.2f;
+
         return
-            (dev.adm / 4.2f) +
-            (dev.prd / 2.1f) * 3.5f * // Good price // *
+            (dev.prd / 2.1f) // Good price // *
             // adm efficiency
             // prod efficiency
             // effects if any
-            // terrain effects
-            control / 100.0f; // control
+            + (terrainEffect->ValueOf(EffectParserKeys::TAX_FLAT))
+            + (localTax + (terrainEffect->ValueOf(EffectParserKeys::TAX_PER) / 100.0f) * localTax)
+
+            * (control + terrainEffect->ValueOf(EffectParserKeys::CONTROL_FLAT) - unrest) / 100.0f; // control
     }
 
     void Province::SetTerrain(ui8 terId) {

@@ -5,7 +5,7 @@ namespace KENG {
     ProvinceInspector::~ProvinceInspector() {}
 
     void ProvinceInspector::DrawProvinceInfo(ui32 pid, ProvinceRegistry& preg, OGL_Object* glyphObj,\
-            std::map<char, OGL_Character> charMap1, std::map<char, OGL_Character> charMap2, f32 fontHeight1, f32 fontHeight2) {
+            std::map<char, OGL_Character> charMap1, std::map<char, OGL_Character> charMap2, f32 fontHeight1, f32 fontHeight2, EffectRegistry& ereg) {
         if (pid == PROV::NULL_PROV_ID) {
             return;
         }
@@ -14,7 +14,7 @@ namespace KENG {
         Province& prov = preg.GetProvince(pid);
         Development& dev = prov.Dev();
         i32 totalDev = dev.Total();
-        f32 yearly = prov.GetIncome();
+        f32 yearly = prov.GetIncome(ereg);
         f32 monthly = yearly / 12.f;
 
         const f32 xMargin = 20.f;

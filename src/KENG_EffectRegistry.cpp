@@ -109,8 +109,8 @@ namespace KENG {
         }
     }
 
-    const Effect* EffectRegistry::Get(EffectType type, ui32 id) const {
-        const auto& bucket = effects.at(static_cast<std::size_t>(type));
+    Effect* EffectRegistry::Get(EffectType type, ui32 id) {
+        auto& bucket = effects.at(static_cast<std::size_t>(type));
         auto it = bucket.find(id);
         return it == bucket.end() ? nullptr : &it->second;
     }
