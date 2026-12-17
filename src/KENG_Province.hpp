@@ -39,6 +39,9 @@ namespace KENG {
             void SetTerrain(ui8 terId);
             ui8 GetTerrain(void);
 
+            f32 Unrest(void);
+            f32 Control(EffectRegistry& ereg);
+
             std::string GetTerrainName(TerrainList& terlist);
     }; // Province class
 

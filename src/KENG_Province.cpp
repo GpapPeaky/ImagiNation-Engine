@@ -25,6 +25,19 @@ namespace KENG {
     Development& Province::Dev(void) { return dev; }
     const Development& Province::Dev(void) const { return dev; }
 
+    f32 Province::Unrest(void) {
+        return unrest;
+    }
+
+    f32 Province::Control(EffectRegistry& ereg) {
+        Effect* terrainEffect = ereg.Get(EffectType::TERRAIN, GetTerrain());
+
+        f32 effectiveControl = (control + terrainEffect->ValueOf(EffectParserKeys::CONTROL_FLAT) - unrest);
+
+        return effectiveControl;
+    }
+
+
     f32 Province::GetIncome(EffectRegistry& ereg) {
         Effect* terrainEffect = ereg.Get(EffectType::TERRAIN, GetTerrain());
         f32 localTax = dev.adm / 4.2f;

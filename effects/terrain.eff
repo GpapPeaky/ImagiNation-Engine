@@ -13,6 +13,8 @@ EFFECT 2 0
 NAME Urban
 LEADER_LDEF +2
 LEADER_HDEF +1
+GOODS_GAIN +1
+TAX% +15
 BUILD_COST% -10
 DEV_COST%   -10
 TAX% +5
@@ -113,7 +115,9 @@ END
 
 EFFECT 12 0
 NAME Largue
-DESC -
+TAX% +50
+TAX  +6
+DESC Seat of the Imperial Assembly
 END
 
 EFFECT 13 0
@@ -142,12 +146,16 @@ END
 
 EFFECT 16 0
 NAME North Herakleion
+TAX% +100
+CTRL +10
 DESC -
 END
 
 
 EFFECT 17 0
 NAME South Herakleion
+TAX% +100
+CTRL +10
 DESC -
 END
 
