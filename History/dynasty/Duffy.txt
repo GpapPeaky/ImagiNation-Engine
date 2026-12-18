@@ -1,0 +1,78 @@
+BASE
+    Liam
+    Conor
+    Sean
+    Cian
+    Oisin
+    Tadhg
+    Rory
+    Eoin
+    Cormac
+    Fionn
+    1: Aoife
+    1: Saoirse
+    1: Niamh
+    1: Ciara
+    1: Róisín
+END
+
+DYNASTIC
+    O'Neill
+    O'Donnell
+    O'Brien
+    O'Connor
+    MacCarthy
+    FitzGerald
+    Burke
+    MacMurrough
+    Kavanagh
+    O'Reilly
+    Maguire
+    O'Sullivan
+    MacMahon
+    O'Carroll
+    O'Flaherty
+    MacDonnell
+    Barry
+    Roche
+    Plunkett
+    Preston
+    O'Byrne
+    O'Toole
+    MacDermot
+    O'Kelly
+    O'Rourke
+END
+
+ELECTORAL
+    Grattan
+    Flood
+    Tone
+    Curran
+    Charlemont
+    Burke
+    Sheridan
+    Lucas
+    Ponsonby
+    Hutchinson
+    Fitzgibbon
+    Castlereagh
+    Emmet
+    Tandy
+    Drennan
+    Malone
+    Foster
+    Beresford
+    Conolly
+    Parnell
+    Rowan
+    Neilson
+    Russell
+    MacNeven
+    Bond
+    Sweetman
+    Scully
+    Corry
+    Tighe
+    Clements
+END

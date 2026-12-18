@@ -1,0 +1,65 @@
+BASE
+    Duncan
+    Alistair
+    Callum
+    Hamish
+    Ewan
+    Malcolm
+    Iain
+    Angus
+    Kenneth
+    Gavin
+    1: Fiona
+    1: Isla
+    1: Mairi
+    1: Kirsty
+    1: Morag
+END
+
+DYNASTIC
+    Boion
+    Stewart
+    Thomson
+    Ross
+    Campbell
+    Glassfire
+    MacBain
+    MacFie
+    MacInnes
+    MacIver
+    MacLellan
+    MacNeacail
+    MacPhail
+    MacQuarrie
+    MacQueen
+    MacThomas
+    Ralph
+END
+
+ELECTORAL
+    Abernethy
+    Bisset
+    Cumming
+    Dunbar
+    Fotheringham
+    Galbraith
+    Kinloch
+    Lumsden
+    Moncreiffe
+    Strachan
+    Bannatyne
+    Calder
+    Dewar
+    Duff
+    Falconer
+    Gillespie
+    Glass
+    Gow
+    Kerr
+    Lennox
+    Mowat
+    Nairn
+    Rattray
+    Spalding
+    Tosh
+END

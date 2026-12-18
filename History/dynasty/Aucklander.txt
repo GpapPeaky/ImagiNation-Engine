@@ -1,0 +1,173 @@
+# Based on cultures
+#
+# default -> Male (M) else Female with notation 1:
+BASE
+    Edgar
+    John
+    George
+    Christopher
+    Edward
+    Louis
+    Henry
+    Gordon
+    Tyler
+    Donald
+    Ronald
+    Loland
+    Roland
+    Keith
+    Alan
+    Alexander
+    Adam
+    Joshua
+    Jack
+    Brian
+    Connor
+    Art
+    Harry
+    Larry
+    Gabriel
+    Conrad
+    Adrien
+    Daniel
+    Jacob
+    Stanley
+    Owen
+    Rupert
+    1: Mary
+    1: Penelope
+    1: Eve
+    1: Athena
+    1: Catherine
+    1: Lucy
+    1: Olivia
+    1: Zoe
+    1: June
+    1: Charlotte
+    1: Abigail
+END
+
+DYNASTIC
+    Score
+    Luther
+    McDonald
+    Ross
+    Duncan
+    Connory
+    Nysquith
+    Percy
+    Locke
+    Godrick
+    Eden
+    Stacker
+    Carver
+    Pelley
+    House
+    Chamber
+    Gwen
+    Gwenedir
+    Kenneth
+    Frey
+    Embers
+    Scone
+    Alister
+    Oliver
+    Wall
+    Norton
+    Gown
+    Llywelyn
+    Thyrian
+    Geist
+    Cadaver
+    Coroner
+    Browser
+    Stag
+    John-Pope
+    Church
+    Graham
+    Cadbury
+    Leeroy
+    Geelroy
+    Vista
+    Old
+    Wallover
+    Dogh
+    Dougg
+    Douglas
+END
+
+ELECTORAL
+    Adams
+    Smith
+    Dough
+    Gough
+    Crow
+    Oliver
+    Gordon
+    Edmund
+    McAlister
+    McDonald
+    Miles
+    Thatcher
+    Grey
+    White
+    Green
+    Batmington
+    Crotch
+    Crockford
+    Bradford
+    Silvers
+    Stalling
+    Stoll
+    John
+    Carver
+    Wood
+    West
+    North
+    Perkman
+    Hunt
+    Hudson
+    Crowley
+    Jenkins
+    Jackson
+    Blackwood
+    Understone
+    Stone
+    Love
+    Flint
+    Connor
+    Brian
+    O'Brian
+    O'Donald
+    O'Connor
+    O'Larry
+    Cook
+    Hamilton
+    Mason
+    Butler
+    Hancock
+    Flintlock
+    Mills
+    Booth
+    Davis
+    Cartman
+    Clarke
+    Potter
+    Palmer
+    Young
+    Brown
+    Gill
+    Lewis
+    Day
+    Wheeler
+    Stanley
+    Scott
+    Knight
+    Newton
+    Duke
+    Cooper
+    Littlehead
+    Morgan
+    Owens
+    Price
+END

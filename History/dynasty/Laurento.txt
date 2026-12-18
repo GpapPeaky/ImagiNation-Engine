@@ -1,0 +1,106 @@
+BASE
+    Alessandro
+    Laurentino
+    Valentino
+    Stefano
+    Silvestro
+    Matteo
+    Alberto
+    Vittorio
+    Emanuel
+    Michelangelo
+    Angelo
+    Rudolfo
+    Adolfo
+    Santo
+    Ruperto
+    Claudio
+    Ascanio
+    Valerico
+    Ernesto
+    Lisandro
+    Beniamino
+    Amadeo
+    Benito
+    Lorenzo
+    Enzo
+    Ezio
+    Leonio
+    Cecilio
+    Eugenio
+    Carmelo
+    Marcelo
+    Duccio
+    Gregorio
+    Nino
+    1: Alfonsa
+    1: Adriana
+    1: Stella
+    1: Pelagia
+    1: Cristina
+    1: Maria
+    1: Irene
+    1: Lucia
+    1: Michaela
+    1: Valentina
+    1: Evelina
+END
+
+DYNASTIC
+    Tortorelli
+    Monica
+    Del Nero
+    Scaglione
+    Pizano
+    Spaziano
+    Aosta
+    Casino
+    Carollo
+    Cresta
+    Candia
+    Pignone
+    Di Dio
+    Tella
+    Corbo
+    Lanzo
+    Del Negro
+    Grosso
+    Grazziani
+    Asti
+    Coglianese
+    Corleone
+    Pavieli
+END
+
+ELECTORAL
+    Alberoni
+    Aldini
+    Alfieri
+    Ayala
+    Beccaria
+    Bogino
+    Botta Adorno
+    Caracciolo
+    Cattaneo
+    d'Aquino
+    De Ferrari
+    De Franchi
+    De Mari
+    Della Rovere
+    Doria
+    Durazzo
+    Filangieri
+    Galiani
+    Genovesi
+    Giannone
+    Manin
+    Melzi d'Eril
+    Muratori
+    Neri
+    Pagano
+    Paradisi
+    Pascoli
+    Verri
+    Sommariva
+    Tanucci
+END

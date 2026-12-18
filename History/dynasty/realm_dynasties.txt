@@ -1,0 +1,16 @@
+# Starting leaders 
+#
+# realmID "name" "dynasty" (or electoral) and the hereditary number
+# (electorals ignore the number)
+# if leader is female, it will have an F at the start
+
+1 "Christopher Alan" "Scone" 2
+2 "George Edgar"     "Scone" 3
+3 "Loland"           "Ross" 6
+4 "Connor Alan"      "Church" 
+5 "Louis"            "Chamber" 1
+6 "Morgan Morgan"    "Clarke" 1
+
+7 F "Genevieve Louise" "Pourpe" 1
+8 "Jean" "Pijon" 4
+9 "Jean Audoin"Pijon 1

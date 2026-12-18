@@ -1,0 +1,104 @@
+BASE
+    Guilhem
+    Raimon
+    Bertran
+    Peire
+    Bernat
+    Arnaut
+    Jaufre
+    Uc
+    Pons
+    Aimar
+    Folquet
+    Gaston
+    Gausbert
+    Sicart
+    Audoin
+    Louis
+    Henri
+    Jean
+    Pierre
+    Charles
+    Francois
+    Antoine
+    Philippe
+    Nicolas
+    Jacques
+    1: Marie
+    1: Anne
+    1: Jeanne
+    1: Marguerite
+    1: Elisabeth
+    1: Catherine
+    1: Louise
+    1: Claire
+    1: Madeleine
+    1: Genevieve
+END
+
+DYNASTIC
+    Pourpe
+    Barère
+    Vergniaud
+    Guadet
+    Gensonné
+    Isnard
+    Buzot
+    Pétion
+    Barbaroux
+    Louvet
+    Fouché
+    Barras
+    Tallien
+    Cambon
+    Carnot
+    Lakanal
+    Grégoire
+    Sieyès
+    Boissy d'Anglas
+    Lanjuinais
+    Rabaut
+    Cazales
+    Barnave
+    Mounier
+    Malouet
+    Mirabeau
+    Maury
+    Chénier
+    Fabre
+    Ducos
+    Fonfrède
+    Gudule
+    Bloix
+    Rosselieu
+    Volaire
+    Oreamure
+    Arenaria
+    Laval
+    Gascone
+    Avon
+    Pijon
+END
+
+ELECTORAL
+    Chabot
+    Basire
+    Couthon
+    Collot d'Herbois
+    Billaud-Varenne
+    Amar
+    Vadier
+    Lebas
+    Hanriot
+    Carrier
+    Fréron
+    Thuriot
+    Lindet
+    Prieur
+    Gohier
+    Garat
+    Ramel
+    Delacroix
+    Lecointre
+    Romme
+END

@@ -1,20 +1,44 @@
-# Historical context file
-
-# 0
-{
+CULTURE 1
     # Color RGB
     125 125 55
 
     # Name
-    Anetto
+    Laurento
     # Adjective
-    Anetti
-}
+    Laurenti
+END
 
-# 1
-{
+CULTURE 2
     255 125 0
 
     Eyeland
     Eylander
-}
+END
+
+CULTURE 3
+    157 13 13
+
+    Aucklander
+    Aucklander
+END
+
+CULTURE 4
+    13 157 15
+
+    Duffy
+    Duffyn
+END
+
+CULTURE 5
+    15 15 215
+
+    Valour
+    Valourois
+END
+
+CULTURE 6
+    70 136 72
+
+    Highland
+    Highlander
+END
