@@ -170,4 +170,6 @@ ELECTORAL
     Morgan
     Owens
     Price
+    Ramsey
+    Castellan
 END
