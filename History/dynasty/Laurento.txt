@@ -70,6 +70,13 @@ DYNASTIC
     Coglianese
     Corleone
     Pavieli
+    Valteze
+    Valtecci
+    Castellano
+    Odeon
+    Capitano
+    Agarid
+    Santa Familia
 END
 
 ELECTORAL
@@ -103,4 +110,5 @@ ELECTORAL
     Verri
     Sommariva
     Tanucci
+    De Santa Anna
 END
