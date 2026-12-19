@@ -78,6 +78,7 @@ DYNASTIC
     Gascone
     Avon
     Pijon
+    Arnaud
 END
 
 ELECTORAL
@@ -101,4 +102,7 @@ ELECTORAL
     Delacroix
     Lecointre
     Romme
+    Arnaud
+    Croix
+    Panteau
 END
