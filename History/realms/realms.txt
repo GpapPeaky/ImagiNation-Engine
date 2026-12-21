@@ -11,7 +11,7 @@
 84 35 47    DUCHY                   "Avon"
 
 99 198 180  MERCHANT_REPUBLIC       "Anetto"
-86 173 157  MERCHANT_REPUBLIC       "Pierie"
+86 143 137  MERCHANT_REPUBLIC       "Umbrais"
 
 
 12 17 63    KINGDOM                 "Merobaudes"
