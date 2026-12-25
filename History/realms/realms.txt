@@ -493,3 +493,7 @@
 255 255 255 UNCOLONISED             "Uncolonised"
 
 161 95 160   MARCH                   "Bar"
+
+118 64 0  BISHOPRY                      "San Anton"
+0 175 215 COUNTY                  "Bantone"
+105 255 136  BISHOPRY                 "Emilia"
