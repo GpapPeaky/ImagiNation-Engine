@@ -115,6 +115,8 @@ namespace KENG {
 
     void Realm::UpdateTreasury(void) {
         crowns += MonthlyIncome();
+
+        std::clamp(crowns, 0.f, static_cast<f32>(INT64_MAX));
     }
 
     f32 Realm::YearlyIncome(void) {
@@ -123,6 +125,34 @@ namespace KENG {
 
     f32 Realm::MonthlyIncome(void) {
         return YearlyIncome() / 12;
+    }
+
+    llui Realm::Men(void) {
+        return men;
+    }
+
+    void Realm::UpdateYearlyConscription(ProvinceRegistry& preg, EffectRegistry& ereg) {
+        yearlyConscription = 0;
+
+        for (llui id : provinces) {
+            Province& p = preg.GetProvince(id);
+
+            yearlyConscription += p.GetMen(ereg);
+        }
+    }
+
+    void Realm::UpdateReserve(void) {
+        men += MonthlyReserve();
+
+        std::clamp(men, 0LLU, static_cast<llui>(LONG_MAX));
+    }
+
+    llui Realm::YearlyReserve(void) {
+        return yearlyConscription;
+    }
+
+    llui Realm::MonthlyReserve(void) {
+        return static_cast<llui>(YearlyReserve() / 12);
     }
 
     namespace RLM {

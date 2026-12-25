@@ -162,6 +162,15 @@ i32 main(i32, char**){
         }
     }
 
+    /* Initial update */
+    for (auto& rlm : rreg.Realms()) {
+        rlm.UpdateYearlyIncome(preg, ereg);
+        rlm.UpdateTreasury(); // Provide the monthly income
+
+        rlm.UpdateYearlyConscription(preg, ereg);
+        rlm.UpdateReserve();
+    }
+
     lastTime = SDL_GetTicks();
     bool OGL_GameQuit = false;
     while(!OGL_GameQuit){
@@ -237,6 +246,15 @@ i32 main(i32, char**){
         
         OGL_RenderText(*glyphRenderObject, "YEARLY INCOME: " + KENG::Utils::Fmt2(playerRealm->YearlyIncome()), \
             static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 4, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+
+        OGL_RenderText(*glyphRenderObject, "MEN: " + std::to_string(playerRealm->Men()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 5, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+
+        OGL_RenderText(*glyphRenderObject, "MONTHLY CONSCRIPTION: " + std::to_string(playerRealm->MonthlyReserve()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 6, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
+        
+        OGL_RenderText(*glyphRenderObject, "YEARLY CONSCRIPTION: " + std::to_string(playerRealm->YearlyReserve()), \
+            static_cast<f32>(SDL2_WinWidth) - 400.f, UIClockFontHeight * 7, 1.f, {1.f, 1.f, 1.f}, UIClock_CharMap);
         
 
         if (ck.IsPaused()) {
@@ -265,10 +283,12 @@ i32 main(i32, char**){
         if (!ck.IsPaused()) {
             if (gameCycles % static_cast<ui8>(ck.GetSpeed()) == 0) {
                 if (ck.Update()) { // MONTHLY TICK
-                    // Test with one realm
                     for (auto& rlm : rreg.Realms()) {
                         rlm.UpdateYearlyIncome(preg, ereg);
                         rlm.UpdateTreasury(); // Provide the monthly income
+
+                        rlm.UpdateYearlyConscription(preg, ereg);
+                        rlm.UpdateReserve();
                     }
 
                 } // Game updates, not graphical ones

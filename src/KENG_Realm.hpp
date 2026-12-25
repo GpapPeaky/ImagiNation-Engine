@@ -16,10 +16,12 @@ namespace KENG {
             std::vector<llui> provinces; // Province id's further data is taken from the registry
             ui32 color       = 0xffffff; // Realm color
             std::string name = "REALM"; 
-            RealmType type;              // Realm type
-            Culture primaryCulture;      // Primary culture
+            RealmType type;               // Realm type
+            Culture primaryCulture;       // Primary culture
             f32 crowns = 0.f;             // Crowns
             f32 yearlyIncome = 0.f;       // Update to apply it /12 per month
+            llui men = 0;                 // Manpower
+            llui yearlyConscription = 0;  // Update to apply it /12 per month
         public:
             Realm(llui id, std::string name, ui32 color);
 
@@ -56,6 +58,17 @@ namespace KENG {
 
             f32 YearlyIncome(void);
             f32 MonthlyIncome(void);
+
+            // ------------ Men. ------------
+
+            llui Men(void);
+
+            void UpdateYearlyConscription(ProvinceRegistry& preg, EffectRegistry& ereg);
+
+            void UpdateReserve(void);
+
+            llui YearlyReserve(void);
+            llui MonthlyReserve(void);
     };
 
     namespace RLM {

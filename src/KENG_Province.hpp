@@ -35,6 +35,7 @@ namespace KENG {
             const Development& Dev(void) const;
 
             f32 GetIncome(EffectRegistry& ereg);
+            llui GetMen(EffectRegistry& ereg);
 
             void SetTerrain(ui8 terId);
             ui8 GetTerrain(void);

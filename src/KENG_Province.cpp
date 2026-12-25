@@ -40,6 +40,10 @@ namespace KENG {
 
     f32 Province::GetIncome(EffectRegistry& ereg) {
         Effect* terrainEffect = ereg.Get(EffectType::TERRAIN, GetTerrain());
+        // ... research, spirits, local good bonus etc
+        // ...
+        // ...
+        // ...
         f32 localTax = dev.adm / 4.2f;
 
         return
@@ -51,6 +55,23 @@ namespace KENG {
             + (localTax + (terrainEffect->ValueOf(EffectParserKeys::TAX_PER) / 100.0f) * localTax)
 
             * (control + terrainEffect->ValueOf(EffectParserKeys::CONTROL_FLAT) - unrest) / 100.0f; // control
+    }
+
+    llui Province::GetMen(EffectRegistry& ereg) {
+        Effect* terrainEffect = ereg.Get(EffectType::TERRAIN, GetTerrain());
+        // ... research, spirits, local good bonus etc
+        // ...
+        // ...
+        // ...
+        f32 localMenBase = dev.mil * 100.f;
+
+        return
+            // effects if any
+            static_cast<llui>(terrainEffect->ValueOf(EffectParserKeys::MANPOWER_FLAT))
+            + static_cast<llui>(
+                    (localMenBase + (terrainEffect->ValueOf(EffectParserKeys::MANPOWER_PER) / 100.0f) * localMenBase)
+                *   (control + terrainEffect->ValueOf(EffectParserKeys::CONTROL_FLAT) - unrest) / 100.0f  // control
+            );
     }
 
     void Province::SetTerrain(ui8 terId) {
